@@ -39,4 +39,22 @@
       bottom: 1rem;
     }
   }
+  /* Escritorio: franja baja a todo el ancho, para no tapar los botones del bloque principal */
+  @media (min-width: 1024px) {
+    :global(html[data-consent='pending']) .cookie-banner {
+      display: flex;
+    }
+    .cookie-banner {
+      inset: auto 0 0 0;
+      max-width: none;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.625rem 1.5rem;
+      border-radius: 0;
+      border-width: 1px 0 0;
+    }
+    .cookie-banner > p { max-width: 62ch; }
+    .cookie-banner > div { margin-top: 0; flex: 0 0 20rem; }
+  }
 </style>

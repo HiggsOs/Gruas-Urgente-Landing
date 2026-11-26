@@ -19,7 +19,7 @@ OWN-WORLD: Campos de Asfalto #16181D y Blanco Línea; Ámbar Baliza solo para lo
 
 STORY: Entiende en 3 s que hay grúa cerca, cuánto tarda y desde cuánto cuesta; cree porque ve grúas reales y precio cerrado; llama o escribe desde cualquier punto con la barra inferior.
 
-FIRST VIEWPORT: Móvil: cabecera asfalto 56px (logo claro izq., botón Llamar ámbar dcha.). Bloque asfalto: H1 800 40/44 "GRÚA EN 30 MIN EN BARCELONA" con "30 MIN" en ámbar; placas 24 h · 365 días · desde 69 €; línea sin seguro; botones LLAMAR (ámbar, ancho completo) y WHATSAPP (verde); "Enviar mi ubicación". Barra fija inferior. Escritorio: texto a la izquierda, foto real de grúa a la derecha con franja ámbar de baliza.
+FIRST VIEWPORT: Móvil: cabecera asfalto 56px (logo claro izq., botón Llamar ámbar dcha.). Bloque asfalto: H1 800 40/44 "GRÚA EN 30 MIN EN BARCELONA" con "30 MIN" en ámbar; placas 24 h · 365 días · desde 69 €; línea sin seguro; botones LLAMAR (ámbar, ancho completo) y WHATSAPP (verde); "Enviar mi ubicación". Barra fija inferior. Escritorio (≥1024px, aprobado nov 2026): foto real de grúa a sangre ocupando el primer viewport, velo Asfalto a la izquierda y abajo; titular 6rem, placas opacas de condiciones debajo, línea sin seguro y consola de contacto a todo el ancho (Llamar 1.6fr ámbar · WhatsApp · Enviar mi ubicación). Aviso de cookies como franja baja que no tapa la consola.
 
 FORM: Cartel vial / señalética, ordenado 1 de 1. seed: none (pinned) — "de diseño quiero que uses este … Guía de marca color y tipografía.pdf" y la spec: "Cabecera: logo de la marca y botón Llamar. Bloque principal: titular con la promesa de llegada (\"Grúa en [X] min en [ciudad]\"), 24 h / 365 días, precio \"desde [X] €\" y los botones Llamar y WhatsApp."
 

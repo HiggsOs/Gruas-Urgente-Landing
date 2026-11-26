@@ -105,7 +105,7 @@ components:
 
 La interfaz se lee como señalética vial: campos de Asfalto y Blanco Línea, rotulación condensada en mayúsculas, la promesa (minutos, ciudad, precio) escrita a tamaño de cartel y el ámbar de baliza reservado para lo que se pulsa y lo que se promete. El usuario está parado en la calle, nervioso, con el móvil en una mano; el sistema le habla como una señal: corto, alto, inequívoco.
 
-La densidad es baja y vertical: una columna en móvil, dos en escritorio, secciones que alternan Asfalto, Blanco y Niebla como tramos de carretera, separadas en los cambios de tono por la línea vial discontinua ámbar. La profundidad es casi nula: superficies planas, bordes de 1–2px y solo un brillo contenido bajo los botones de acción. Las fotos son de grúas y servicios reales, siempre recortadas a esquina de 6px, nunca a sangre con degradado.
+La densidad es baja y vertical: una columna en móvil, dos en escritorio, secciones que alternan Asfalto, Blanco y Niebla como tramos de carretera, separadas en los cambios de tono por la línea vial discontinua ámbar. La profundidad es casi nula: superficies planas, bordes de 1–2px y solo un brillo contenido bajo los botones de acción. Las fotos son de grúas y servicios reales, siempre recortadas a esquina de 6px, nunca a sangre con degradado. Única excepción: el bloque principal en escritorio (≥1024px), ver abajo.
 
 **Key Characteristics:**
 - Asfalto (#16181d) como campo de marca para cabecera, bloque principal, "Cómo funciona", cierre, pie y barra inferior.
@@ -251,7 +251,7 @@ Familia propia de SVG en línea, trazo 2px con remates redondeados en lienzo de 
 ### Don't:
 - **Don't** usar el ámbar como texto sobre blanco; para eso existe Ámbar Texto (#8a5a00).
 - **Don't** usar el verde WhatsApp fuera de su botón.
-- **Don't** poner la foto principal a sangre con degradado y titular blando encima; la promesa va en la placa, la foto al lado.
+- **Don't** poner fotos a sangre con degradado y titular blando encima. Excepción aprobada (nov 2026): el bloque principal en escritorio (≥1024px) lleva la foto real a sangre, oscurecida con Asfalto por la izquierda y por abajo, con titular Barlow 800 de 6rem, placas opacas de condiciones debajo y la consola de contacto (Llamar · WhatsApp · Ubicación, piezas unidas, 80px de alto). En móvil la promesa sigue en la placa y la foto debajo.
 - **Don't** levantar paneles o tarjetas con sombra; solo brillan los botones de acción.
 - **Don't** usar Barlow Condensed para párrafos ni system-ui para el titular o los botones.
 - **Don't** tapar la barra inferior de contacto con avisos, banners u otras capas.

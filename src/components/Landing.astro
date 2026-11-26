@@ -187,14 +187,20 @@ const anio = new Date().getFullYear();
 <main id="contenido">
   <!-- 2. Bloque principal -->
   <section class="sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-10 md:grid-cols-[1.05fr_1fr] md:items-stretch md:gap-12 md:px-6 md:pt-14 md:pb-16">
-      <div>
+    <!--
+      Móvil/tablet: cartel (titular + condiciones), texto, botones y foto apilados.
+      Escritorio (lg): cartel de cine. La foto ocupa todo el bloque a sangre, oscurecida por la
+      izquierda y por abajo; encima, las condiciones como placas, titular gigante, texto y una
+      consola de aviso a todo el ancho (Llamar · WhatsApp · Ubicación) con piezas unidas.
+    -->
+    <div class="mx-auto grid max-w-6xl px-4 pt-6 pb-10 md:px-6 md:pt-14 md:pb-16 lg:flex lg:min-h-[min(calc(100svh-4.5rem),54rem)] lg:flex-col lg:justify-end lg:pt-16 lg:pb-24">
+      <div class="lg:relative lg:z-10 lg:flex lg:flex-col">
 
-        <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]">
-        <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6">
+        <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] lg:contents">
+        <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6 lg:contents">
         <h1
           id="titular"
-          class="min-h-[5.5rem] text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem]"
+          class="min-h-[5.5rem] text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:min-h-0 lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
           data-variantes={JSON.stringify(variantes)}
           data-ciudades={esPortada ? JSON.stringify(ciudadesPortada) : undefined}
           data-min={minutos}
@@ -231,25 +237,28 @@ const anio = new Date().getFullYear();
           })();
         </script>
 
-        <ul class="-mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl" aria-label="Condiciones del servicio">
-          <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0"><Icon name="clock" size={18} class="shrink-0" /><span>24 h · 365 días</span></li>
-          <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2"><span>Desde <span data-precio-txt>{precioDesde}</span> €</span></li>
-          <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0">Precio cerrado</li>
+        <ul class="-mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label="Condiciones del servicio">
+          <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0 lg:gap-2 lg:rounded-[4px] lg:border-2 lg:border-r-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2"><Icon name="clock" size={18} class="shrink-0" /><span>24 h · 365 días</span></li>
+          <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2 lg:rounded-[4px] lg:border-2 lg:border-ambar lg:bg-asfalto lg:px-3.5 lg:py-2"><span>Desde <span data-precio-txt>{precioDesde}</span> €</span></li>
+          <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0 lg:rounded-[4px] lg:border-2 lg:border-t-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2">Precio cerrado</li>
         </ul>
         </div>
         </div>
+      </div>
 
-        <p class="mt-5 max-w-[34ch] text-lg leading-7 text-linea">
+      <div class="mt-5 lg:relative lg:z-10 lg:mt-5">
+
+        <p class="max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[52ch] lg:text-xl lg:leading-8">
           <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
           <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
         </p>
 
-        <div class="mt-6 grid gap-3 sm:max-w-md md:max-w-none">
-          <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl" />
-          <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14" />
+        <div class="mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
+          <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl lg:relative lg:!min-h-20 lg:rounded-none lg:rounded-l-[6px] lg:!text-[1.75rem] lg:focus-visible:z-10" />
+          <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14 lg:relative lg:!min-h-20 lg:rounded-none lg:focus-visible:z-10" />
           <button
             type="button"
-            class="flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#3a3e47] px-4 text-base font-semibold text-linea hover:border-niebla-osc disabled:opacity-60"
+            class="flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#3a3e47] px-4 text-base font-semibold text-linea hover:border-niebla-osc disabled:opacity-60 lg:relative lg:min-h-20 lg:rounded-none lg:rounded-r-[6px] lg:border-2 lg:border-l-0 lg:border-[#3a3e47] lg:bg-asfalto lg:text-lg lg:hover:border-niebla-osc lg:focus-visible:z-10"
             data-ubicacion
             data-pos="bloque_principal"
             data-msg={pagina.mensajeWhatsApp}
@@ -261,24 +270,30 @@ const anio = new Date().getFullYear();
         </div>
       </div>
 
-      <div class="flex flex-col">
-        <div class="h-2 w-full shrink-0 rounded-t-[6px] bg-ambar" aria-hidden="true"></div>
-        <div class="relative md:flex-1">
+      <div class="mt-8 flex flex-col lg:absolute lg:inset-0 lg:mt-0">
+        <div class="h-2 w-full shrink-0 rounded-t-[6px] bg-ambar lg:hidden" aria-hidden="true"></div>
+        <div class="relative lg:h-full">
         <Picture
           src={fotoHero}
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
-          widths={[480, 760, 1100]}
-          sizes="(min-width: 768px) 48vw, 100vw"
+          widths={[480, 760, 1100, 1600, 2048]}
+          sizes="100vw"
           alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
-          class="aspect-[16/10] w-full rounded-b-[6px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
+          class="aspect-[16/10] w-full rounded-b-[6px] object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:object-[70%_30%]"
           loading="eager"
           fetchpriority="high"
         />
+        <!-- Velo para que el texto se lea sobre la foto (solo escritorio) -->
+        <div
+          class="pointer-events-none absolute inset-0 hidden lg:block"
+          style="background: linear-gradient(90deg, rgb(22 24 29 / 0.96) 0%, rgb(22 24 29 / 0.82) 38%, rgb(22 24 29 / 0.25) 70%, rgb(22 24 29 / 0.1) 100%), linear-gradient(0deg, rgb(22 24 29 / 0.95) 0%, rgb(22 24 29 / 0) 45%);"
+          aria-hidden="true"
+        ></div>
         </div>
       </div>
     </div>
-    <div class="linea-vial" aria-hidden="true"></div>
+    <div class="linea-vial relative z-10" aria-hidden="true"></div>
   </section>
 
   <!-- 3. Prueba de confianza -->
