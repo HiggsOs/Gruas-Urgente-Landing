@@ -210,6 +210,110 @@
   .btn { transition: none; }
 }
 
+/* ---------- Preguntas frecuentes: filas de cartel con placa +/− ---------- */
+.faq-titulo {
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 2.375rem;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .faq-titulo { font-size: 3.25rem; line-height: 3.25rem; }
+}
+
+.faq-lista {
+  border-top: 3px solid var(--color-asfalto);
+  border-bottom: 1px solid #c9cdd3;
+}
+.faq + .faq { border-top: 1px solid #c9cdd3; }
+
+.faq-pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 4.5rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  text-wrap: balance;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-pregunta::-webkit-details-marker { display: none; }
+@media (min-width: 768px) {
+  .faq-pregunta { font-size: 1.625rem; line-height: 2rem; }
+}
+
+/* Placa cuadrada: + que pasa a − rellena de asfalto al abrir */
+.faq-placa {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-asfalto);
+  border-radius: 4px;
+  background: var(--color-linea);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq-placa::before,
+.faq-placa::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2.5px;
+  margin: -1.25px 0 0 -7px;
+  background: var(--color-asfalto);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+.faq-placa::after { transform: rotate(90deg); }
+.faq-pregunta:hover .faq-placa { background: var(--color-niebla); }
+.faq[open] .faq-placa { background: var(--color-asfalto); }
+.faq[open] .faq-placa::before,
+.faq[open] .faq-placa::after { background: var(--color-linea); }
+.faq[open] .faq-placa::after { transform: rotate(0deg); }
+
+.faq-respuesta p {
+  max-width: 62ch;
+  padding: 0 3.75rem 1.5rem 0;
+  color: #3b4048;
+}
+@media (max-width: 767px) {
+  .faq-respuesta p { padding-right: 0; }
+}
+
+/* Apertura suave donde el navegador la soporta */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 320ms cubic-bezier(0.16, 1, 0.3, 1), content-visibility 320ms allow-discrete;
+  }
+  .faq[open]::details-content { block-size: auto; }
+}
+
+/* Salida directa: panel de asfalto con Llamar y WhatsApp */
+.faq-salida {
+  border-radius: 6px;
+  background: var(--color-asfalto);
+  color: var(--color-linea);
+  padding: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .faq-salida { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-placa, .faq-placa::before, .faq-placa::after { transition: none; }
+  .faq::details-content { transition: none; }
+}
+
 /* ---------- Cobertura: mapa interactivo ---------- */
 .cob {
   border-radius: 6px;
