@@ -1,0 +1,50 @@
+{
+  "orden": 42,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Huelva",
+  "ciudadCorta": "Huelva",
+  "provincia": "Huelva",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 37.2614,
+    "lng": -6.9447
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Huelva salimos a la A-49, la H-30 y las carreteras de playa. Te damos el precio cerrado antes de salir, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Isla Chica",
+    "El Molino de la Vega",
+    "La Orden",
+    "El Torrejón",
+    "Las Colonias",
+    "Polígono Pesquero Norte",
+    "Polígono Tartessos",
+    "Aljaraque",
+    "Punta Umbría"
+  ],
+  "vias": [
+    "A-49",
+    "H-30",
+    "N-441",
+    "A-497"
+  ],
+  "consejo": {
+    "titulo": "En la carretera de la playa",
+    "texto": "En verano la A-497 y los accesos a Punta Umbría van llenos. Si te paras, sal por el lado del arcén y espera fuera de la calzada con el chaleco puesto."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en Punta Umbría y la costa?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Me lleváis a Sevilla?",
+      "a": "Sí. Dinos el destino y te damos el precio total."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Huelva."
+}

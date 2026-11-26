@@ -1,0 +1,50 @@
+{
+  "orden": 52,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Oviedo",
+  "ciudadCorta": "Oviedo",
+  "provincia": "Asturias",
+  "comunidad": "Principado de Asturias",
+  "geo": {
+    "lat": 43.3614,
+    "lng": -5.8494
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Oviedo salimos a la A-66, la A-63, la autopista Y y los barrios altos. Te damos el precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Buenavista",
+    "La Florida",
+    "Ventanielles",
+    "Teatinos",
+    "La Corredoria",
+    "Ciudad Naranco",
+    "Otero",
+    "Colloto",
+    "Polígono Espíritu Santo"
+  ],
+  "vias": [
+    "A-66",
+    "A-63",
+    "AS-II",
+    "N-634"
+  ],
+  "consejo": {
+    "titulo": "Bajando de Pajares o del Huerna",
+    "texto": "Si el coche falla en la bajada de un puerto, usa el freno motor, para en un apartadero y pon la baliza V-16. Dinos el punto kilométrico."
+  },
+  "faqs": [
+    {
+      "q": "¿Subís al puerto de Pajares o al Huerna?",
+      "a": "Sí, según el estado de la carretera. Te decimos tiempo y precio al llamar."
+    },
+    {
+      "q": "¿Me lleváis a Gijón?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Oviedo."
+}

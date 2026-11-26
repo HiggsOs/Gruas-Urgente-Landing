@@ -1,0 +1,50 @@
+{
+  "orden": 46,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Burgos",
+  "ciudadCorta": "Burgos",
+  "provincia": "Burgos",
+  "comunidad": "Castilla y León",
+  "geo": {
+    "lat": 42.3439,
+    "lng": -3.6969
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Burgos trabajamos la A-1, la AP-1, la A-62 y el polígono de Villalonquéjar. Te damos el precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "Gamonal",
+    "San Pedro de la Fuente",
+    "Fuentecillas",
+    "Capiscol",
+    "G-3",
+    "Villímar",
+    "Polígono Villalonquéjar",
+    "Polígono Gamonal-Villímar"
+  ],
+  "vias": [
+    "A-1",
+    "AP-1",
+    "A-62",
+    "A-73",
+    "BU-30"
+  ],
+  "consejo": {
+    "titulo": "Con helada",
+    "texto": "Con hielo, no pises el freno a fondo si el coche patina. Si te paras, sal con cuidado, ponte el chaleco y espera fuera de la calzada. Con frío intenso la batería falla más: llámanos."
+  },
+  "faqs": [
+    {
+      "q": "¿Arrancáis coches con la batería helada?",
+      "a": "Sí. Vamos con arrancador y, si no arranca, lo llevamos al taller con el precio ya pactado."
+    },
+    {
+      "q": "¿Lleváis camiones pequeños y furgonetas?",
+      "a": "Dinos modelo y peso y te damos el precio."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Burgos."
+}

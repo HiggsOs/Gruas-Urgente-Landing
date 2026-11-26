@@ -1,0 +1,50 @@
+{
+  "orden": 51,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Gijón",
+  "ciudadCorta": "Gijón",
+  "provincia": "Asturias",
+  "comunidad": "Principado de Asturias",
+  "geo": {
+    "lat": 43.5322,
+    "lng": -5.6611
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Gijón trabajamos la A-8, la autopista Y (AS-II) y los polígonos de Roces y Tremañes. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Cimadevilla",
+    "La Calzada",
+    "El Llano",
+    "Pumarín",
+    "Contrueces",
+    "Natahoyo",
+    "Somió",
+    "Polígono de Roces",
+    "Polígono de Tremañes"
+  ],
+  "vias": [
+    "A-8",
+    "AS-II",
+    "A-66",
+    "GJ-81"
+  ],
+  "consejo": {
+    "titulo": "Con lluvia y bruma",
+    "texto": "Con lluvia y bruma la visibilidad cae rápido. Enciende las luces de emergencia, pon la baliza V-16 y espera detrás del guardarraíl con el chaleco puesto."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Oviedo y Avilés?",
+      "a": "Sí. Dinos el punto exacto y te damos el precio cerrado."
+    },
+    {
+      "q": "¿Recogéis en el puerto de El Musel?",
+      "a": "Coordinamos contigo el acceso y el punto de carga."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Gijón."
+}

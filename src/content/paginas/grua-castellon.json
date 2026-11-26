@@ -1,0 +1,49 @@
+{
+  "orden": 54,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Castellón de la Plana",
+  "ciudadCorta": "Castellón",
+  "provincia": "Castellón",
+  "comunidad": "Comunitat Valenciana",
+  "geo": {
+    "lat": 39.9864,
+    "lng": -0.0513
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Castellón salimos a la AP-7, la N-340, la CV-10 y el Grao. Te damos el precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Grao",
+    "Sensal",
+    "Rafalafena",
+    "Almassora",
+    "Benicàssim",
+    "Vila-real",
+    "Polígono El Serrallo",
+    "Ciudad del Transporte"
+  ],
+  "vias": [
+    "AP-7",
+    "N-340",
+    "CV-10",
+    "CS-22"
+  ],
+  "consejo": {
+    "titulo": "En la N-340",
+    "texto": "La N-340 tiene mucho camión y poco arcén. Si te paras, sal por el lado derecho, ponte el chaleco y espera fuera de la calzada."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Vila-real, Almassora y Benicàssim?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Lleváis maquinaria de las cerámicas?",
+      "a": "Sí, toros y maquinaria industrial. Dinos modelo y medidas y te damos el precio."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Castellón."
+}

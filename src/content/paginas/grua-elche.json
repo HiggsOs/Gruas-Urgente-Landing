@@ -1,0 +1,49 @@
+{
+  "orden": 53,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Elche",
+  "ciudadCorta": "Elche",
+  "provincia": "Alicante",
+  "comunidad": "Comunitat Valenciana",
+  "geo": {
+    "lat": 38.2669,
+    "lng": -0.6983
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Elche trabajamos la A-7, la A-70, la N-340 y el Parque Empresarial. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Altabix",
+    "Carrús",
+    "El Pla",
+    "Sector V",
+    "Torrellano",
+    "El Altet",
+    "Parque Empresarial",
+    "Polígono de Carrús"
+  ],
+  "vias": [
+    "A-7",
+    "A-70",
+    "N-340",
+    "CV-86"
+  ],
+  "consejo": {
+    "titulo": "Cerca del aeropuerto",
+    "texto": "Si te paras en los accesos al aeropuerto, no esperes en el carril: sal por el lado del arcén, pon la baliza V-16 y llámanos con la salida más cercana."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en el aeropuerto de Alicante-Elche?",
+      "a": "Sí. Coordinamos contigo el aparcamiento y el punto de carga."
+    },
+    {
+      "q": "¿Me lleváis a Alicante?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Elche."
+}

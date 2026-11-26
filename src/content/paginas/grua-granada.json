@@ -1,0 +1,50 @@
+{
+  "orden": 39,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Granada",
+  "ciudadCorta": "Granada",
+  "provincia": "Granada",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 37.1773,
+    "lng": -3.5986
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Granada trabajamos la circunvalación, la A-44 y la subida a Sierra Nevada. Te damos el precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Albaicín",
+    "Realejo",
+    "Zaidín",
+    "Chana",
+    "Beiro",
+    "Genil",
+    "Ronda",
+    "Armilla",
+    "Polígono Juncaril"
+  ],
+  "vias": [
+    "GR-30",
+    "A-44",
+    "A-92",
+    "A-395"
+  ],
+  "consejo": {
+    "titulo": "Subiendo a Sierra Nevada",
+    "texto": "Si te quedas en la A-395 con nieve o hielo, no intentes seguir sin cadenas. Aparta el coche, pon la baliza V-16 y llámanos con el punto kilométrico."
+  },
+  "faqs": [
+    {
+      "q": "¿Subís a Sierra Nevada?",
+      "a": "Sí, según el estado de la carretera. Te decimos tiempo y precio al llamar."
+    },
+    {
+      "q": "¿Entráis en el Albaicín?",
+      "a": "Coordinamos contigo el punto de carga más cercano accesible para la grúa."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Granada."
+}

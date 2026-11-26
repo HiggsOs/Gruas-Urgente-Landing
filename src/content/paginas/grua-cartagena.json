@@ -1,0 +1,49 @@
+{
+  "orden": 31,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Cartagena",
+  "ciudadCorta": "Cartagena",
+  "provincia": "Murcia",
+  "comunidad": "Región de Murcia",
+  "geo": {
+    "lat": 37.6257,
+    "lng": -0.9966
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Cartagena salimos al casco, al puerto y a la RM-12 hacia La Manga, donde el verano dispara las averías. Te damos el precio cerrado antes de salir.",
+  "zonas": [
+    "Casco Antiguo",
+    "Ensanche",
+    "Barrio Peral",
+    "Los Dolores",
+    "Santa Lucía",
+    "San Antón",
+    "Los Camachos",
+    "Polígono Cabezo Beaza",
+    "La Manga"
+  ],
+  "vias": [
+    "A-30",
+    "AP-7",
+    "CT-32",
+    "RM-12"
+  ],
+  "consejo": {
+    "titulo": "En La Manga en verano",
+    "texto": "Si te paras en la RM-12 con tráfico de playa, enciende las luces de emergencia, sal por el lado del arcén y espera fuera de la calzada. Dinos el kilómetro o la rotonda más cercana."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en La Manga y Cabo de Palos?",
+      "a": "Sí. Te damos el precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Me lleváis a Murcia?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Cartagena."
+}

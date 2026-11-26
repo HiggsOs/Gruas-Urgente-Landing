@@ -1,0 +1,50 @@
+{
+  "orden": 33,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Las Palmas de Gran Canaria",
+  "ciudadCorta": "Las Palmas",
+  "provincia": "Las Palmas",
+  "comunidad": "Canarias",
+  "geo": {
+    "lat": 28.1235,
+    "lng": -15.4363
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Las Palmas trabajamos la GC-1, la circunvalación y las cuestas de los barrios altos. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Vegueta",
+    "Triana",
+    "Guanarteme",
+    "Santa Catalina",
+    "Escaleritas",
+    "Schamann",
+    "Siete Palmas",
+    "Tamaraceite",
+    "Puerto de La Luz",
+    "El Sebadal"
+  ],
+  "vias": [
+    "GC-1",
+    "GC-2",
+    "GC-3",
+    "Avenida Marítima"
+  ],
+  "consejo": {
+    "titulo": "En cuesta",
+    "texto": "Si el coche se para en una cuesta, echa el freno de mano, deja una marcha metida y gira las ruedas hacia el bordillo. No intentes empujarlo."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en el puerto y en El Sebadal?",
+      "a": "Sí. Coordinamos contigo el acceso y el punto de carga."
+    },
+    {
+      "q": "¿Llegáis al sur de la isla?",
+      "a": "Llámanos con tu ubicación y te decimos si llegamos y cuánto cuesta."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Las Palmas."
+}

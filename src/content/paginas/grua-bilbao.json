@@ -1,0 +1,50 @@
+{
+  "orden": 36,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Bilbao",
+  "ciudadCorta": "Bilbao",
+  "provincia": "Bizkaia",
+  "comunidad": "País Vasco",
+  "geo": {
+    "lat": 43.263,
+    "lng": -2.935
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Bilbao las averías llegan desde la A-8, la Variante Sur y los túneles de acceso. Te damos el precio cerrado por teléfono y salimos hacia ti.",
+  "zonas": [
+    "Casco Viejo",
+    "Abando",
+    "Indautxu",
+    "Deusto",
+    "Basurto",
+    "Santutxu",
+    "Rekalde",
+    "Txurdinaga",
+    "Otxarkoaga",
+    "Zorrotza"
+  ],
+  "vias": [
+    "A-8",
+    "AP-68",
+    "BI-30",
+    "N-637"
+  ],
+  "consejo": {
+    "titulo": "Dentro de un túnel",
+    "texto": "Si el coche se para en un túnel, enciende las luces de emergencia, apaga el motor, deja la llave puesta y sal a pie hacia el apartadero o la salida de emergencia más cercana."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís la margen izquierda y Getxo?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Sacáis coches de parkings subterráneos?",
+      "a": "Sí. Dinos la altura de acceso y llevamos la grúa adecuada."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Bilbao."
+}

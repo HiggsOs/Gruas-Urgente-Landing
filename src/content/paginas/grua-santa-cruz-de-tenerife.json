@@ -1,0 +1,49 @@
+{
+  "orden": 34,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Santa Cruz de Tenerife",
+  "ciudadCorta": "Santa Cruz",
+  "provincia": "Santa Cruz de Tenerife",
+  "comunidad": "Canarias",
+  "geo": {
+    "lat": 28.4636,
+    "lng": -16.2518
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Santa Cruz salimos a la TF-1, la TF-5 y la subida a La Laguna. Te damos el precio cerrado antes de salir, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "El Toscal",
+    "Salud-La Salle",
+    "Ofra",
+    "Taco",
+    "Añaza",
+    "Anaga",
+    "La Laguna",
+    "Polígono El Mayorazgo"
+  ],
+  "vias": [
+    "TF-1",
+    "TF-5",
+    "TF-2",
+    "TF-11"
+  ],
+  "consejo": {
+    "titulo": "En la TF-5 con tráfico",
+    "texto": "Si te paras en la TF-5 en hora punta, enciende las luces de emergencia, pon la baliza V-16 y espera fuera del coche, detrás del guardarraíl."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís La Laguna?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Me lleváis al otro lado de la isla?",
+      "a": "Sí. Dinos el destino y te damos el precio total antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Santa Cruz."
+}

@@ -1,0 +1,50 @@
+{
+  "orden": 57,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Albacete",
+  "ciudadCorta": "Albacete",
+  "provincia": "Albacete",
+  "comunidad": "Castilla-La Mancha",
+  "geo": {
+    "lat": 38.9943,
+    "lng": -1.8585
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Albacete se cruzan la A-31, la A-30 y la A-32, y el polígono de Campollano. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Carretas",
+    "Villacerrada",
+    "Franciscanos",
+    "Feria",
+    "Hospital",
+    "Universidad",
+    "San Pablo",
+    "Polígono Campollano",
+    "Polígono Romica"
+  ],
+  "vias": [
+    "A-31",
+    "A-30",
+    "A-32",
+    "N-430"
+  ],
+  "consejo": {
+    "titulo": "En la autovía de paso",
+    "texto": "Mucha gente se para en Albacete de camino a la costa. Si te pasa, dinos la autovía, el sentido y el kilómetro, y te damos el precio hasta tu taller aunque esté lejos."
+  },
+  "faqs": [
+    {
+      "q": "¿Me lleváis hasta mi ciudad?",
+      "a": "Sí. Dinos el destino y te damos el precio total antes de salir."
+    },
+    {
+      "q": "¿Recogéis en Campollano?",
+      "a": "Sí, también furgonetas y maquinaria."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Albacete."
+}

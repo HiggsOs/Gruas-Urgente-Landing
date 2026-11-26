@@ -1,0 +1,50 @@
+{
+  "orden": 38,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Córdoba",
+  "ciudadCorta": "Córdoba",
+  "provincia": "Córdoba",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 37.8882,
+    "lng": -4.7794
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Córdoba salimos a la A-4, la A-45 y los polígonos de Las Quemadas y Chinales. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Judería",
+    "Ciudad Jardín",
+    "Santa Rosa",
+    "Levante",
+    "Fuensanta",
+    "Sector Sur",
+    "Poniente",
+    "Polígono Las Quemadas",
+    "Polígono Chinales"
+  ],
+  "vias": [
+    "A-4",
+    "A-45",
+    "N-432",
+    "A-431"
+  ],
+  "consejo": {
+    "titulo": "De noche en la A-4",
+    "texto": "Si te paras de noche, ponte el chaleco antes de bajar, pon la baliza V-16 y espera detrás del guardarraíl. No te quedes junto al coche."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en la Judería?",
+      "a": "Sí. Coordinamos contigo el acceso y el punto de carga."
+    },
+    {
+      "q": "¿Cubrís la campiña y los pueblos cercanos?",
+      "a": "Llámanos con tu ubicación y te damos el precio cerrado."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Córdoba."
+}

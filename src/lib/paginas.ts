@@ -101,7 +101,10 @@ export function jsonLd(opts: {
     name: `${NOMBRE_SERVICIO[opts.pagina.servicio ?? 'remolque']} en ${opts.pagina.ciudad}`,
     url,
     provider: { '@id': `${SITE.url}/#negocio` },
-    areaServed: { '@type': 'City', name: opts.pagina.ciudad },
+    areaServed:
+      opts.path === '/'
+        ? { '@type': 'Country', name: 'España' }
+        : { '@type': 'City', name: opts.pagina.ciudad },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'EUR',

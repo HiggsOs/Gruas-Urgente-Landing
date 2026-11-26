@@ -1,0 +1,51 @@
+{
+  "orden": 48,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "León",
+  "ciudadCorta": "León",
+  "provincia": "León",
+  "comunidad": "Castilla y León",
+  "geo": {
+    "lat": 42.5987,
+    "lng": -5.5671
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En León trabajamos la A-66, la AP-71 y las rondas LE-20 y LE-30. Te damos el precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Casco Histórico",
+    "El Ejido",
+    "Eras de Renueva",
+    "La Chantría",
+    "Crucero",
+    "Armunia",
+    "San Andrés del Rabanedo",
+    "Trobajo del Camino",
+    "Polígono de Onzonilla"
+  ],
+  "vias": [
+    "A-66",
+    "AP-71",
+    "LE-20",
+    "LE-30",
+    "N-601"
+  ],
+  "consejo": {
+    "titulo": "Con frío intenso",
+    "texto": "Con temperaturas bajo cero la batería pierde fuerza. Si el coche no arranca, no insistas más de tres veces seguidas: llámanos y vamos con arrancador."
+  },
+  "faqs": [
+    {
+      "q": "¿Vais al puerto de Pajares?",
+      "a": "Sí, según el estado de la carretera. Te decimos tiempo y precio al llamar."
+    },
+    {
+      "q": "¿Cubrís San Andrés y Trobajo?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en León."
+}

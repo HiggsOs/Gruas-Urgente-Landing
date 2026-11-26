@@ -1,0 +1,50 @@
+{
+  "orden": 47,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Salamanca",
+  "ciudadCorta": "Salamanca",
+  "provincia": "Salamanca",
+  "comunidad": "Castilla y León",
+  "geo": {
+    "lat": 40.9701,
+    "lng": -5.6635
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Salamanca salimos a la A-62, la A-66, la A-50 y el centro histórico. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Garrido",
+    "El Rollo",
+    "Pizarrales",
+    "Capuchinos",
+    "Puente Ladrillo",
+    "Tejares",
+    "Santa Marta de Tormes",
+    "Polígono Los Villares",
+    "Polígono El Montalvo"
+  ],
+  "vias": [
+    "A-62",
+    "A-66",
+    "A-50",
+    "SA-20"
+  ],
+  "consejo": {
+    "titulo": "En el casco histórico",
+    "texto": "Muchas calles del centro son peatonales. Si te paras dentro, dinos la calle y el número: buscamos contigo el punto de carga más cercano."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en el centro histórico?",
+      "a": "Coordinamos el acceso y el punto de carga contigo."
+    },
+    {
+      "q": "¿Me lleváis a Portugal o a Madrid?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Salamanca."
+}

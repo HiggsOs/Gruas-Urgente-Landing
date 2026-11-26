@@ -1,0 +1,53 @@
+{
+  "orden": 29,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Zaragoza",
+  "ciudadCorta": "Zaragoza",
+  "provincia": "Zaragoza",
+  "comunidad": "Aragón",
+  "geo": {
+    "lat": 41.6488,
+    "lng": -0.8891
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Zaragoza las averías se concentran en la Z-40, la Z-30 y los accesos a PLAZA. Te damos precio cerrado por teléfono y salimos hacia ti, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Casco Histórico",
+    "Delicias",
+    "Actur",
+    "Las Fuentes",
+    "San José",
+    "Torrero",
+    "Valdespartera",
+    "PLAZA",
+    "Polígono Malpica",
+    "Polígono Cogullada"
+  ],
+  "vias": [
+    "Z-40",
+    "Z-30",
+    "A-2",
+    "AP-68",
+    "A-23",
+    "N-232"
+  ],
+  "consejo": {
+    "titulo": "Con cierzo fuerte",
+    "texto": "Si el coche se para con cierzo, abre la puerta sujetándola con las dos manos y sal por el lado contrario al tráfico. Coloca la baliza V-16 en el techo y espera detrás del guardarraíl."
+  },
+  "faqs": [
+    {
+      "q": "¿Llegáis a PLAZA y al polígono de Malpica?",
+      "a": "Sí. Recogemos en polígonos y naves, también furgonetas de reparto y maquinaria. Te damos el precio cerrado al llamar."
+    },
+    {
+      "q": "¿Me lleváis a un taller fuera de Zaragoza?",
+      "a": "Sí. Dinos el destino y te decimos el precio total antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Zaragoza."
+}

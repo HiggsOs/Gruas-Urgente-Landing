@@ -1,0 +1,49 @@
+{
+  "orden": 44,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Jaén",
+  "ciudadCorta": "Jaén",
+  "provincia": "Jaén",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 37.7796,
+    "lng": -3.7849
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Jaén salimos a la A-44, la A-316 y los caminos de olivar. Te damos el precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centro",
+    "Casco Antiguo",
+    "Bulevar",
+    "Peñamefécit",
+    "Las Fuentezuelas",
+    "La Magdalena",
+    "Expansión Norte",
+    "Puente Tablas",
+    "Polígono Los Olivares"
+  ],
+  "vias": [
+    "A-44",
+    "A-316",
+    "A-306",
+    "N-323"
+  ],
+  "consejo": {
+    "titulo": "En campaña de aceituna",
+    "texto": "En campaña hay muchos tractores en los caminos. Si te paras en uno, aparta el coche todo lo posible y mándanos la ubicación por WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "¿Lleváis tractores en campaña de aceituna?",
+      "a": "Sí. Dinos modelo y peso y te damos el precio cerrado."
+    },
+    {
+      "q": "¿Me lleváis a Granada o Córdoba?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Jaén."
+}

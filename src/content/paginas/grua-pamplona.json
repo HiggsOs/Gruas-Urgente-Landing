@@ -1,0 +1,51 @@
+{
+  "orden": 55,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Pamplona",
+  "ciudadCorta": "Pamplona",
+  "provincia": "Navarra",
+  "comunidad": "Navarra",
+  "geo": {
+    "lat": 42.8125,
+    "lng": -1.6458
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Pamplona trabajamos la Ronda (PA-30), la A-15, la AP-15 y el polígono de Landaben. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Casco Antiguo",
+    "Ensanche",
+    "Iturrama",
+    "San Juan",
+    "Rochapea",
+    "Txantrea",
+    "Mendillorri",
+    "Milagrosa",
+    "Burlada",
+    "Polígono Landaben"
+  ],
+  "vias": [
+    "PA-30",
+    "A-15",
+    "AP-15",
+    "A-21",
+    "A-12"
+  ],
+  "consejo": {
+    "titulo": "En San Fermín",
+    "texto": "En San Fermín el centro se corta al tráfico. Si te paras cerca, dinos la calle: buscamos contigo el punto de carga más cercano fuera de los cortes."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en Landaben?",
+      "a": "Sí, también furgonetas y maquinaria. Precio cerrado al llamar."
+    },
+    {
+      "q": "¿Me lleváis a otra provincia?",
+      "a": "Sí. Dinos el destino y te damos el precio total."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Pamplona."
+}

@@ -1,0 +1,50 @@
+{
+  "orden": 41,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Almería",
+  "ciudadCorta": "Almería",
+  "provincia": "Almería",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 36.834,
+    "lng": -2.4637
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Almería trabajamos la A-7, la A-92 y los caminos de invernaderos del Poniente. Te damos el precio cerrado por teléfono.",
+  "zonas": [
+    "Centro",
+    "Zapillo",
+    "Nueva Andalucía",
+    "Los Ángeles",
+    "La Cañada",
+    "El Alquián",
+    "Retamar",
+    "Pescadería",
+    "Huércal de Almería",
+    "Polígono La Juaida"
+  ],
+  "vias": [
+    "A-7",
+    "A-92",
+    "AL-12",
+    "N-340a"
+  ],
+  "consejo": {
+    "titulo": "Entre invernaderos",
+    "texto": "Si te paras en un camino de invernaderos, mándanos tu ubicación por WhatsApp: muchos caminos no tienen nombre y así llegamos sin perdernos."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en los caminos de invernaderos?",
+      "a": "Sí. Con tu ubicación elegimos la grúa que cabe."
+    },
+    {
+      "q": "¿Lleváis furgonetas y camiones pequeños de reparto?",
+      "a": "Sí. Dinos modelo y carga y te damos el precio."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Almería."
+}

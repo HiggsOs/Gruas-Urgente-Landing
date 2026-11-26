@@ -1,0 +1,49 @@
+{
+  "orden": 58,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Alcorcón",
+  "ciudadCorta": "Alcorcón",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.3458,
+    "lng": -3.8249
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Alcorcón trabajamos la A-5, la M-40, la M-50 y los polígonos de Urtinsa y San José de Valderas. Precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "Parque Lisboa",
+    "Parque Oeste",
+    "Ensanche Sur",
+    "San José de Valderas",
+    "Polígono Urtinsa",
+    "Polígono San José de Valderas",
+    "Polígono Ventorro del Cano"
+  ],
+  "vias": [
+    "A-5",
+    "M-40",
+    "M-50",
+    "R-5",
+    "M-406"
+  ],
+  "consejo": {
+    "titulo": "En la A-5 en hora punta",
+    "texto": "Si te paras en la A-5 con atasco, enciende las luces de emergencia, pon la baliza V-16 y sal por el lado del arcén. No cruces carriles a pie."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Móstoles y Leganés?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Me lleváis a un taller de Madrid?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Alcorcón."
+}

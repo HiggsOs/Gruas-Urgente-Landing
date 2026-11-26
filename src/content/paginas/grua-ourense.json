@@ -1,0 +1,48 @@
+{
+  "orden": 50,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Ourense",
+  "ciudadCorta": "Ourense",
+  "provincia": "Ourense",
+  "comunidad": "Galicia",
+  "geo": {
+    "lat": 42.3358,
+    "lng": -7.8639
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Ourense salimos a la A-52, la AG-53 y los polígonos de San Cibrao y Barreiros. Te damos el precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "Casco Vello",
+    "O Couto",
+    "A Ponte",
+    "O Vinteún",
+    "Mariñamansa",
+    "Polígono San Cibrao das Viñas",
+    "Polígono Barreiros"
+  ],
+  "vias": [
+    "A-52",
+    "AG-53",
+    "N-120",
+    "N-525"
+  ],
+  "consejo": {
+    "titulo": "Con calor en verano",
+    "texto": "Ourense se calienta mucho en verano. Si el coche se para al sol, no esperes dentro: busca sombra fuera de la calzada y llámanos."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en San Cibrao das Viñas?",
+      "a": "Sí, también furgonetas y maquinaria. Precio cerrado al llamar."
+    },
+    {
+      "q": "¿Me lleváis a Vigo o Santiago?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Ourense."
+}

@@ -1,0 +1,51 @@
+{
+  "orden": 45,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Valladolid",
+  "ciudadCorta": "Valladolid",
+  "provincia": "Valladolid",
+  "comunidad": "Castilla y León",
+  "geo": {
+    "lat": 41.6523,
+    "lng": -4.7245
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Valladolid las averías llegan desde la VA-20, la VA-30 y los polígonos de Argales y San Cristóbal. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Parquesol",
+    "Delicias",
+    "La Rondilla",
+    "Pajarillos",
+    "Huerta del Rey",
+    "Covaresa",
+    "Arroyo de la Encomienda",
+    "Polígono de Argales",
+    "Polígono San Cristóbal"
+  ],
+  "vias": [
+    "VA-20",
+    "VA-30",
+    "A-62",
+    "A-11",
+    "N-601"
+  ],
+  "consejo": {
+    "titulo": "Con niebla",
+    "texto": "Con niebla cerrada, enciende las antinieblas y las luces de emergencia, pon la baliza V-16 y espera lejos del coche, detrás del guardarraíl."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en los polígonos?",
+      "a": "Sí, también furgonetas y maquinaria. Te damos el precio cerrado al llamar."
+    },
+    {
+      "q": "¿Me lleváis a otra provincia?",
+      "a": "Sí. Dinos el destino y te damos el precio total."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Valladolid."
+}

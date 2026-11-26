@@ -1,0 +1,49 @@
+{
+  "orden": 61,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Badajoz",
+  "ciudadCorta": "Badajoz",
+  "provincia": "Badajoz",
+  "comunidad": "Extremadura",
+  "geo": {
+    "lat": 38.8794,
+    "lng": -6.9707
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Badajoz salimos a la A-5, la N-432 y la frontera de Caya. Te damos el precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Casco Antiguo",
+    "San Roque",
+    "Valdepasillas",
+    "Pardaleras",
+    "San Fernando",
+    "Cerro de Reyes",
+    "Gévora",
+    "Polígono El Nevero",
+    "Plataforma Logística"
+  ],
+  "vias": [
+    "A-5",
+    "N-432",
+    "N-523",
+    "EX-100"
+  ],
+  "consejo": {
+    "titulo": "Si vienes de Portugal",
+    "texto": "Si te paras cerca de la frontera de Caya, dinos si estás en el lado español o el portugués y el punto kilométrico. Te damos el precio antes de salir."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en Portugal?",
+      "a": "Llámanos con tu ubicación y te decimos si llegamos y cuánto cuesta."
+    },
+    {
+      "q": "¿Recogéis en El Nevero?",
+      "a": "Sí, también furgonetas y maquinaria."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Badajoz."
+}

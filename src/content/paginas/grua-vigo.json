@@ -1,0 +1,51 @@
+{
+  "orden": 49,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Vigo",
+  "ciudadCorta": "Vigo",
+  "provincia": "Pontevedra",
+  "comunidad": "Galicia",
+  "geo": {
+    "lat": 42.2406,
+    "lng": -8.7207
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Vigo trabajamos la AP-9, la A-55, la VG-20 y las cuestas de la ciudad. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Casco Vello",
+    "Centro",
+    "Bouzas",
+    "Teis",
+    "Coia",
+    "Castrelos",
+    "Navia",
+    "Lavadores",
+    "Polígono de Balaídos",
+    "Zona Franca"
+  ],
+  "vias": [
+    "AP-9",
+    "A-55",
+    "A-52",
+    "VG-20",
+    "AG-57"
+  ],
+  "consejo": {
+    "titulo": "En cuesta",
+    "texto": "Si el coche se para en una cuesta, echa el freno de mano, deja una marcha metida y gira las ruedas hacia el bordillo antes de bajar."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en la Zona Franca y Balaídos?",
+      "a": "Sí. Coordinamos contigo el acceso a la nave o al aparcamiento."
+    },
+    {
+      "q": "¿Me lleváis a Portugal?",
+      "a": "Sí. Dinos el destino y te damos el precio total."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Vigo."
+}

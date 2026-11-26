@@ -24,6 +24,9 @@ import fotoPequeno from '../assets/fotos/grua-coche-pequeno.webp';
 import fotoMoto from '../assets/fotos/grua-moto-averiada.webp';
 import fotoBateria from '../assets/fotos/arranque-bateria-pinzas.jpg';
 import fotoRueda from '../assets/fotos/cambio-rueda-pinchazo.jpg';
+import fotoAgricola from '../assets/sitio/maquinaria.webp';
+import fotoIndustrial from '../assets/sitio/maquinariaindustrial.jpg';
+import fotoElectrico from '../assets/sitio/grua-coche-electrico.webp';
 
 export interface PaginaData {
   tipo: 'ciudad' | 'servicio';
@@ -32,7 +35,8 @@ export interface PaginaData {
   ciudadCorta: string;
   provincia: string;
   comunidad: string;
-  minutos: number;
+  /** Número, o rango ("30–40") en la portada nacional */
+  minutos: number | string;
   precioDesde: number;
   intro: string;
   zonas: string[];
@@ -65,21 +69,51 @@ const { pagina, esPortada = false, slugActual = '', enlaces } = Astro.props;
 const { minutos, precioDesde, ciudadCorta } = pagina;
 
 /* ---------- Titular (coherencia con el anuncio) ---------- */
-const ambar = (t: string) => `<span class="text-ambar">${t}</span>`;
+// nowrap: la cifra de la promesa nunca se parte ("24 / H").
+const ambar = (t: string) => `<span class="whitespace-nowrap text-ambar">${t}</span>`;
 const titularPorServicio: Record<string, string> = {
   remolque: `Grúa en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
   moto: `Grúa para moto en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
   furgoneta: `Grúa para furgoneta en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
   bateria: `Arranque de batería en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
   rueda: `Cambio de rueda en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  electrico: `Grúa para eléctricos en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  tractor: `Grúa para tractores ${ambar('24 h')} en ${ciudadCorta}`,
+  maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${ciudadCorta}`,
   sinseguro: `Grúa sin seguro ${ambar(`desde ${precioDesde} €`)} en ${ciudadCorta}`,
 };
-const titular = titularPorServicio[pagina.servicio ?? 'remolque'];
+// Portada nacional: el gancho es la cobertura; los minutos se concretan por ciudad en el texto.
+const titularNacional: Record<string, string> = {
+  remolque: `Grúa urgente ${ambar('24 h')} en toda España`,
+  moto: `Grúa para moto ${ambar('24 h')} en toda España`,
+  furgoneta: `Grúa para furgoneta ${ambar('24 h')} en toda España`,
+  bateria: `Arranque de batería ${ambar('24 h')} en toda España`,
+  rueda: `Cambio de rueda ${ambar('24 h')} en toda España`,
+  electrico: `Grúa para eléctricos ${ambar('24 h')} en toda España`,
+  tractor: `Grúa para tractores ${ambar('24 h')} en toda España`,
+  maquinaria: `Traslado de maquinaria ${ambar('24 h')} en toda España`,
+  sinseguro: `Grúa sin seguro ${ambar(`desde ${precioDesde} €`)} en toda España`,
+};
+const titulares = esPortada ? titularNacional : titularPorServicio;
+const titular = titulares[pagina.servicio ?? 'remolque'];
 
 // Variantes permitidas por ?kw= o utm_term (lista cerrada: nunca se pinta texto de la URL).
-const variantes = { ...titularPorServicio };
+const variantes = { ...titulares };
 
-// En la portada, ?ciudad=<slug> cambia ciudad, minutos y precio a los de esa página.
+// En la portada, ?ciudad=<slug> pinta el titular de ciudad (minutos, precio y nombre de esa página).
+const plantillaCiudad = (m: string, p: string, c: string) => ({
+  remolque: `Grúa en ${ambar(`${m} min`)} en ${c}`,
+  moto: `Grúa para moto en ${ambar(`${m} min`)} en ${c}`,
+  furgoneta: `Grúa para furgoneta en ${ambar(`${m} min`)} en ${c}`,
+  bateria: `Arranque de batería en ${ambar(`${m} min`)} en ${c}`,
+  rueda: `Cambio de rueda en ${ambar(`${m} min`)} en ${c}`,
+  electrico: `Grúa para eléctricos en ${ambar(`${m} min`)} en ${c}`,
+  tractor: `Grúa para tractores ${ambar('24 h')} en ${c}`,
+  maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${c}`,
+  sinseguro: `Grúa sin seguro ${ambar(`desde ${p} €`)} en ${c}`,
+});
+const variantesCiudad = esPortada ? plantillaCiudad('__M__', '__P__', '__C__') : undefined;
+const numCiudades = enlaces.filter((e) => e.tipo === 'ciudad').length;
 const ciudadesPortada = esPortada
   ? Object.fromEntries(
       enlaces
@@ -89,7 +123,7 @@ const ciudadesPortada = esPortada
   : {};
 
 /* ---------- Servicios ---------- */
-const enCiudad = ` en ${ciudadCorta}`;
+const enCiudad = esPortada ? '' : ` en ${ciudadCorta}`;
 const servicios = [
   {
     id: 'remolque',
@@ -135,6 +169,33 @@ const servicios = [
     alt: 'Furgoneta blanca averiada cargada en una grúa de plataforma',
     icon: 'van' as const,
     msg: `Hola, necesito una grúa para furgoneta${enCiudad}.`,
+  },
+  {
+    id: 'electrico',
+    titulo: 'Coches eléctricos e híbridos',
+    texto: 'Sin batería o con avería: lo subimos entero a la plataforma, sin arrastrar las ruedas, como pide el fabricante.',
+    foto: fotoElectrico,
+    alt: 'Coche eléctrico conectado a un cargador en la calle',
+    icon: 'bolt' as const,
+    msg: `Hola, necesito una grúa para un coche eléctrico${enCiudad}.`,
+  },
+  {
+    id: 'tractor',
+    titulo: 'Tractores y maquinaria agrícola',
+    texto: 'Tractores, cosechadoras y aperos, del campo al taller o a otra finca. Dinos modelo y peso y te damos el precio.',
+    foto: fotoAgricola,
+    alt: 'Cosechadora roja junto a un campo de maíz',
+    icon: 'tractor' as const,
+    msg: `Hola, necesito trasladar un tractor o maquinaria agrícola${enCiudad}.`,
+  },
+  {
+    id: 'maquinaria',
+    titulo: 'Toros y maquinaria industrial',
+    texto: 'Carretillas elevadoras (toros), miniexcavadoras y maquinaria de obra o de almacén. Dinos modelo y medidas y te damos el precio.',
+    foto: fotoIndustrial,
+    alt: 'Operario con casco en la cabina de una máquina de obra, en un almacén con palés',
+    icon: 'forklift' as const,
+    msg: `Hola, necesito trasladar una carretilla elevadora o maquinaria industrial${enCiudad}.`,
   },
 ];
 // En páginas de servicio, ese servicio va primero.
@@ -200,11 +261,10 @@ const anio = new Date().getFullYear();
         <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6 lg:contents">
         <h1
           id="titular"
-          class="min-h-[5.5rem] text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:min-h-0 lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
+          class="min-h-[5.5rem] text-balance text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:min-h-0 lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
           data-variantes={JSON.stringify(variantes)}
           data-ciudades={esPortada ? JSON.stringify(ciudadesPortada) : undefined}
-          data-min={minutos}
-          data-precio={precioDesde}
+          data-variantes-ciudad={variantesCiudad ? JSON.stringify(variantesCiudad) : undefined}
           set:html={titular}
         />
         <script is:inline>
@@ -215,6 +275,9 @@ const anio = new Date().getFullYear();
             var v = JSON.parse(h.dataset.variantes);
             var kw = ((q.get('kw') || q.get('utm_term') || '') + '').toLowerCase();
             var key =
+              /tractor|agricol|cosechadora/.test(kw) ? 'tractor' :
+              /toro|carretilla|maquinaria|excavadora|industrial/.test(kw) ? 'maquinaria' :
+              /electric|hibrid|tesla/.test(kw) ? 'electrico' :
               /moto|scooter/.test(kw) ? 'moto' :
               /furgo/.test(kw) ? 'furgoneta' :
               /bater|arranc|no arranca/.test(kw) ? 'bateria' :
@@ -224,13 +287,18 @@ const anio = new Date().getFullYear();
             if (h.dataset.ciudades) {
               var c = JSON.parse(h.dataset.ciudades)[(q.get('ciudad') || '').toLowerCase()];
               if (c) {
-                var base = html || h.innerHTML;
-                html = base
-                  .split(h.dataset.min + ' min').join(c.m + ' min')
-                  .split(h.dataset.precio + ' €').join(c.p + ' €')
-                  .replace(/ en [^<]+$/, ' en ' + c.c);
-                document.querySelectorAll('[data-ciudad-txt]').forEach(function (n) { n.textContent = c.c; });
-                document.querySelectorAll('[data-precio-txt]').forEach(function (n) { n.textContent = c.p; });
+                var vc = JSON.parse(h.dataset.variantesCiudad);
+                html = vc[key || 'remolque']
+                  .split('__M__').join(c.m)
+                  .split('__P__').join(c.p)
+                  .split('__C__').join(c.c);
+                // Marca antes del primer pintado: el CSS muestra las piezas de ciudad sin saltos.
+                document.documentElement.setAttribute('data-ciudad', '');
+                // Textos más abajo en el documento: se rellenan cuando existen.
+                document.addEventListener('DOMContentLoaded', function () {
+                  document.querySelectorAll('[data-ciudad-txt]').forEach(function (n) { n.textContent = c.c; });
+                  document.querySelectorAll('[data-precio-txt]').forEach(function (n) { n.textContent = c.p; });
+                });
               }
             }
             if (html) h.innerHTML = html;
@@ -238,7 +306,11 @@ const anio = new Date().getFullYear();
         </script>
 
         <ul class="-mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label="Condiciones del servicio">
-          <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0 lg:gap-2 lg:rounded-[4px] lg:border-2 lg:border-r-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2"><Icon name="clock" size={18} class="shrink-0" /><span>24 h · 365 días</span></li>
+          <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0 lg:gap-2 lg:rounded-[4px] lg:border-2 lg:border-r-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2"><Icon name="clock" size={18} class="shrink-0" />{esPortada ? (
+            <span><span class="in-data-ciudad:hidden">365 días al año</span><span class="hidden in-data-ciudad:inline">24 h · 365 días</span></span>
+          ) : (
+            <span>24 h · 365 días</span>
+          )}</li>
           <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2 lg:rounded-[4px] lg:border-2 lg:border-ambar lg:bg-asfalto lg:px-3.5 lg:py-2"><span>Desde <span data-precio-txt>{precioDesde}</span> €</span></li>
           <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0 lg:rounded-[4px] lg:border-2 lg:border-t-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2">Precio cerrado</li>
         </ul>
@@ -248,9 +320,17 @@ const anio = new Date().getFullYear();
 
       <div class="mt-5 lg:relative lg:z-10 lg:mt-5">
 
-        <p class="max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[52ch] lg:text-xl lg:leading-8">
-          <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
-          <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
+        <p class="max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[44ch] lg:text-xl lg:leading-8">
+          {esPortada && (
+            <span class="in-data-ciudad:hidden">
+              <strong class="font-semibold">Llegamos en {minutos} min en {numCiudades} ciudades.</strong>
+              <span class="text-niebla-osc"> Si estás en otro punto, te decimos al momento si llegamos y cuánto cuesta. Sin seguro y con precio cerrado antes de salir.</span>
+            </span>
+          )}
+          <span class:list={[esPortada && 'hidden in-data-ciudad:inline']}>
+            <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
+            <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
+          </span>
         </p>
 
         <div class="mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
@@ -449,9 +529,11 @@ const anio = new Date().getFullYear();
   <section class="py-12 md:py-20" aria-labelledby="cobertura">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
       <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+        <!-- Fila 1: zonas y vías | consejo. Fila 2: ciudades a todo el ancho (la lista crece). -->
+        <div class="md:col-span-2 md:grid md:grid-cols-2 md:items-start md:gap-14">
         <div>
           <h2 id="cobertura" class="h2">
-            {pagina.tipo === 'servicio' ? `Dónde te recogemos` : `Grúa en ${pagina.ciudad}: zonas y vías`}
+            {esPortada ? `Dónde trabajamos: zonas y vías` : pagina.tipo === 'servicio' ? `Dónde te recogemos` : `Grúa en ${pagina.ciudad}: zonas y vías`}
           </h2>
           <p class="mt-4 max-w-[60ch]">{pagina.intro}</p>
 
@@ -465,20 +547,22 @@ const anio = new Date().getFullYear();
             {pagina.vias.map((v) => <li class="rounded-[4px] border-2 border-asfalto bg-linea px-2.5 py-1 font-display text-lg leading-6 font-bold text-asfalto shadow-[inset_0_0_0_2px_var(--color-linea),inset_0_0_0_3px_var(--color-asfalto)]">{v}</li>)}
           </ul>
 
-          <div class="mt-8 rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5">
+        </div>
+
+          <div class="mt-8 rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5 md:mt-[4.25rem]">
             <h3 class="flex items-center gap-2 text-xl font-bold uppercase"><Icon name="shield" size={22} class="text-ambar-texto" /> {pagina.consejo.titulo}</h3>
             <p class="mt-2">{pagina.consejo.texto}</p>
           </div>
         </div>
 
-        <nav aria-label="Ciudades con servicio de grúa">
-          <h3 class="text-xl font-bold uppercase">Grúa urgente en otras ciudades</h3>
-          <div class="mt-4 space-y-6">
+        <nav aria-label="Ciudades con servicio de grúa" class="md:col-span-2">
+          <h3 class="text-xl font-bold uppercase">{esPortada ? 'Ciudades con grúa urgente' : 'Grúa urgente en otras ciudades'}</h3>
+          <div class="mt-4 gap-10 sm:columns-2 lg:columns-4">
             {
               Object.entries(porComunidad).map(([comunidad, lista]) => (
-                <div>
+                <div class="mb-6 break-inside-avoid">
                   <p class="text-sm font-semibold text-arcen">{comunidad}</p>
-                  <ul class="mt-2 grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+                  <ul class="mt-2 grid grid-cols-2 gap-x-4">
                     {lista.map((e) => (
                       <li>
                         {e.slug === slugActual ? (
@@ -496,9 +580,9 @@ const anio = new Date().getFullYear();
             }
             {
               serviciosLocales.length > 0 && (
-                <div>
-                  <p class="text-sm font-semibold text-arcen">Servicios en Barcelona</p>
-                  <ul class="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                <div class="mb-6 break-inside-avoid">
+                  <p class="text-sm font-semibold text-arcen">Servicios en toda España</p>
+                  <ul class="mt-2 grid grid-cols-1 gap-x-4">
                     {serviciosLocales.map((e) => (
                       <li>
                         {e.slug === slugActual ? (

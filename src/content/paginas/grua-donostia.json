@@ -1,0 +1,50 @@
+{
+  "orden": 37,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Donostia-San Sebastián",
+  "ciudadCorta": "Donostia",
+  "provincia": "Gipuzkoa",
+  "comunidad": "País Vasco",
+  "geo": {
+    "lat": 43.3183,
+    "lng": -1.9812
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Donostia trabajamos la AP-8, la A-15 y las calles estrechas de la Parte Vieja. Te damos el precio cerrado antes de salir.",
+  "zonas": [
+    "Parte Vieja",
+    "Centro",
+    "Gros",
+    "Amara",
+    "Antiguo",
+    "Egia",
+    "Intxaurrondo",
+    "Altza",
+    "Martutene",
+    "Ibaeta"
+  ],
+  "vias": [
+    "AP-8",
+    "A-15",
+    "GI-20",
+    "N-I"
+  ],
+  "consejo": {
+    "titulo": "Con lluvia",
+    "texto": "Con lluvia fuerte, sal del coche por el lado contrario al tráfico, ponte el chaleco y espera fuera de la calzada. Pon la baliza V-16 aunque sea de día."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en la Parte Vieja?",
+      "a": "Sí. Coordinamos contigo el acceso y el punto de carga."
+    },
+    {
+      "q": "¿Me lleváis a Irun o Hendaia?",
+      "a": "Sí. Dinos el destino y te damos el precio total."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Donostia."
+}

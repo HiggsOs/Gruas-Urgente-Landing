@@ -1,0 +1,50 @@
+{
+  "orden": 40,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Jerez de la Frontera",
+  "ciudadCorta": "Jerez",
+  "provincia": "Cádiz",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 36.6866,
+    "lng": -6.1371
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Jerez salimos a la AP-4, la A-4 y los polígonos del Portal y el Parque Empresarial. Precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "San Miguel",
+    "Santiago",
+    "La Granja",
+    "Estancia Barrera",
+    "Picadueña",
+    "La Asunción",
+    "Guadalcacín",
+    "Polígono El Portal",
+    "Parque Empresarial"
+  ],
+  "vias": [
+    "AP-4",
+    "A-4",
+    "A-381",
+    "A-480"
+  ],
+  "consejo": {
+    "titulo": "En días de Gran Premio",
+    "texto": "Con el Gran Premio de motos los accesos al circuito se colapsan. Si te paras, sal del coche por el lado del arcén y dinos el punto exacto: buscamos la entrada más rápida."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis motos en el circuito?",
+      "a": "Sí. Llevamos grúa con cinchas y calzo de rueda."
+    },
+    {
+      "q": "¿Me lleváis a Cádiz o El Puerto?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Jerez."
+}

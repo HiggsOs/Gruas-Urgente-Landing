@@ -1,0 +1,50 @@
+{
+  "orden": 35,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Tenerife",
+  "ciudadCorta": "Tenerife",
+  "provincia": "Santa Cruz de Tenerife",
+  "comunidad": "Canarias",
+  "geo": {
+    "lat": 28.2916,
+    "lng": -16.6291
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Tenerife trabajamos el sur turístico, el norte y las carreteras de montaña. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Adeje",
+    "Arona",
+    "Los Cristianos",
+    "Playa de las Américas",
+    "Granadilla",
+    "Puerto de la Cruz",
+    "La Orotava",
+    "Los Realejos",
+    "Icod de los Vinos",
+    "Candelaria"
+  ],
+  "vias": [
+    "TF-1",
+    "TF-5",
+    "TF-82",
+    "TF-21"
+  ],
+  "consejo": {
+    "titulo": "En carretera de montaña",
+    "texto": "En las subidas al Teide y la TF-82, si el coche se calienta para en un ensanche, no abras el tapón del radiador en caliente y llámanos con el punto kilométrico."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis coches de alquiler en el sur?",
+      "a": "Sí. Te llevamos a la oficina de alquiler o al taller que te indiquen, con precio cerrado."
+    },
+    {
+      "q": "¿Subís a la zona del Teide?",
+      "a": "Llámanos con tu ubicación y te decimos el tiempo y el precio."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Tenerife."
+}

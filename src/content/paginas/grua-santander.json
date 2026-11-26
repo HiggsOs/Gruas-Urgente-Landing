@@ -1,0 +1,50 @@
+{
+  "orden": 56,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Santander",
+  "ciudadCorta": "Santander",
+  "provincia": "Cantabria",
+  "comunidad": "Cantabria",
+  "geo": {
+    "lat": 43.4623,
+    "lng": -3.81
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Santander salimos a la S-10, la S-20, la A-67 y la zona del ferry. Te damos el precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Puertochico",
+    "El Sardinero",
+    "Cazoña",
+    "Castilla-Hermida",
+    "Monte",
+    "Cueto",
+    "Peñacastillo",
+    "Nueva Montaña",
+    "Polígono de Raos"
+  ],
+  "vias": [
+    "S-10",
+    "S-20",
+    "A-67",
+    "A-8"
+  ],
+  "consejo": {
+    "titulo": "Al bajar del ferry",
+    "texto": "Si el coche no arranca al desembarcar, avisa al personal del barco y llámanos: coordinamos la recogida en la terminal."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en la terminal del ferry?",
+      "a": "Sí. Coordinamos contigo el acceso con la terminal."
+    },
+    {
+      "q": "¿Me lleváis a Torrelavega o Bilbao?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Santander."
+}

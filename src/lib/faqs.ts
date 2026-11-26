@@ -6,7 +6,7 @@ export interface Faq {
 }
 
 /** Preguntas comunes a todas las páginas (sin seguro, precio, tiempos, pago). */
-export function faqsGenerales(d: { ciudadCorta: string; minutos: number; precioDesde: number }): Faq[] {
+export function faqsGenerales(d: { ciudadCorta: string; minutos: number | string; precioDesde: number }): Faq[] {
   return [
     {
       q: 'No tengo seguro con asistencia. ¿Me atendéis?',

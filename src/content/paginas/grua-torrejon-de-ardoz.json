@@ -1,0 +1,48 @@
+{
+  "orden": 59,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Torrejón de Ardoz",
+  "ciudadCorta": "Torrejón",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.457,
+    "lng": -3.4797
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Torrejón salimos a la A-2, la M-50, la R-2 y los polígonos de Casablanca y Las Monjas. Te damos el precio cerrado por teléfono.",
+  "zonas": [
+    "Centro",
+    "Fresnos",
+    "Soto Henares",
+    "Parque Granada",
+    "Veredillas",
+    "Las Fronteras",
+    "Polígono Casablanca",
+    "Polígono Las Monjas"
+  ],
+  "vias": [
+    "A-2",
+    "M-50",
+    "R-2",
+    "M-206"
+  ],
+  "consejo": {
+    "titulo": "En la A-2 con camiones",
+    "texto": "El Corredor del Henares lleva mucho camión. Si te paras, sal por el lado derecho, ponte el chaleco y espera detrás del guardarraíl."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Alcalá y San Fernando?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis furgonetas de reparto en los polígonos?",
+      "a": "Sí. Dinos modelo y carga y te damos el precio."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Torrejón."
+}

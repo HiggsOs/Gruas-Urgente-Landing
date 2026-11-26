@@ -1,0 +1,50 @@
+{
+  "orden": 30,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Murcia",
+  "ciudadCorta": "Murcia",
+  "provincia": "Murcia",
+  "comunidad": "Región de Murcia",
+  "geo": {
+    "lat": 37.9922,
+    "lng": -1.1307
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Murcia trabajamos la A-7, la A-30 y la huerta, donde los caminos estrechos complican la carga. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "El Carmen",
+    "La Flota",
+    "Vista Alegre",
+    "Espinardo",
+    "El Palmar",
+    "Santiago y Zaraiche",
+    "Puente Tocinos",
+    "Churra",
+    "Polígono Oeste"
+  ],
+  "vias": [
+    "A-7",
+    "A-30",
+    "MU-30",
+    "RM-1"
+  ],
+  "consejo": {
+    "titulo": "Con calor en la autovía",
+    "texto": "En verano no esperes dentro del coche parado al sol. Sal por el lado contrario al tráfico, busca sombra detrás del guardarraíl y llámanos con la última salida que has pasado."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en los caminos de la huerta?",
+      "a": "Sí. Dinos el carril o comparte tu ubicación por WhatsApp y elegimos la grúa que cabe."
+    },
+    {
+      "q": "¿Lleváis tractores y maquinaria agrícola?",
+      "a": "Sí. Dinos modelo y peso y te damos el precio cerrado."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Murcia."
+}

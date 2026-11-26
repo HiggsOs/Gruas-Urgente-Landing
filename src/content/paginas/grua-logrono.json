@@ -1,0 +1,50 @@
+{
+  "orden": 60,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Logroño",
+  "ciudadCorta": "Logroño",
+  "provincia": "La Rioja",
+  "comunidad": "La Rioja",
+  "geo": {
+    "lat": 42.4627,
+    "lng": -2.445
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Logroño trabajamos la AP-68, la LO-20 y los caminos de viñedo. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Casco Antiguo",
+    "Centro",
+    "Cascajos",
+    "Yagüe",
+    "Varea",
+    "El Cubo",
+    "Valdegastea",
+    "Lardero",
+    "Polígono Cantabria",
+    "Polígono La Portalada"
+  ],
+  "vias": [
+    "AP-68",
+    "LO-20",
+    "A-12",
+    "N-232"
+  ],
+  "consejo": {
+    "titulo": "En vendimia",
+    "texto": "En vendimia hay tractores y remolques en las carreteras. Si te paras en un camino de viña, mándanos la ubicación por WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "¿Lleváis tractores y maquinaria agrícola?",
+      "a": "Sí. Dinos modelo y peso y te damos el precio cerrado."
+    },
+    {
+      "q": "¿Me lleváis a Pamplona o Vitoria?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Logroño."
+}

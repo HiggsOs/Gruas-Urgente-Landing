@@ -1,0 +1,50 @@
+{
+  "orden": 62,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Lleida",
+  "ciudadCorta": "Lleida",
+  "provincia": "Lleida",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.6176,
+    "lng": 0.62
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Lleida trabajamos la A-2, la AP-2, la A-22 y los caminos de fruta del Segrià. Precio cerrado por teléfono, con o sin seguro.",
+  "zonas": [
+    "Centre Històric",
+    "Cappont",
+    "Balàfia",
+    "Pardinyes",
+    "Ciutat Jardí",
+    "Secà de Sant Pere",
+    "Bordeta",
+    "Magraners",
+    "Polígon El Segre"
+  ],
+  "vias": [
+    "A-2",
+    "AP-2",
+    "A-22",
+    "C-13",
+    "N-240"
+  ],
+  "consejo": {
+    "titulo": "Con boira",
+    "texto": "Con la boira de invierno la visibilidad baja a pocos metros. Enciende las antinieblas y las luces de emergencia, pon la baliza V-16 y espera lejos del coche."
+  },
+  "faqs": [
+    {
+      "q": "¿Lleváis tractores y maquinaria agrícola?",
+      "a": "Sí. Dinos modelo y peso y te damos el precio cerrado."
+    },
+    {
+      "q": "¿Me lleváis a Barcelona?",
+      "a": "Sí. Precio total cerrado antes de salir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Lleida."
+}

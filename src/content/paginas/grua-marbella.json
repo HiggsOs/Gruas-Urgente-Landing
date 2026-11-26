@@ -1,0 +1,50 @@
+{
+  "orden": 43,
+  "publicada": true,
+  "tipo": "ciudad",
+  "ciudad": "Marbella",
+  "ciudadCorta": "Marbella",
+  "provincia": "Málaga",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 36.5101,
+    "lng": -4.8825
+  },
+  "minutos": 40,
+  "precioDesde": 100,
+  "valoresProvisionales": true,
+  "intro": "En Marbella trabajamos la A-7, la AP-7 y las urbanizaciones de la Milla de Oro y Nueva Andalucía. Precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Centro",
+    "Casco Antiguo",
+    "Puerto Banús",
+    "Nueva Andalucía",
+    "San Pedro Alcántara",
+    "Río Real",
+    "Las Chapas",
+    "Elviria",
+    "Guadalmina",
+    "Polígono La Ermita"
+  ],
+  "vias": [
+    "A-7",
+    "AP-7",
+    "A-355",
+    "A-397"
+  ],
+  "consejo": {
+    "titulo": "En la carretera de Ronda",
+    "texto": "La A-397 tiene curvas y poco arcén. Si te paras, enciende las luces de emergencia, pon la baliza V-16 y espera fuera del coche en un punto visible."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en urbanizaciones privadas?",
+      "a": "Sí. Avisa en la entrada y coordinamos contigo el acceso."
+    },
+    {
+      "q": "¿Trasladáis coches de alta gama?",
+      "a": "Sí, en plataforma y con cinchas a rueda."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necesito una grúa en Marbella."
+}
