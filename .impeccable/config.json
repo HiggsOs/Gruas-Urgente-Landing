@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/Landing.astro"
+        ],
+        "createdAt": "2026-11-26T18:02:50.355Z",
+        "reason": "Claude, from DESIGN.md: the hero condition plates are the documented road-sign 'placa' (2px border, 4px radius); pre-existing, not touched by the motion change"
+      }
+    ]
+  }
+}

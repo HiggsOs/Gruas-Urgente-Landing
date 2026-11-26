@@ -225,7 +225,7 @@ const anio = new Date().getFullYear();
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ambar focus:px-4 focus:py-3 focus:text-asfalto">Saltar al contenido</a>
 
 <!-- 1. Cabecera -->
-<header class="sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
+<header class="cabecera sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
     <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
       <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
@@ -255,7 +255,7 @@ const anio = new Date().getFullYear();
         <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6 lg:contents">
         <h1
           id="titular"
-          class="min-h-[5.5rem] text-balance text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:min-h-0 lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
+          class="h-titular min-h-[5.5rem] text-balance text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:min-h-0 lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
           data-variantes={JSON.stringify(variantes)}
           data-ciudades={esPortada ? JSON.stringify(ciudadesPortada) : undefined}
           data-variantes-ciudad={variantesCiudad ? JSON.stringify(variantesCiudad) : undefined}
@@ -299,7 +299,7 @@ const anio = new Date().getFullYear();
           })();
         </script>
 
-        <ul class="-mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label="Condiciones del servicio">
+        <ul style="--i:1" class="h-entra -mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label="Condiciones del servicio">
           <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0 lg:gap-2 lg:rounded-[4px] lg:border-2 lg:border-r-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2"><Icon name="clock" size={18} class="shrink-0" />{esPortada ? (
             <span><span class="in-data-ciudad:hidden">365 días al año</span><span class="hidden in-data-ciudad:inline">24 h · 365 días</span></span>
           ) : (
@@ -314,7 +314,7 @@ const anio = new Date().getFullYear();
 
       <div class="mt-5 lg:relative lg:z-10 lg:mt-5">
 
-        <p class="max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[44ch] lg:text-xl lg:leading-8">
+        <p style="--i:2" class="h-entra max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[44ch] lg:text-xl lg:leading-8">
           {esPortada && (
             <span class="in-data-ciudad:hidden">
               <strong class="font-semibold">Llegamos en {minutos} min en {numCiudades} ciudades.</strong>
@@ -327,7 +327,7 @@ const anio = new Date().getFullYear();
           </span>
         </p>
 
-        <div class="mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
+        <div style="--i:3" class="h-entra mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
           <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl lg:relative lg:!min-h-20 lg:rounded-none lg:rounded-l-[6px] lg:!text-[1.75rem] lg:focus-visible:z-10" />
           <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14 lg:relative lg:!min-h-20 lg:rounded-none lg:focus-visible:z-10" />
           <button
@@ -346,7 +346,7 @@ const anio = new Date().getFullYear();
 
       <div class="mt-8 flex flex-col lg:absolute lg:inset-0 lg:mt-0">
         <div class="h-2 w-full shrink-0 rounded-t-[6px] bg-ambar lg:hidden" aria-hidden="true"></div>
-        <div class="relative lg:h-full">
+        <div class="relative overflow-hidden rounded-b-[6px] lg:h-full lg:rounded-none">
         <Picture
           src={fotoHero}
           formats={['avif', 'webp']}
@@ -354,7 +354,7 @@ const anio = new Date().getFullYear();
           widths={[480, 760, 1100, 1600, 2048]}
           sizes="100vw"
           alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
-          class="aspect-[16/10] w-full rounded-b-[6px] object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:object-[70%_30%]"
+          class="h-foto aspect-[16/10] w-full rounded-b-[6px] object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:object-[70%_30%]"
           loading="eager"
           fetchpriority="high"
         />
@@ -374,7 +374,7 @@ const anio = new Date().getFullYear();
   <section class="py-12 md:py-20" aria-labelledby="confianza">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
       <div class="grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
-        <div class="min-w-0">
+        <div class="revela min-w-0">
           <h2 id="confianza" class="h2">Grúas reales. Precio claro desde la primera llamada.</h2>
           <ul class="mt-6 space-y-5">
             <li class="flex gap-3">
@@ -411,22 +411,24 @@ const anio = new Date().getFullYear();
           }
         </div>
 
-        <div class="min-w-0">
+        <div class="revela min-w-0" style="--i:1">
           <ul class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0" aria-label="Fotos de servicios realizados">
             {
               galeria.map((g, i) => (
                 <li class:list={['w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto', i < 2 ? 'md:col-span-3' : 'md:col-span-2']}>
                   <figure>
-                    <Picture
-                      src={g.foto}
-                      formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-                      widths={[360, 560]}
-                      sizes="(min-width: 768px) 30vw, 78vw"
-                      alt={g.alt}
-                      class:list={['w-full rounded-[6px] object-cover', 'aspect-[4/3]', i >= 2 && 'md:aspect-square']}
-                      loading="lazy"
-                    />
+                    <div class="foto-zoom overflow-hidden rounded-[6px]">
+                      <Picture
+                        src={g.foto}
+                        formats={['avif', 'webp']}
+                        fallbackFormat="jpg"
+                        widths={[360, 560]}
+                        sizes="(min-width: 768px) 30vw, 78vw"
+                        alt={g.alt}
+                        class:list={['w-full rounded-[6px] object-cover', 'aspect-[4/3]', i >= 2 && 'md:aspect-square']}
+                        loading="lazy"
+                      />
+                    </div>
                     <figcaption class="mt-2 text-sm font-semibold text-arcen">{g.pie}</figcaption>
                   </figure>
                 </li>
@@ -439,8 +441,8 @@ const anio = new Date().getFullYear();
       {
         tieneResenas && (
           <ul class="mt-10 grid gap-4 md:grid-cols-3">
-            {resenas.items.map((r: any) => (
-              <li class="rounded-[6px] border border-borde p-5">
+            {resenas.items.map((r: any, i: number) => (
+              <li class="revela rounded-[6px] border border-borde p-5" style={`--i:${i}`}>
                 <p class="flex text-ambar" aria-label={`${r.estrellas} de 5 estrellas`}>
                   {Array.from({ length: r.estrellas }).map(() => <Icon name="star" size={18} />)}
                 </p>
@@ -459,21 +461,23 @@ const anio = new Date().getFullYear();
   <!-- 4. Servicios -->
   <section class="bg-niebla py-12 md:py-20" aria-labelledby="servicios">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
-      <h2 id="servicios" class="h2 max-w-xl">Qué te solucionamos en <span data-ciudad-txt>{ciudadCorta}</span></h2>
+      <h2 id="servicios" class="revela h2 max-w-xl">Qué te solucionamos en <span data-ciudad-txt>{ciudadCorta}</span></h2>
       <ul class="mt-8 divide-y divide-borde overflow-hidden rounded-[6px] border border-borde bg-linea">
         {
           servicios.map((s, i) => (
-            <li class:list={['grid grid-cols-[5.5rem_1fr] gap-4 p-4 md:grid-cols-[10rem_1fr_auto] md:items-center md:gap-8 md:p-6', i === 0 && pagina.servicio ? 'bg-[#fff8e6]' : '']}>
-              <Picture
-                src={s.foto}
-                formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-                widths={[176, 320]}
-                sizes="(min-width: 768px) 160px, 88px"
-                alt={s.alt}
-                class="aspect-square w-full rounded-[4px] object-cover md:aspect-[4/3]"
-                loading="lazy"
-              />
+            <li class:list={['servicio-fila revela relative grid grid-cols-[5.5rem_1fr] gap-4 p-4 md:grid-cols-[10rem_1fr_auto] md:items-center md:gap-8 md:p-6', i === 0 && pagina.servicio ? 'bg-[#fff8e6]' : '']}>
+              <div class="foto-zoom self-start overflow-hidden rounded-[4px] md:self-auto">
+                <Picture
+                  src={s.foto}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[176, 320]}
+                  sizes="(min-width: 768px) 160px, 88px"
+                  alt={s.alt}
+                  class="aspect-square w-full rounded-[4px] object-cover md:aspect-[4/3]"
+                  loading="lazy"
+                />
+              </div>
               <div>
                 <h3 class="flex items-center gap-2 text-[1.625rem] leading-7 font-bold uppercase">
                   <Icon name={s.icon} size={22} class="text-ambar-texto" />
@@ -497,7 +501,7 @@ const anio = new Date().getFullYear();
   <!-- 5. Cómo funciona -->
   <section class="sobre-asfalto bg-asfalto py-12 text-linea md:py-20" aria-labelledby="como">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
-      <h2 id="como" class="h2">Cómo funciona</h2>
+      <h2 id="como" class="revela h2">Cómo funciona</h2>
       <ol class="mt-8 grid gap-0 md:grid-cols-3 md:gap-8">
         {
           [
@@ -505,9 +509,9 @@ const anio = new Date().getFullYear();
             { t: 'Te damos precio cerrado', d: 'Antes de salir sabes cuánto cuesta y cuándo llegamos. Sin sorpresas al final.' },
             { t: 'Llegamos y lo resolvemos', d: 'Arrancamos, cambiamos la rueda o cargamos el vehículo y lo llevamos adonde nos digas.' },
           ].map((p, i) => (
-            <li class="relative grid grid-cols-[3.5rem_1fr] gap-4 pb-8 last:pb-0 md:block md:pb-0">
+            <li class="revela relative grid grid-cols-[3.5rem_1fr] gap-4 pb-8 last:pb-0 md:block md:pb-0" style={`--i:${i}`}>
               <span class="font-display text-[3.5rem] leading-none font-extrabold text-ambar" aria-hidden="true">{i + 1}</span>
-              {i < 2 && <span class="absolute top-16 bottom-2 left-[1.05rem] w-[3px] bg-[repeating-linear-gradient(to_bottom,#3a3e47_0_10px,transparent_10px_18px)] md:hidden" aria-hidden="true" />}
+              {i < 2 && <span class="paso-guia absolute top-16 bottom-2 left-[1.05rem] w-[3px] bg-[repeating-linear-gradient(to_bottom,#3a3e47_0_10px,transparent_10px_18px)] md:hidden" aria-hidden="true" />}
               <div>
                 <h3 class="text-2xl font-bold uppercase md:mt-3">{p.t}</h3>
                 <p class="mt-1.5 text-niebla-osc">{p.d}</p>
@@ -523,14 +527,14 @@ const anio = new Date().getFullYear();
   <section class="py-12 md:py-20" aria-labelledby="cobertura">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
-        <div>
+        <div class="revela">
           <h2 id="cobertura" class="h2 text-balance">
             {esPortada ? `Dónde trabajamos: zonas y vías` : pagina.tipo === 'servicio' ? `Dónde te recogemos` : `Grúa en ${pagina.ciudad}: zonas y vías`}
           </h2>
           <p class="mt-4 max-w-[60ch]">{pagina.intro}</p>
         </div>
 
-        <aside class="rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5" aria-labelledby="consejo">
+        <aside style="--i:1" class="revela rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5" aria-labelledby="consejo">
           <h3 id="consejo" class="flex items-center gap-2 text-xl font-bold uppercase">
             <Icon name="shield" size={22} class="shrink-0 text-ambar-texto" /> {pagina.consejo.titulo}
           </h3>
@@ -539,7 +543,7 @@ const anio = new Date().getFullYear();
       </div>
 
       <!-- Ficha: una fila por dato, rótulo a la izquierda -->
-      <dl class="mt-10 md:mt-12">
+      <dl class="revela mt-10 md:mt-12">
         <div class="grid gap-3 border-t-2 border-asfalto py-5 md:grid-cols-[13rem_1fr] md:gap-8">
           <dt class="font-display text-xl leading-7 font-bold uppercase">Carreteras y accesos</dt>
           <dd>
@@ -561,7 +565,7 @@ const anio = new Date().getFullYear();
       </dl>
 
       <!-- Cobertura interactiva: mapa + selector de comunidad -->
-      <nav aria-labelledby="directorio" class="mt-8 md:mt-10">
+      <nav aria-labelledby="directorio" class="revela mt-8 md:mt-10">
         <h3 id="directorio" class="h2 text-balance">{esPortada ? 'Ciudades con grúa urgente' : 'Grúa urgente en otras ciudades'}</h3>
         <p class="mt-2 max-w-[60ch] text-arcen">Elige tu comunidad y te enseñamos sus ciudades y lo que tardamos en llegar.</p>
         <div class="mt-6">
@@ -576,7 +580,7 @@ const anio = new Date().getFullYear();
     <div class="mx-auto grid max-w-6xl gap-8 px-4 md:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
       <!-- Rótulo + salida directa: en escritorio queda fijo mientras se leen las respuestas -->
       <div class="lg:sticky lg:top-24 lg:self-start">
-        <h2 id="faq" class="faq-titulo">Preguntas frecuentes</h2>
+        <h2 id="faq" class="revela faq-titulo">Preguntas frecuentes</h2>
         <p class="mt-3 max-w-[34ch] text-arcen">Lo que más nos preguntan desde la carretera. Si la tuya no está, te la respondemos al teléfono.</p>
         <div class="faq-salida sobre-asfalto mt-8 hidden lg:block">
           <p class="font-display text-xl leading-6 font-bold uppercase">¿No está tu pregunta?</p>
@@ -587,7 +591,7 @@ const anio = new Date().getFullYear();
         </div>
       </div>
 
-      <div class="faq-lista">
+      <div class="revela faq-lista" style="--i:1">
         {
           faqs.map((f, i) => (
             <details class="faq" open={i === 0}>
@@ -618,7 +622,7 @@ const anio = new Date().getFullYear();
   <section class="sobre-asfalto bg-asfalto text-linea" aria-labelledby="cierre">
     <div class="linea-vial" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-4 py-12 md:flex md:items-center md:justify-between md:gap-10 md:px-6 md:py-16">
-      <div>
+      <div class="revela">
         <h2 id="cierre" class="text-[2.25rem] leading-[2.5rem] font-extrabold uppercase md:text-5xl md:leading-[3.25rem]">
           ¿Sigues parado? <span class="text-ambar">Te sacamos de ahí.</span>
         </h2>
