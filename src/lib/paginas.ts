@@ -30,6 +30,7 @@ export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
     servicio: p.data.servicio,
     minutos: p.data.minutos,
     precioDesde: p.data.precioDesde,
+    geo: p.data.geo,
   }));
 }
 
