@@ -45,7 +45,7 @@ export const TRACKING = {
 /** Valores por defecto de la portada cuando no llega ciudad en la URL. */
 export const DEFAULTS = {
   minutos: 30,
-  precioDesde: 69,
+  precioDesde: 100,
 };
 
 export const PAGO = {

@@ -187,7 +187,7 @@ const anio = new Date().getFullYear();
 <main id="contenido">
   <!-- 2. Bloque principal -->
   <section class="sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-10 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-12 md:px-6 md:pt-14 md:pb-16">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-10 md:grid-cols-[1.05fr_1fr] md:items-stretch md:gap-12 md:px-6 md:pt-14 md:pb-16">
       <div>
 
         <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]">
@@ -244,7 +244,7 @@ const anio = new Date().getFullYear();
           <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
         </p>
 
-        <div class="mt-6 grid gap-3 sm:max-w-md">
+        <div class="mt-6 grid gap-3 sm:max-w-md md:max-w-none">
           <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl" />
           <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14" />
           <button
@@ -261,8 +261,9 @@ const anio = new Date().getFullYear();
         </div>
       </div>
 
-      <figure class="relative">
-        <div class="h-2 w-full rounded-t-[6px] bg-ambar" aria-hidden="true"></div>
+      <div class="flex flex-col">
+        <div class="h-2 w-full shrink-0 rounded-t-[6px] bg-ambar" aria-hidden="true"></div>
+        <div class="relative md:flex-1">
         <Picture
           src={fotoHero}
           formats={['avif', 'webp']}
@@ -270,12 +271,12 @@ const anio = new Date().getFullYear();
           widths={[480, 760, 1100]}
           sizes="(min-width: 768px) 48vw, 100vw"
           alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
-          class="aspect-[16/10] w-full rounded-b-[6px] object-cover"
+          class="aspect-[16/10] w-full rounded-b-[6px] object-cover md:absolute md:inset-0 md:aspect-auto md:h-full"
           loading="eager"
           fetchpriority="high"
         />
-        <figcaption class="mt-2 text-sm text-niebla-osc">Servicio real de remolque en plataforma.</figcaption>
-      </figure>
+        </div>
+      </div>
     </div>
     <div class="linea-vial" aria-hidden="true"></div>
   </section>
@@ -334,7 +335,7 @@ const anio = new Date().getFullYear();
                       widths={[360, 560]}
                       sizes="(min-width: 768px) 30vw, 78vw"
                       alt={g.alt}
-                      class:list={['w-full rounded-[6px] object-cover', i < 2 ? 'aspect-[4/3]' : 'aspect-square']}
+                      class:list={['w-full rounded-[6px] object-cover', 'aspect-[4/3]', i >= 2 && 'md:aspect-square']}
                       loading="lazy"
                     />
                     <figcaption class="mt-2 text-sm font-semibold text-arcen">{g.pie}</figcaption>
