@@ -1,0 +1,48 @@
+{
+  "orden": 16,
+  "ciudad": "Blanes y Costa Brava sur",
+  "ciudadCorta": "Blanes",
+  "provincia": "Girona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.6741,
+    "lng": 2.7903
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "En Blanes, Lloret y Tossa el verano multiplica las averías: calor, atascos y aparcamientos llenos. Llegamos a la costa con precio cerrado y te sacamos de la carretera.",
+  "zonas": [
+    "Blanes",
+    "Lloret de Mar",
+    "Tossa de Mar",
+    "Malgrat de Mar",
+    "Palafolls",
+    "Pineda de Mar",
+    "Fenals",
+    "Sa Palomera"
+  ],
+  "vias": [
+    "C-32",
+    "N-II",
+    "GI-600",
+    "GI-682 Blanes–Lloret–Tossa"
+  ],
+  "consejo": {
+    "titulo": "En la carretera de curvas a Tossa",
+    "texto": "En la GI-682 no te quedes en una curva: avanza si puedes hasta un apartadero, pon el triángulo y llama desde fuera del coche."
+  },
+  "faqs": [
+    {
+      "q": "¿Trabajáis en agosto y festivos en la costa?",
+      "a": "Sí, 24 h los 365 días. En temporada alta te decimos el tiempo real de llegada al llamar."
+    },
+    {
+      "q": "¿Recogéis autocaravanas?",
+      "a": "Dinos modelo y longitud y te confirmamos la grúa y el precio."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Blanes.",
+  "publicada": true
+}

@@ -1,0 +1,50 @@
+{
+  "orden": 6,
+  "ciudad": "Mataró",
+  "ciudadCorta": "Mataró",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.5381,
+    "lng": 2.4445
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Entre la C-32 y la N-II, Mataró es el centro del Maresme y el punto donde más coches se quedan parados camino de la costa. Te recogemos en la ciudad o en la autopista con precio cerrado.",
+  "zonas": [
+    "Centre",
+    "Cerdanyola",
+    "Rocafonda",
+    "Peramàs",
+    "Via Europa",
+    "El Palau",
+    "Molins",
+    "Port de Mataró",
+    "Pla d'en Boet",
+    "Polígono Mata-Rocafonda"
+  ],
+  "vias": [
+    "C-32 (Autopista del Maresme)",
+    "N-II",
+    "C-60 hacia Granollers",
+    "Ronda Alfons X"
+  ],
+  "consejo": {
+    "titulo": "Avería en la C-32",
+    "texto": "Si te paras en la C-32, sitúate detrás de la bionda y dinos el sentido (Barcelona o Girona) y el número de la última salida que has pasado."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís todo el Maresme desde Mataró?",
+      "a": "Sí, de Mataró hacia Premià, Vilassar, Arenys, Calella y Pineda. Te damos el precio según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis motos en el puerto de Mataró?",
+      "a": "Sí, con plataforma y sujeción para moto. Dinos el modelo al llamar."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Mataró.",
+  "publicada": true
+}

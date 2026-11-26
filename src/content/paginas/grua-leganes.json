@@ -1,0 +1,48 @@
+{
+  "orden": 24,
+  "ciudad": "Leganés",
+  "ciudadCorta": "Leganés",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.3283,
+    "lng": -3.7635
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "Leganés se mueve por la M-40, la M-45 y la M-406. Te recogemos en Zarzaquemada, Leganés Norte o el polígono con precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "Zarzaquemada",
+    "El Carrascal",
+    "Leganés Norte",
+    "San Nicasio",
+    "Arroyo Culebro",
+    "Valdepelayo",
+    "Polígono Ntra. Sra. de Butarque"
+  ],
+  "vias": [
+    "M-40",
+    "M-45",
+    "M-406",
+    "M-409"
+  ],
+  "consejo": {
+    "titulo": "Si no arranca en el garaje",
+    "texto": "Muchas llamadas en Leganés son coches que no arrancan en garajes comunitarios. Dinos la planta y la altura libre: si es la batería, lo intentamos arrancar ahí mismo."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Alcorcón?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Cómo pago?",
+      "a": "Al terminar el servicio. Te decimos el precio antes de salir y no cambia."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Leganés.",
+  "publicada": true
+}

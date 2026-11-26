@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T01:31:40+00:00",
+  "title": "Design System: Grúas Urgente",
+  "extensions": {
+    "colorMeta": {
+      "ambar": {
+        "role": "primary",
+        "displayName": "Ámbar Baliza",
+        "canonical": "oklch(82.7% 0.171 80.5)",
+        "tonalRamp": [
+          "#1c0300",
+          "#411c00",
+          "#693800",
+          "#945600",
+          "#b87c00",
+          "#d7a443",
+          "#f4ca80",
+          "#ffe9ae"
+        ]
+      },
+      "ambar-texto": {
+        "role": "primary",
+        "displayName": "Ámbar Texto",
+        "canonical": "oklch(50.8% 0.108 73.3)",
+        "tonalRamp": [
+          "#180600",
+          "#3a2000",
+          "#603c00",
+          "#895b10",
+          "#ad8041",
+          "#cda674",
+          "#eccba2",
+          "#ffeac8"
+        ]
+      },
+      "autopista": {
+        "role": "secondary",
+        "displayName": "Azul Autopista",
+        "canonical": "oklch(43.5% 0.140 256.0)",
+        "tonalRamp": [
+          "#000927",
+          "#012551",
+          "#15447f",
+          "#2b66b0",
+          "#538ad4",
+          "#82b0f0",
+          "#add4ff",
+          "#d1f1ff"
+        ]
+      },
+      "whatsapp": {
+        "role": "tertiary",
+        "displayName": "Verde WhatsApp",
+        "canonical": "oklch(76.1% 0.201 149.7)",
+        "tonalRamp": [
+          "#001400",
+          "#003500",
+          "#005a01",
+          "#008119",
+          "#00a647",
+          "#5ec879",
+          "#95e8a6",
+          "#bfffcb"
+        ]
+      },
+      "asfalto": {
+        "role": "neutral",
+        "displayName": "Asfalto",
+        "canonical": "oklch(20.9% 0.010 268.2)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#25262a",
+          "#43454a",
+          "#64666c",
+          "#87898f",
+          "#acaeb3",
+          "#cfd1d5",
+          "#edeef2"
+        ]
+      },
+      "asfalto-2": {
+        "role": "neutral",
+        "displayName": "Asfalto Elevado",
+        "canonical": "oklch(26.4% 0.014 267.0)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24262b",
+          "#42454b",
+          "#63666e",
+          "#868991",
+          "#abaeb5",
+          "#ced1d7",
+          "#eceef3"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Blanco Línea",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "arcen": {
+        "role": "neutral",
+        "displayName": "Gris Arcén",
+        "canonical": "oklch(49.1% 0.018 260.7)",
+        "tonalRamp": [
+          "#090b0f",
+          "#23272c",
+          "#41454d",
+          "#616670",
+          "#848993",
+          "#a9aeb7",
+          "#cdd1d8",
+          "#ebeff4"
+        ]
+      },
+      "niebla": {
+        "role": "neutral",
+        "displayName": "Niebla",
+        "canonical": "oklch(95.4% 0.003 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262627",
+          "#444546",
+          "#656668",
+          "#88898b",
+          "#adaeaf",
+          "#d0d1d2",
+          "#edeeef"
+        ]
+      },
+      "borde": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "oklch(90.6% 0.006 255.5)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#252728",
+          "#434548",
+          "#64666a",
+          "#87898d",
+          "#acaeb1",
+          "#cfd1d3",
+          "#edeef0"
+        ]
+      },
+      "niebla-osc": {
+        "role": "neutral",
+        "displayName": "Niebla Oscura",
+        "canonical": "oklch(80.0% 0.014 262.4)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24272b",
+          "#42454b",
+          "#62666e",
+          "#858991",
+          "#aaaeb5",
+          "#ced1d7",
+          "#eceff3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el titular de la promesa en la placa; 3.5rem/3.75rem desde 768px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección en frase normal; 2.25rem/2.5rem desde 768px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de servicio y de paso, en mayúsculas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Todo el texto de lectura, 17px/26px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de botón en mayúsculas."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Pies de foto y etiquetas de grupo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "brillo-baliza",
+        "value": "0 1px 0 rgb(0 0 0 / 0.25), 0 6px 18px -6px rgb(255 184 0 / 0.55)",
+        "purpose": "Bajo el botón Llamar."
+      },
+      {
+        "name": "brillo-whatsapp",
+        "value": "0 1px 0 rgb(0 0 0 / 0.2), 0 6px 18px -8px rgb(37 211 102 / 0.6)",
+        "purpose": "Bajo el botón WhatsApp."
+      },
+      {
+        "name": "placa",
+        "value": "0 10px 30px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Marco de la placa del titular sobre Asfalto."
+      },
+      {
+        "name": "flotante",
+        "value": "0 8px 28px -8px rgb(22 24 29 / 0.45)",
+        "purpose": "Aviso de cookies flotante."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pulsacion",
+        "value": "transform 120ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Botón hundido al pulsar: translateY(1px) scale(0.985)."
+      },
+      {
+        "name": "cambio-fondo",
+        "value": "background-color 160ms ease",
+        "purpose": "Hover de botones."
+      },
+      {
+        "name": "destello-baliza",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, una vez",
+        "purpose": "Barrido de luz único sobre el Llamar del bloque principal; desactivado con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón Llamar",
+      "kind": "button",
+      "refersTo": "button-llamar",
+      "description": "Acción principal: llamada inmediata, con el número bajo el verbo.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-llamar\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 3h3.5l1.8 4.6-2.4 1.6a12 12 0 0 0 6 6l1.6-2.4L20 14.6V18a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z\" fill=\"currentColor\"/></svg><span class=\"ds-stack\"><span>Llamar ahora</span><span class=\"ds-num\">518 80 80 38</span></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.5rem;padding:0 1.25rem;border:0;border-radius:var(--radius-boton,6px);font-family:var(--font-display,'Barlow Condensed',sans-serif);font-weight:700;font-size:1.375rem;line-height:1;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--color-autopista,#0b4f9c);outline-offset:3px}.ds-btn-llamar{background:var(--color-ambar,#ffb800);color:var(--color-asfalto,#16181d);box-shadow:0 1px 0 rgb(0 0 0/.25),0 6px 18px -6px rgb(255 184 0/.55)}.ds-btn-llamar:hover{background:#ffc633}.ds-stack{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.ds-num{margin-top:.25rem;font-family:var(--font-sans,system-ui,sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:0;text-transform:none}"
+    },
+    {
+      "name": "Botón WhatsApp",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Segunda vía de contacto, siempre junto a Llamar y del mismo tamaño.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-wa\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z\" fill=\"currentColor\"/><path d=\"M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.5 1.9 2.5 2.4.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .6-.4 1.6-1.6 1.8-1 .2-2.7-.3-4.4-1.9-1.6-1.6-2.3-3.1-2.3-4 0-.8.3-1.3.6-1.6z\" fill=\"var(--color-whatsapp,#25d366)\"/></svg><span>WhatsApp</span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.5rem;padding:0 1.25rem;border:0;border-radius:var(--radius-boton,6px);font-family:var(--font-display,'Barlow Condensed',sans-serif);font-weight:700;font-size:1.375rem;line-height:1;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--color-autopista,#0b4f9c);outline-offset:3px}.ds-btn-wa{background:var(--color-whatsapp,#25d366);color:var(--color-asfalto,#16181d);box-shadow:0 1px 0 rgb(0 0 0/.2),0 6px 18px -8px rgb(37 211 102/.6)}.ds-btn-wa:hover{background:#3ee07a}"
+    },
+    {
+      "name": "Botón neutro",
+      "kind": "button",
+      "refersTo": "button-neutro",
+      "description": "Decisiones de igual peso (Aceptar / Rechazar cookies).",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-neutro\">Aceptar</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.5rem;padding:0 1.25rem;border:0;border-radius:var(--radius-boton,6px);font-family:var(--font-display,'Barlow Condensed',sans-serif);font-weight:700;font-size:1.375rem;line-height:1;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform 120ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease}.ds-btn:active{transform:translateY(1px) scale(.985)}.ds-btn:focus-visible{outline:3px solid var(--color-autopista,#0b4f9c);outline-offset:3px}.ds-btn-neutro{min-height:3rem;font-size:1.125rem;background:var(--color-asfalto,#16181d);color:var(--color-linea,#fff)}"
+    },
+    {
+      "name": "Botón contorno sobre Asfalto",
+      "kind": "button",
+      "description": "Acción terciaria en campo oscuro (Enviar mi ubicación).",
+      "html": "<div class=\"ds-dark\"><button type=\"button\" class=\"ds-btn-ubic\"><span class=\"ds-amb\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg></span>Enviar mi ubicación</button></div>",
+      "css": ".ds-dark{background:var(--color-asfalto,#16181d);padding:16px}.ds-btn-ubic{display:flex;width:100%;min-height:3rem;align-items:center;justify-content:center;gap:.5rem;padding:0 1rem;border:2px solid #3a3e47;border-radius:6px;background:transparent;color:var(--color-linea,#fff);font:600 1rem/1.5 var(--font-sans,system-ui,sans-serif);cursor:pointer}.ds-btn-ubic:hover{border-color:var(--color-niebla-osc,#b9bec7)}.ds-btn-ubic:focus-visible{outline:3px solid var(--color-ambar,#ffb800);outline-offset:3px}.ds-amb{color:var(--color-ambar,#ffb800);display:inline-flex}"
+    },
+    {
+      "name": "Placa del titular",
+      "kind": "custom",
+      "description": "Firma del sistema: la promesa rotulada como cartel de autovía, con las condiciones en subpaneles.",
+      "html": "<div class=\"ds-dark\"><div class=\"ds-placa\"><div class=\"ds-placa-in\"><h1 class=\"ds-h1\">Grúa en <span class=\"ds-amb\">30 min</span> en Barcelona</h1><ul class=\"ds-cond\"><li>24 h · 365 días</li><li class=\"ds-amb\">Desde 69 €</li><li>Precio cerrado</li></ul></div></div></div>",
+      "css": ".ds-dark{background:var(--color-asfalto,#16181d);color:var(--color-linea,#fff);padding:16px}.ds-placa{background:var(--color-asfalto-2,#22252c);border-radius:10px;padding:6px;box-shadow:0 10px 30px -12px rgb(0 0 0/.6)}.ds-placa-in{border:2px solid var(--color-linea,#fff);border-radius:6px;padding:16px 16px 0}.ds-h1{margin:0;font:800 2.5rem/2.75rem var(--font-display,'Barlow Condensed',sans-serif);text-transform:uppercase;text-wrap:balance}.ds-amb{color:var(--color-ambar,#ffb800)}.ds-cond{list-style:none;margin:16px -16px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--color-linea,#fff);text-align:center;font:700 1.0625rem/1.25rem var(--font-display,'Barlow Condensed',sans-serif);text-transform:uppercase}.ds-cond li{padding:12px 8px}.ds-cond li:nth-child(2){border-inline:2px solid var(--color-linea,#fff)}"
+    },
+    {
+      "name": "Línea vial",
+      "kind": "custom",
+      "description": "Divisor de marca en el paso de Asfalto a claro.",
+      "html": "<div class=\"ds-dark\"><div class=\"ds-linea-vial\"></div></div>",
+      "css": ".ds-dark{background:var(--color-asfalto,#16181d);padding:24px 0}.ds-linea-vial{height:6px;background-image:linear-gradient(90deg,var(--color-ambar,#ffb800) 0 56%,transparent 56% 100%);background-size:64px 6px;background-repeat:repeat-x}"
+    },
+    {
+      "name": "Chips de zona y vía",
+      "kind": "chip",
+      "refersTo": "chip-via",
+      "description": "Zonas en Niebla; vías como placa de carretera en miniatura.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-zona\">Eixample</li><li class=\"ds-zona\">Sants</li><li class=\"ds-via\">B-10</li><li class=\"ds-via\">AP-7</li></ul>",
+      "css": ".ds-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ds-zona{background:var(--color-niebla,#eef0f2);border-radius:4px;padding:6px 12px;font:400 .9375rem/1.5 var(--font-sans,system-ui,sans-serif);color:var(--color-asfalto,#16181d)}.ds-via{background:var(--color-linea,#fff);border:2px solid var(--color-asfalto,#16181d);border-radius:4px;padding:4px 10px;font:700 1.125rem/1.5rem var(--font-display,'Barlow Condensed',sans-serif);color:var(--color-asfalto,#16181d);box-shadow:inset 0 0 0 2px var(--color-linea,#fff),inset 0 0 0 3px var(--color-asfalto,#16181d)}"
+    },
+    {
+      "name": "Fila de servicio",
+      "kind": "card",
+      "refersTo": "lista-panel",
+      "description": "Panel único con divisores; cada fila lleva miniatura, título rotulado y Llamar / WhatsApp.",
+      "html": "<ul class=\"ds-panel\"><li class=\"ds-fila\"><div class=\"ds-thumb\"></div><div><h3 class=\"ds-h3\">Arranque de batería</h3><p class=\"ds-txt\">Si no arranca, lo intentamos en el sitio con arrancador.</p></div></li><li class=\"ds-fila\"><div class=\"ds-thumb\"></div><div><h3 class=\"ds-h3\">Cambio de rueda</h3><p class=\"ds-txt\">Pinchazo o reventón: cambiamos la rueda por tu repuesto.</p></div></li></ul>",
+      "css": ".ds-panel{list-style:none;margin:0;padding:0;background:var(--color-linea,#fff);border:1px solid var(--color-borde,#dde0e4);border-radius:6px;overflow:hidden}.ds-fila{display:grid;grid-template-columns:5.5rem 1fr;gap:16px;padding:16px}.ds-fila+.ds-fila{border-top:1px solid var(--color-borde,#dde0e4)}.ds-thumb{aspect-ratio:1;border-radius:4px;background:var(--color-niebla,#eef0f2)}.ds-h3{margin:0;font:700 1.625rem/1.75rem var(--font-display,'Barlow Condensed',sans-serif);text-transform:uppercase;color:var(--color-asfalto,#16181d)}.ds-txt{margin:6px 0 0;font:400 .9375rem/1.5rem var(--font-sans,system-ui,sans-serif);color:var(--color-arcen,#5b616b)}"
+    },
+    {
+      "name": "Enlace de ciudad",
+      "kind": "nav",
+      "description": "Enlazado interno por ciudad: Azul Autopista, subrayado Borde que se activa en hover.",
+      "html": "<ul class=\"ds-ciudades\"><li><a href=\"#\" class=\"ds-link\">Barcelona</a></li><li><a href=\"#\" class=\"ds-link\">Valencia</a></li><li><span class=\"ds-actual\">Madrid</span></li></ul>",
+      "css": ".ds-ciudades{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;font:400 1.0625rem/1.53 var(--font-sans,system-ui,sans-serif)}.ds-link,.ds-actual{display:flex;min-height:2.75rem;align-items:center}.ds-link{color:var(--color-autopista,#0b4f9c);text-decoration:underline;text-decoration-color:var(--color-borde,#dde0e4);text-decoration-thickness:1.5px;text-underline-offset:.2em}.ds-link:hover{text-decoration-color:var(--color-autopista,#0b4f9c)}.ds-link:focus-visible{outline:3px solid var(--color-autopista,#0b4f9c);outline-offset:3px;border-radius:4px}.ds-actual{font-weight:600;color:var(--color-asfalto,#16181d)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El cartel de autovía al que se puede llamar",
+    "overview": "La interfaz se lee como señalética vial: campos de Asfalto y Blanco Línea, rotulación condensada en mayúsculas, la promesa (minutos, ciudad, precio) escrita a tamaño de cartel y el ámbar de baliza reservado para lo que se pulsa y lo que se promete. El usuario está parado en la calle, nervioso, con el móvil en una mano; el sistema le habla como una señal: corto, alto, inequívoco.\n\nLa densidad es baja y vertical: una columna en móvil, dos en escritorio, secciones que alternan Asfalto, Blanco y Niebla como tramos de carretera, separadas en los cambios de tono por la línea vial discontinua ámbar. La profundidad es casi nula: superficies planas, bordes de 1–2px y solo un brillo contenido bajo los botones de acción. Las fotos son de grúas y servicios reales, siempre recortadas a esquina de 6px, nunca a sangre con degradado.",
+    "keyCharacteristics": [
+      "Asfalto (#16181d) como campo de marca para cabecera, bloque principal, \"Cómo funciona\", cierre, pie y barra inferior.",
+      "Ámbar Baliza solo en acciones de llamada, en la cifra de la promesa y en marcas viales.",
+      "Barlow Condensed 700/800 para todo lo rotulado; system-ui para leer.",
+      "Botones de canto firme (6px), 56–64px de alto, en mayúsculas.",
+      "La placa de cartel (panel Asfalto con filete blanco interior) como firma del titular.",
+      "Contacto siempre a un toque: barra fija inferior Llamar / WhatsApp en móvil."
+    ],
+    "rules": [
+      {
+        "name": "La Regla de la Baliza",
+        "body": "El ámbar marca lo accionable y la promesa. Si un elemento ámbar no se pulsa ni es la cifra prometida (minutos, precio, paso), es una marca vial (línea discontinua, franja de foto) y nada más.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Verde Acotado",
+        "body": "El verde WhatsApp vive solo dentro del botón WhatsApp. No se usa para estados de éxito, iconos ni acentos.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Ámbar Legible",
+        "body": "Sobre blanco o Niebla, el ámbar como tinta pasa a Ámbar Texto; el Ámbar Baliza como texto solo sobre Asfalto.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Rótulo",
+        "body": "Mayúsculas condensadas para lo que se lee de lejos (titular, rótulos de botón, títulos de servicio y paso, condiciones). Los títulos de sección van en frase normal y el cuerpo nunca en condensada.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Número Secundario",
+        "body": "Dentro del botón Llamar, el teléfono va debajo del verbo en system-ui 600 a 0.8125rem, sin mayúsculas ni interletrado.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Tramo",
+        "body": "Las secciones alternan campos (Asfalto, Blanco, Niebla) en bloques a todo ancho; el paso de Asfalto a claro se marca con la línea vial ámbar, no con sombras ni curvas.",
+        "section": "layout"
+      },
+      {
+        "name": "La Regla del Toque Siempre a Mano",
+        "body": "En móvil, Llamar y WhatsApp están siempre visibles en la barra inferior; ninguna capa (cookies, menús) puede taparla.",
+        "section": "layout"
+      },
+      {
+        "name": "La Regla del Suelo",
+        "body": "Paneles, listas y tarjetas están planos y delimitados por borde. Solo lo que se pulsa para pedir ayuda brilla, y brilla en su propio color.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reservar Ámbar Baliza (#ffb800) para Llamar, la cifra de la promesa y las marcas viales.",
+      "**Do** poner Llamar y WhatsApp juntos y del mismo tamaño en cada punto de contacto, con Llamar primero.",
+      "**Do** rotular titular, botones y títulos de servicio en Barlow Condensed mayúsculas; leer en system-ui a 17px/26px.",
+      "**Do** usar 6px de radio en botones, fotos y paneles, y 4px en chips y miniaturas.",
+      "**Do** separar el paso de Asfalto a claro con la línea vial discontinua ámbar.",
+      "**Do** mantener objetivos táctiles de 44px o más y los botones de contacto a 56px o más.",
+      "**Do** usar fotos reales de grúas y servicios, recortadas con esquina de 6px y con pie de foto."
+    ],
+    "donts": [
+      "**Don't** usar el ámbar como texto sobre blanco; para eso existe Ámbar Texto (#8a5a00).",
+      "**Don't** usar el verde WhatsApp fuera de su botón.",
+      "**Don't** poner la foto principal a sangre con degradado y titular blando encima; la promesa va en la placa, la foto al lado.",
+      "**Don't** levantar paneles o tarjetas con sombra; solo brillan los botones de acción.",
+      "**Don't** usar Barlow Condensed para párrafos ni system-ui para el titular o los botones.",
+      "**Don't** tapar la barra inferior de contacto con avisos, banners u otras capas.",
+      "**Don't** dar a Rechazar menos peso visual que a Aceptar en el aviso de cookies."
+    ]
+  }
+}

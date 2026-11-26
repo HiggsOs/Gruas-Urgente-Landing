@@ -1,0 +1,22 @@
+---
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal title="Política de cookies" description="Cookies que usa Grúas Urgente y cómo gestionarlas." path="/cookies/">
+  <p>Puedes aceptar o rechazar las cookies no necesarias en cualquier momento con el botón:</p>
+  <p><button type="button" class="btn bg-asfalto !min-h-12 !text-lg text-linea" data-abrir-cookies>Configurar cookies</button></p>
+  <h2>Cookies que usamos</h2>
+  <p>PENDIENTE: completar con la lista real que genere la plataforma de consentimiento tras el escaneo del dominio.</p>
+  <table>
+    <thead><tr><th>Cookie</th><th>Titular</th><th>Finalidad</th><th>Duración</th></tr></thead>
+    <tbody>
+      <tr><td>gu_consent</td><td>Propia</td><td>Guardar tu elección de cookies (necesaria)</td><td>180 días</td></tr>
+      <tr><td>gu_attr</td><td>Propia</td><td>Guardar de qué anuncio llegaste (solo con consentimiento)</td><td>90 días</td></tr>
+      <tr><td>_gcl_au, _gcl_aw</td><td>Google</td><td>Atribución de conversiones de Google Ads (solo con consentimiento)</td><td>90 días</td></tr>
+      <tr><td>_ga, _ga_*</td><td>Google</td><td>Analítica GA4 (solo con consentimiento)</td><td>2 años</td></tr>
+      <tr><td>_clck, _clsk</td><td>Microsoft</td><td>Microsoft Clarity, mapas de calor (solo con consentimiento)</td><td>1 año / 1 día</td></tr>
+    </tbody>
+  </table>
+  <h2>Sin consentimiento</h2>
+  <p>Si rechazas, la página funciona igual: ves nuestro número y puedes escribirnos por WhatsApp. Las etiquetas de Google solo envían señales sin cookies (modo avanzado de Consent Mode).</p>
+</Legal>

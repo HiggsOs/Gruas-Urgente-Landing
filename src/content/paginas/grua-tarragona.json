@@ -1,0 +1,52 @@
+{
+  "orden": 17,
+  "ciudad": "Tarragona",
+  "ciudadCorta": "Tarragona",
+  "provincia": "Tarragona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.1189,
+    "lng": 1.2445
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Tarragona combina casco urbano, polígono químico y grandes ejes como la AP-7 y la A-7. Recogemos coches, motos y furgonetas con precio cerrado, también sin seguro.",
+  "zonas": [
+    "Part Alta",
+    "Eixample",
+    "El Serrallo",
+    "Sant Pere i Sant Pau",
+    "Bonavista",
+    "Torreforta",
+    "Campclar",
+    "Polígono Riu Clar",
+    "Polígono Francolí",
+    "Tarraco (puerto)"
+  ],
+  "vias": [
+    "AP-7",
+    "A-7",
+    "N-240",
+    "T-11 hacia Reus",
+    "N-340",
+    "A-27"
+  ],
+  "consejo": {
+    "titulo": "En la A-7 y la N-340",
+    "texto": "Hay mucho tráfico pesado. Sal del coche siempre por el lado contrario al tráfico y espera fuera de la calzada hasta que lleguemos."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Salou y Cambrils?",
+      "a": "Sí. Te damos precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Hacéis traslados a Reus o a Barcelona?",
+      "a": "Sí, con el precio del trayecto completo antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Tarragona.",
+  "publicada": true
+}

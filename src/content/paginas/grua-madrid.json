@@ -1,0 +1,56 @@
+{
+  "orden": 19,
+  "ciudad": "Madrid",
+  "ciudadCorta": "Madrid",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.4168,
+    "lng": -3.7038
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "En Madrid la mayoría de las averías pasan en la M-30, la M-40 o en los accesos de las autovías radiales. Te decimos el precio cerrado por teléfono y salimos hacia ti.",
+  "zonas": [
+    "Centro",
+    "Salamanca",
+    "Chamberí",
+    "Retiro",
+    "Arganzuela",
+    "Tetuán",
+    "Chamartín",
+    "Carabanchel",
+    "Usera",
+    "Puente de Vallecas",
+    "Ciudad Lineal",
+    "Hortaleza"
+  ],
+  "vias": [
+    "M-30",
+    "M-40",
+    "M-11",
+    "A-1 a A-6 (accesos)"
+  ],
+  "consejo": {
+    "titulo": "Si te paras en un túnel de la M-30",
+    "texto": "No salgas a la calzada. Usa el poste SOS y sigue las indicaciones del personal de la M-30. Cuando estés fuera, llámanos y te recogemos."
+  },
+  "faqs": [
+    {
+      "q": "¿Entráis en Madrid Central y zonas de bajas emisiones?",
+      "a": "Sí. Coordinamos contigo el acceso y el punto de carga para no generar multas."
+    },
+    {
+      "q": "¿Me lleváis a un taller fuera de Madrid?",
+      "a": "Sí, con el precio cerrado del trayecto completo antes de salir."
+    },
+    {
+      "q": "¿Sacáis coches de parkings subterráneos?",
+      "a": "Dinos la altura libre y la planta al llamar. Te confirmamos cómo lo sacamos y el precio."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Madrid.",
+  "publicada": true
+}

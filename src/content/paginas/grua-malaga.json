@@ -1,0 +1,51 @@
+{
+  "orden": 26,
+  "ciudad": "Málaga",
+  "ciudadCorta": "Málaga",
+  "provincia": "Málaga",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 36.7213,
+    "lng": -4.4214
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "En Málaga se cruzan el tráfico local, el del aeropuerto y el de la costa en la A-7 y la MA-20. Recogemos coches de residentes y de alquiler con precio cerrado antes de salir.",
+  "zonas": [
+    "Centro",
+    "El Palo",
+    "Teatinos",
+    "Carretera de Cádiz",
+    "Cruz de Humilladero",
+    "Churriana",
+    "Campanillas",
+    "Puerto de la Torre",
+    "Polígono Guadalhorce",
+    "Aeropuerto"
+  ],
+  "vias": [
+    "A-7",
+    "MA-20",
+    "A-45",
+    "AP-46",
+    "MA-21"
+  ],
+  "consejo": {
+    "titulo": "Coche de alquiler",
+    "texto": "Si es un coche de alquiler, llama primero a la empresa de alquiler: muchas tienen su propia asistencia. Si tarda o no te cubre, te damos precio cerrado."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Torremolinos y la Costa del Sol?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis en el aeropuerto?",
+      "a": "Sí. Dinos el aparcamiento o la terminal."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Málaga.",
+  "publicada": true
+}

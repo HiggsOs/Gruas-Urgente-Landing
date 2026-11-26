@@ -1,0 +1,12 @@
+# Cloudflare Pages: build "pnpm build", salida "dist".
+name = "gruas-urgente"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "WA_CLICKS"
+id = "PENDIENTE_ID_KV"
+
+# Secretos (no en el repo): wrangler pages secret put MIDDLEWARE_TOKEN
+# [vars]
+# MIDDLEWARE_URL = "https://middleware.<dominio>/wa-click"

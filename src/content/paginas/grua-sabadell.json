@@ -1,0 +1,51 @@
+{
+  "orden": 5,
+  "ciudad": "Sabadell",
+  "ciudadCorta": "Sabadell",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.5463,
+    "lng": 2.1086
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Sabadell concentra mucho tráfico en la Ronda Oest, la C-58 y los polígonos del sur. Si te quedas parado, te decimos por teléfono cuánto cuesta y cuándo llegamos.",
+  "zonas": [
+    "Centre",
+    "La Creu Alta",
+    "Gràcia",
+    "Can Rull",
+    "Ca n'Oriac",
+    "Can Puiggener",
+    "Sant Oleguer",
+    "Torre-romeu",
+    "Polígono Can Roqueta",
+    "Polígono Sud-Oest"
+  ],
+  "vias": [
+    "C-58",
+    "Ronda Oest",
+    "C-155",
+    "B-124",
+    "AP-7"
+  ],
+  "consejo": {
+    "titulo": "Si estás en un polígono",
+    "texto": "En Can Roqueta o Sud-Oest muchas naves se parecen. Comparte tu ubicación por WhatsApp con el botón de esta página y te encontramos a la primera."
+  },
+  "faqs": [
+    {
+      "q": "¿Trabajáis de noche en Sabadell?",
+      "a": "Sí, 24 horas, los 365 días. El precio de noche te lo decimos igual: cerrado antes de salir."
+    },
+    {
+      "q": "¿Podéis llevarme también a mí con el coche?",
+      "a": "Dinos cuántas personas sois al llamar y te confirmamos cuántas pueden viajar en la cabina."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Sabadell.",
+  "publicada": true
+}

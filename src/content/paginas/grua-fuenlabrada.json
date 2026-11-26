@@ -1,0 +1,48 @@
+{
+  "orden": 22,
+  "ciudad": "Fuenlabrada",
+  "ciudadCorta": "Fuenlabrada",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.2842,
+    "lng": -3.7942
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Fuenlabrada tiene algunos de los polígonos más grandes del sur de Madrid, como Cobo Calleja. Recogemos coches particulares y furgonetas de reparto con precio cerrado.",
+  "zonas": [
+    "Centro",
+    "Loranca",
+    "El Naranjo",
+    "Vivero-Hospital-Universidad",
+    "La Avanzada",
+    "Polígono Cobo Calleja",
+    "Polígono El Bañuelo",
+    "Polígono Sonsoles"
+  ],
+  "vias": [
+    "M-506",
+    "M-407",
+    "M-50",
+    "A-42"
+  ],
+  "consejo": {
+    "titulo": "Si estás en Cobo Calleja",
+    "texto": "Las calles del polígono se parecen mucho. Comparte tu ubicación por WhatsApp desde esta página y te encontramos sin perder tiempo."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Humanes y Parla?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis furgonetas cargadas en el polígono?",
+      "a": "Dinos modelo y carga aproximada y te confirmamos grúa y precio."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Fuenlabrada.",
+  "publicada": true
+}

@@ -1,0 +1,53 @@
+{
+  "tipo": "servicio",
+  "servicio": "bateria",
+  "orden": 13,
+  "ciudad": "Barcelona y área metropolitana",
+  "ciudadCorta": "Barcelona",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3874,
+    "lng": 2.1686
+  },
+  "minutos": 30,
+  "precioDesde": 49,
+  "mensajeWhatsApp": "Hola, mi coche no arranca (batería) en Barcelona.",
+  "intro": "Si el coche no arranca en Barcelona, casi siempre es la batería. Vamos con arrancador y lo intentamos en el sitio; si no arranca, te lo llevamos al taller con el precio ya pactado.",
+  "zonas": [
+    "Barcelona ciudad",
+    "L'Hospitalet",
+    "Badalona",
+    "Santa Coloma",
+    "Cornellà",
+    "Esplugues",
+    "Sant Cugat",
+    "Sant Adrià"
+  ],
+  "vias": [
+    "Parkings y garajes",
+    "Calles de barrio",
+    "Rondas de Barcelona",
+    "Polígonos"
+  ],
+  "consejo": {
+    "titulo": "Cómo saber si es la batería",
+    "texto": "Si al girar la llave o pulsar el botón el cuadro parpadea, se oye un clic o el motor gira muy lento, es muy probable que sea la batería. Apaga luces y radio y no insistas más de tres veces."
+  },
+  "faqs": [
+    {
+      "q": "¿Arrancáis el coche en el parking de casa?",
+      "a": "Sí. Dinos la planta y la altura libre del parking."
+    },
+    {
+      "q": "¿Y si no es la batería?",
+      "a": "Si no arranca con el arrancador, te lo llevamos al taller con el precio cerrado que te dimos al llamar."
+    },
+    {
+      "q": "¿Arrancáis coches híbridos o eléctricos?",
+      "a": "Dinos el modelo: en muchos híbridos se puede arrancar la batería de 12 V; si no, lo trasladamos en plataforma."
+    }
+  ],
+  "valoresProvisionales": true,
+  "publicada": true
+}

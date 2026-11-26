@@ -1,0 +1,48 @@
+{
+  "orden": 20,
+  "ciudad": "Móstoles",
+  "ciudadCorta": "Móstoles",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.3223,
+    "lng": -3.8649
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Móstoles está entre la A-5, la M-50 y la R-5: mucho tráfico de entrada y salida a Madrid. Recogemos tu coche en la ciudad o en la autovía con precio cerrado.",
+  "zonas": [
+    "Centro",
+    "Parque Coimbra",
+    "PAU 4",
+    "Villafontana",
+    "Los Rosales",
+    "El Soto",
+    "Polígono Las Nieves",
+    "Polígono Arroyomolinos"
+  ],
+  "vias": [
+    "A-5",
+    "M-50",
+    "R-5",
+    "M-506"
+  ],
+  "consejo": {
+    "titulo": "Avería en la A-5",
+    "texto": "En la A-5 dinos el sentido (Madrid o Badajoz) y el punto kilométrico o la última salida. Espera fuera del coche, detrás de la bionda."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Arroyomolinos y Navalcarnero?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Hay recargo de noche?",
+      "a": "Te damos el precio cerrado al llamar, sea la hora que sea. No cambia al llegar."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Móstoles.",
+  "publicada": true
+}

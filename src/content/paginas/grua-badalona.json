@@ -1,0 +1,50 @@
+{
+  "orden": 3,
+  "ciudad": "Badalona",
+  "ciudadCorta": "Badalona",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.45,
+    "lng": 2.2474
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "Badalona tiene dos caras para una grúa: el frente litoral con la C-31 y las cuestas de Llefià, La Salut y Montigalà. Llegamos a las dos y te damos el precio cerrado antes de salir.",
+  "zonas": [
+    "Centre",
+    "Llefià",
+    "Sant Roc",
+    "La Salut",
+    "Montigalà",
+    "Pomar",
+    "Bufalà",
+    "Can Ribó",
+    "Port de Badalona",
+    "Polígono Les Guixeres"
+  ],
+  "vias": [
+    "C-31",
+    "Ronda de Dalt (B-20)",
+    "Autopista C-33 y AP-7",
+    "Avinguda de Martí Pujol"
+  ],
+  "consejo": {
+    "titulo": "Si te quedas en una cuesta",
+    "texto": "En calles con pendiente como las de La Salut o Montigalà, deja la marcha puesta, el freno de mano y gira las ruedas hacia el bordillo. Dinos la pendiente al llamar para traer el equipo adecuado."
+  },
+  "faqs": [
+    {
+      "q": "¿Venís al puerto de Badalona?",
+      "a": "Sí. Dinos el muelle o el aparcamiento y te recogemos allí."
+    },
+    {
+      "q": "¿Y si mi coche no arranca en Badalona por la batería?",
+      "a": "Primero intentamos arrancarlo en el sitio. Si no arranca, te lo llevamos al taller con el precio que ya te dimos."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Badalona.",
+  "publicada": true
+}

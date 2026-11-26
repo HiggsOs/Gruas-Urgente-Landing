@@ -1,0 +1,42 @@
+---
+/**
+ * Banner de consentimiento provisional, compatible con Consent Mode v2.
+ * Se muestra solo con html[data-consent="pending"] (sin esperar al JS).
+ * En móvil se coloca POR ENCIMA de la barra Llamar/WhatsApp, sin taparla.
+ * "Aceptar" y "Rechazar" tienen el mismo peso visual (criterio AEPD).
+ *
+ * PENDIENTE: sustituir por la CMP certificada por Google elegida
+ * (Cookiebot, Usercentrics o iubenda) manteniendo esta misma posición.
+ */
+---
+
+<div
+  id="banner-cookies"
+  class="cookie-banner fixed inset-x-2 z-50 hidden rounded-[6px] border border-borde bg-linea p-3 md:p-4 text-asfalto shadow-[0_8px_28px_-8px_rgb(22_24_29/0.45)] md:inset-x-auto md:bottom-4 md:left-4 md:max-w-md"
+  role="region"
+  aria-label="Aviso de cookies"
+>
+  <p class="text-sm leading-5 md:text-[0.9375rem] md:leading-6">
+    Usamos cookies para medir qué anuncios funcionan y mejorar el servicio. La página funciona igual si las rechazas.
+    <a href="/cookies/" class="font-semibold text-autopista underline">Más información</a>
+  </p>
+  <div class="mt-3 grid grid-cols-2 gap-2">
+    <button type="button" class="btn !min-h-12 bg-asfalto !text-lg text-linea" data-consent-choice="none">Rechazar</button>
+    <button type="button" class="btn !min-h-12 bg-asfalto !text-lg text-linea" data-consent-choice="all">Aceptar</button>
+  </div>
+</div>
+
+<style>
+  :global(html[data-consent='pending']) .cookie-banner {
+    display: block;
+  }
+  /* Móvil: justo encima de la barra fija inferior (altura 5.25rem + safe area) */
+  .cookie-banner {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    .cookie-banner {
+      bottom: 1rem;
+    }
+  }
+</style>

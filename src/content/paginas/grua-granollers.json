@@ -1,0 +1,49 @@
+{
+  "orden": 10,
+  "ciudad": "Granollers",
+  "ciudadCorta": "Granollers",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.608,
+    "lng": 2.287
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Granollers es el nudo del Vallès Oriental: AP-7, C-17 y C-60 se cruzan a pocos minutos. Si tu coche se para, te damos el precio por teléfono y salimos.",
+  "zonas": [
+    "Centre",
+    "Congost",
+    "Can Bassa",
+    "Font Verda",
+    "Sant Miquel",
+    "Granollers Nord",
+    "Palou",
+    "Polígono Congost",
+    "Polígono Jordi Camp"
+  ],
+  "vias": [
+    "AP-7",
+    "C-17",
+    "C-60",
+    "C-35"
+  ],
+  "consejo": {
+    "titulo": "Días de carrera en Montmeló",
+    "texto": "Con carreras en el Circuit los accesos a la AP-7 y la C-17 se llenan. Si te paras cerca, dinos el punto kilométrico y el sentido."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís todo el Vallès Oriental?",
+      "a": "Sí: Les Franqueses, La Garriga, Canovelles, Mollet, Montmeló. Precio cerrado según el punto."
+    },
+    {
+      "q": "¿Hacéis traslados desde Granollers a otra provincia?",
+      "a": "Sí, con precio cerrado del trayecto completo."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Granollers.",
+  "publicada": true
+}

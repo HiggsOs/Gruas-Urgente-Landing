@@ -1,0 +1,56 @@
+{
+  "orden": 1,
+  "ciudad": "Barcelona",
+  "ciudadCorta": "Barcelona",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3874,
+    "lng": 2.1686
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "En Barcelona la mayoría de averías nos llegan desde las Rondas, la Diagonal y los parkings de barrio. Salimos hacia ti con el precio ya cerrado por teléfono, sin esperar a que el seguro abra expediente.",
+  "zonas": [
+    "Eixample",
+    "Gràcia",
+    "Sants-Montjuïc",
+    "Sant Martí y Poblenou",
+    "Les Corts",
+    "Sarrià-Sant Gervasi",
+    "Horta-Guinardó",
+    "Nou Barris",
+    "Sant Andreu",
+    "Ciutat Vella",
+    "Zona Franca"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "Ronda Litoral (B-10)",
+    "Avinguda Diagonal",
+    "Gran Via de les Corts Catalanes",
+    "Accesos A-2 y C-31"
+  ],
+  "consejo": {
+    "titulo": "Si te paras en las Rondas",
+    "texto": "No te quedes junto al coche. Pon los intermitentes, ponte el chaleco, sal por el lado del arcén y espera detrás del guardarraíl. Al llamarnos dinos la Ronda, el sentido y la última salida que has pasado."
+  },
+  "faqs": [
+    {
+      "q": "¿Podéis sacar mi coche de un parking subterráneo en Barcelona?",
+      "a": "Dinos al llamar la altura libre del parking y en qué planta está el coche. Con eso te confirmamos si entra la grúa o cómo lo sacamos, y el precio antes de salir."
+    },
+    {
+      "q": "¿Me lleváis a un taller fuera de Barcelona?",
+      "a": "Sí. Te damos el precio cerrado del trayecto completo hasta tu taller, esté en el área metropolitana o en otra provincia."
+    },
+    {
+      "q": "¿Llegáis igual a Ciutat Vella con calles cortadas?",
+      "a": "Sí. En calles de acceso restringido coordinamos contigo el punto de carga más cercano para que el coche salga sin multas ni esperas."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Barcelona.",
+  "publicada": true
+}

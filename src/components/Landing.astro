@@ -1,0 +1,579 @@
+---
+/**
+ * Plantilla única de landing de emergencias. La usan la portada y todas las
+ * páginas /grua-[ciudad]/ y /grua-[servicio]-[ciudad]/.
+ */
+import { Picture, Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import BotonLlamar from './BotonLlamar.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import ConsentBanner from './ConsentBanner.astro';
+import { PHONE, LEGAL, SITE, telHref } from '../config/site';
+import { faqsGenerales } from '../lib/faqs';
+import resenas from '../data/resenas.json';
+
+import logoClaro from '../assets/logo-gruas-urgente-light.png';
+import fotoHero from '../assets/fotos/grua-urgente-coche-cargado-plataforma.webp';
+import fotoDeportivo from '../assets/fotos/grua-traslado-deportivo.webp';
+import fotoFurgoneta from '../assets/fotos/grua-furgoneta-averiada.webp';
+import fotoMonovolumen from '../assets/fotos/grua-monovolumen-remolque.webp';
+import fotoAutocaravana from '../assets/fotos/grua-autocaravana.webp';
+import fotoFurgoCarga from '../assets/fotos/grua-furgoneta-carga.webp';
+import fotoPlataforma from '../assets/fotos/grua-plataforma-calle.webp';
+import fotoPequeno from '../assets/fotos/grua-coche-pequeno.webp';
+import fotoMoto from '../assets/fotos/grua-moto-averiada.webp';
+import fotoBateria from '../assets/fotos/arranque-bateria-pinzas.jpg';
+import fotoRueda from '../assets/fotos/cambio-rueda-pinchazo.jpg';
+
+export interface PaginaData {
+  tipo: 'ciudad' | 'servicio';
+  servicio?: 'moto' | 'furgoneta' | 'bateria' | 'rueda' | 'remolque';
+  ciudad: string;
+  ciudadCorta: string;
+  provincia: string;
+  comunidad: string;
+  minutos: number;
+  precioDesde: number;
+  intro: string;
+  zonas: string[];
+  vias: string[];
+  consejo: { titulo: string; texto: string };
+  faqs: { q: string; a: string }[];
+  mensajeWhatsApp: string;
+}
+
+export interface CiudadEnlace {
+  slug: string;
+  ciudad: string;
+  ciudadCorta: string;
+  provincia: string;
+  comunidad: string;
+  tipo: 'ciudad' | 'servicio';
+  servicio?: string;
+  minutos: number;
+  precioDesde: number;
+}
+
+interface Props {
+  pagina: PaginaData;
+  esPortada?: boolean;
+  slugActual?: string;
+  enlaces: CiudadEnlace[];
+}
+
+const { pagina, esPortada = false, slugActual = '', enlaces } = Astro.props;
+const { minutos, precioDesde, ciudadCorta } = pagina;
+
+/* ---------- Titular (coherencia con el anuncio) ---------- */
+const ambar = (t: string) => `<span class="text-ambar">${t}</span>`;
+const titularPorServicio: Record<string, string> = {
+  remolque: `Grúa en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  moto: `Grúa para moto en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  furgoneta: `Grúa para furgoneta en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  bateria: `Arranque de batería en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  rueda: `Cambio de rueda en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
+  sinseguro: `Grúa sin seguro ${ambar(`desde ${precioDesde} €`)} en ${ciudadCorta}`,
+};
+const titular = titularPorServicio[pagina.servicio ?? 'remolque'];
+
+// Variantes permitidas por ?kw= o utm_term (lista cerrada: nunca se pinta texto de la URL).
+const variantes = { ...titularPorServicio };
+
+// En la portada, ?ciudad=<slug> cambia ciudad, minutos y precio a los de esa página.
+const ciudadesPortada = esPortada
+  ? Object.fromEntries(
+      enlaces
+        .filter((e) => e.tipo === 'ciudad')
+        .map((e) => [e.slug.replace(/^grua-/, ''), { c: e.ciudadCorta, m: e.minutos, p: e.precioDesde }]),
+    )
+  : {};
+
+/* ---------- Servicios ---------- */
+const enCiudad = ` en ${ciudadCorta}`;
+const servicios = [
+  {
+    id: 'remolque',
+    titulo: 'Remolque y traslado',
+    texto: 'Avería o accidente: cargamos el coche en plataforma y lo llevamos a tu taller, a casa o al depósito.',
+    foto: fotoPlataforma,
+    alt: 'Grúa de plataforma con un coche cargado en la calle',
+    icon: 'tow' as const,
+    msg: `Hola, necesito una grúa para remolcar mi coche${enCiudad}.`,
+  },
+  {
+    id: 'bateria',
+    titulo: 'Arranque de batería',
+    texto: 'Si no arranca, lo intentamos en el sitio con arrancador. Si no es la batería, lo remolcamos.',
+    foto: fotoBateria,
+    alt: 'Pinzas de arranque conectadas a la batería de un coche',
+    icon: 'battery' as const,
+    msg: `Hola, mi coche no arranca (batería)${enCiudad}.`,
+  },
+  {
+    id: 'rueda',
+    titulo: 'Cambio de rueda',
+    texto: 'Pinchazo o reventón: cambiamos la rueda por tu repuesto o llevamos el coche al taller.',
+    foto: fotoRueda,
+    alt: 'Coche levantado con un gato para cambiar una rueda pinchada',
+    icon: 'wheel' as const,
+    msg: `Hola, tengo un pinchazo y necesito cambiar la rueda${enCiudad}.`,
+  },
+  {
+    id: 'moto',
+    titulo: 'Grúa para motos',
+    texto: 'Scooters, trail y motos grandes, sujetas con cinchas y calzo de rueda.',
+    foto: fotoMoto,
+    alt: 'Motorista llamando por teléfono junto a su moto averiada en la carretera',
+    icon: 'moto' as const,
+    msg: `Hola, necesito una grúa para moto${enCiudad}.`,
+  },
+  {
+    id: 'furgoneta',
+    titulo: 'Grúa para furgonetas',
+    texto: 'Furgonetas de reparto y camperizadas. Dinos modelo y carga y te damos el precio.',
+    foto: fotoFurgoneta,
+    alt: 'Furgoneta blanca averiada cargada en una grúa de plataforma',
+    icon: 'van' as const,
+    msg: `Hola, necesito una grúa para furgoneta${enCiudad}.`,
+  },
+];
+// En páginas de servicio, ese servicio va primero.
+if (pagina.servicio) {
+  servicios.sort((a, b) => (a.id === pagina.servicio ? -1 : b.id === pagina.servicio ? 1 : 0));
+}
+
+/* ---------- Galería de servicios reales ---------- */
+const galeria = [
+  { foto: fotoDeportivo, alt: 'Deportivo descapotable cargado en grúa de plataforma', pie: 'Traslado de deportivo' },
+  { foto: fotoFurgoCarga, alt: 'Furgoneta pequeña cargada en grúa de plataforma', pie: 'Furgoneta averiada' },
+  { foto: fotoMonovolumen, alt: 'Monovolumen negro cargado en grúa con conos de seguridad', pie: 'Monovolumen al taller' },
+  { foto: fotoAutocaravana, alt: 'Autocaravana sobre grúa de plataforma', pie: 'Autocaravana' },
+  { foto: fotoPequeno, alt: 'Utilitario rojo sobre la plataforma de la grúa', pie: 'Utilitario averiado' },
+];
+
+/* ---------- Preguntas frecuentes ---------- */
+const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
+
+/* ---------- Cobertura ---------- */
+const porComunidad = enlaces
+  .filter((e) => e.tipo === 'ciudad')
+  .reduce<Record<string, CiudadEnlace[]>>((acc, e) => {
+    (acc[e.comunidad] ??= []).push(e);
+    return acc;
+  }, {});
+const serviciosLocales = enlaces.filter((e) => e.tipo === 'servicio');
+
+const tieneResenas = Array.isArray(resenas.items) && resenas.items.length > 0;
+const anio = new Date().getFullYear();
+---
+
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ambar focus:px-4 focus:py-3 focus:text-asfalto">Saltar al contenido</a>
+
+<!-- 1. Cabecera -->
+<header class="sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
+    <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
+      <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+    </a>
+    <div class="flex items-center gap-5">
+      <a href={telHref} class="hidden font-display text-2xl font-bold tracking-wide text-linea no-underline hover:text-ambar lg:block" data-call data-pos="cabecera_numero">
+        {PHONE.display}
+      </a>
+      <BotonLlamar posicion="cabecera" variante="compacto" class="!min-h-12 !px-4 !text-xl" />
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- 2. Bloque principal -->
+  <section class="sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-10 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-12 md:px-6 md:pt-14 md:pb-16">
+      <div>
+
+        <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]">
+        <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6">
+        <h1
+          id="titular"
+          class="min-h-[5.5rem] text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem]"
+          data-variantes={JSON.stringify(variantes)}
+          data-ciudades={esPortada ? JSON.stringify(ciudadesPortada) : undefined}
+          data-min={minutos}
+          data-precio={precioDesde}
+          set:html={titular}
+        />
+        <script is:inline>
+          // Coherencia con el anuncio: se ejecuta antes del primer pintado (sin saltos de layout).
+          (function () {
+            var h = document.getElementById('titular');
+            var q = new URLSearchParams(location.search);
+            var v = JSON.parse(h.dataset.variantes);
+            var kw = ((q.get('kw') || q.get('utm_term') || '') + '').toLowerCase();
+            var key =
+              /moto|scooter/.test(kw) ? 'moto' :
+              /furgo/.test(kw) ? 'furgoneta' :
+              /bater|arranc|no arranca/.test(kw) ? 'bateria' :
+              /rueda|pinch|neum/.test(kw) ? 'rueda' :
+              /sin seguro|sinseguro|barat|precio/.test(kw) ? 'sinseguro' : '';
+            var html = key && v[key] ? v[key] : null;
+            if (h.dataset.ciudades) {
+              var c = JSON.parse(h.dataset.ciudades)[(q.get('ciudad') || '').toLowerCase()];
+              if (c) {
+                var base = html || h.innerHTML;
+                html = base
+                  .split(h.dataset.min + ' min').join(c.m + ' min')
+                  .split(h.dataset.precio + ' €').join(c.p + ' €')
+                  .replace(/ en [^<]+$/, ' en ' + c.c);
+                document.querySelectorAll('[data-ciudad-txt]').forEach(function (n) { n.textContent = c.c; });
+                document.querySelectorAll('[data-precio-txt]').forEach(function (n) { n.textContent = c.p; });
+              }
+            }
+            if (html) h.innerHTML = html;
+          })();
+        </script>
+
+        <ul class="-mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl" aria-label="Condiciones del servicio">
+          <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0"><Icon name="clock" size={18} class="shrink-0" /><span>24 h · 365 días</span></li>
+          <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2"><span>Desde <span data-precio-txt>{precioDesde}</span> €</span></li>
+          <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0">Precio cerrado</li>
+        </ul>
+        </div>
+        </div>
+
+        <p class="mt-5 max-w-[34ch] text-lg leading-7 text-linea">
+          <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
+          <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
+        </p>
+
+        <div class="mt-6 grid gap-3 sm:max-w-md">
+          <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl" />
+          <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14" />
+          <button
+            type="button"
+            class="flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#3a3e47] px-4 text-base font-semibold text-linea hover:border-niebla-osc disabled:opacity-60"
+            data-ubicacion
+            data-pos="bloque_principal"
+            data-msg={pagina.mensajeWhatsApp}
+          >
+            <Icon name="pin" size={20} class="text-ambar" />
+            <span data-ubicacion-txt>Enviar mi ubicación</span>
+          </button>
+          <p class="sr-only" role="status" aria-live="polite" data-ubicacion-estado></p>
+        </div>
+      </div>
+
+      <figure class="relative">
+        <div class="h-2 w-full rounded-t-[6px] bg-ambar" aria-hidden="true"></div>
+        <Picture
+          src={fotoHero}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[480, 760, 1100]}
+          sizes="(min-width: 768px) 48vw, 100vw"
+          alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
+          class="aspect-[16/10] w-full rounded-b-[6px] object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption class="mt-2 text-sm text-niebla-osc">Servicio real de remolque en plataforma.</figcaption>
+      </figure>
+    </div>
+    <div class="linea-vial" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. Prueba de confianza -->
+  <section class="py-12 md:py-20" aria-labelledby="confianza">
+    <div class="mx-auto max-w-6xl px-4 md:px-6">
+      <div class="grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
+        <div class="min-w-0">
+          <h2 id="confianza" class="h2">Grúas reales. Precio claro desde la primera llamada.</h2>
+          <ul class="mt-6 space-y-5">
+            <li class="flex gap-3">
+              <Icon name="euro" class="mt-0.5 shrink-0 text-autopista" />
+              <p><strong class="font-semibold">Precio cerrado antes de salir.</strong> Te lo decimos por teléfono o WhatsApp. Lo que te decimos es lo que pagas.</p>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="shield" class="mt-0.5 shrink-0 text-autopista" />
+              <p><strong class="font-semibold">Con o sin seguro.</strong> No esperas a que la aseguradora abra expediente: salimos en cuanto confirmas.</p>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="clock" class="mt-0.5 shrink-0 text-autopista" />
+              <p><strong class="font-semibold">24 horas, 365 días.</strong> Noches, fines de semana y festivos. Te decimos el tiempo de llegada real al llamar.</p>
+            </li>
+          </ul>
+
+          {
+            tieneResenas ? (
+              <div class="mt-8 flex items-center gap-3">
+                <span class="font-display text-5xl font-extrabold">{resenas.valoracion}</span>
+                <span>
+                  <span class="flex text-ambar" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={20} />)}
+                  </span>
+                  <span class="text-sm text-arcen">{resenas.total} reseñas en Google</span>
+                </span>
+              </div>
+            ) : (
+              <a href={resenas.perfilUrl} class="mt-8 inline-flex min-h-12 items-center gap-2 font-semibold text-autopista underline" rel="noopener nofollow" target="_blank">
+                <Icon name="star" size={20} class="text-ambar" />
+                Ver nuestras reseñas en Google
+              </a>
+            )
+          }
+        </div>
+
+        <div class="min-w-0">
+          <ul class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0" aria-label="Fotos de servicios realizados">
+            {
+              galeria.map((g, i) => (
+                <li class:list={['w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto', i < 2 ? 'md:col-span-3' : 'md:col-span-2']}>
+                  <figure>
+                    <Picture
+                      src={g.foto}
+                      formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+                      widths={[360, 560]}
+                      sizes="(min-width: 768px) 30vw, 78vw"
+                      alt={g.alt}
+                      class:list={['w-full rounded-[6px] object-cover', i < 2 ? 'aspect-[4/3]' : 'aspect-square']}
+                      loading="lazy"
+                    />
+                    <figcaption class="mt-2 text-sm font-semibold text-arcen">{g.pie}</figcaption>
+                  </figure>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      {
+        tieneResenas && (
+          <ul class="mt-10 grid gap-4 md:grid-cols-3">
+            {resenas.items.map((r: any) => (
+              <li class="rounded-[6px] border border-borde p-5">
+                <p class="flex text-ambar" aria-label={`${r.estrellas} de 5 estrellas`}>
+                  {Array.from({ length: r.estrellas }).map(() => <Icon name="star" size={18} />)}
+                </p>
+                <blockquote class="mt-3">“{r.texto}”</blockquote>
+                <p class="mt-3 text-sm text-arcen">
+                  {r.nombre} · {r.fecha}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 4. Servicios -->
+  <section class="bg-niebla py-12 md:py-20" aria-labelledby="servicios">
+    <div class="mx-auto max-w-6xl px-4 md:px-6">
+      <h2 id="servicios" class="h2 max-w-xl">Qué te solucionamos en <span data-ciudad-txt>{ciudadCorta}</span></h2>
+      <ul class="mt-8 divide-y divide-borde overflow-hidden rounded-[6px] border border-borde bg-linea">
+        {
+          servicios.map((s, i) => (
+            <li class:list={['grid grid-cols-[5.5rem_1fr] gap-4 p-4 md:grid-cols-[10rem_1fr_auto] md:items-center md:gap-8 md:p-6', i === 0 && pagina.servicio ? 'bg-[#fff8e6]' : '']}>
+              <Picture
+                src={s.foto}
+                formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+                widths={[176, 320]}
+                sizes="(min-width: 768px) 160px, 88px"
+                alt={s.alt}
+                class="aspect-square w-full rounded-[4px] object-cover md:aspect-[4/3]"
+                loading="lazy"
+              />
+              <div>
+                <h3 class="flex items-center gap-2 text-[1.625rem] leading-7 font-bold uppercase">
+                  <Icon name={s.icon} size={22} class="text-ambar-texto" />
+                  {s.titulo}
+                </h3>
+                <p class="mt-1.5 text-[0.9375rem] leading-6 text-arcen md:text-base">{s.texto}</p>
+              </div>
+              <div class="col-span-2 flex gap-2 md:col-span-1 md:flex-col">
+                <a href={telHref} class="btn btn-llamar !min-h-12 flex-1 !px-4 !text-lg" data-call data-pos={`servicio_${s.id}`}>
+                  <Icon name="phone" size={18} /> Llamar
+                </a>
+                <BotonWhatsApp posicion={`servicio_${s.id}`} mensaje={s.msg} texto="WhatsApp" class="!min-h-12 flex-1 !px-4 !text-lg" />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Cómo funciona -->
+  <section class="sobre-asfalto bg-asfalto py-12 text-linea md:py-20" aria-labelledby="como">
+    <div class="mx-auto max-w-6xl px-4 md:px-6">
+      <h2 id="como" class="h2">Cómo funciona</h2>
+      <ol class="mt-8 grid gap-0 md:grid-cols-3 md:gap-8">
+        {
+          [
+            { t: 'Llamas o escribes', d: 'Nos dices dónde estás y qué le pasa al vehículo. Si quieres, compartes tu ubicación por WhatsApp.' },
+            { t: 'Te damos precio cerrado', d: 'Antes de salir sabes cuánto cuesta y cuándo llegamos. Sin sorpresas al final.' },
+            { t: 'Llegamos y lo resolvemos', d: 'Arrancamos, cambiamos la rueda o cargamos el vehículo y lo llevamos adonde nos digas.' },
+          ].map((p, i) => (
+            <li class="relative grid grid-cols-[3.5rem_1fr] gap-4 pb-8 last:pb-0 md:block md:pb-0">
+              <span class="font-display text-[3.5rem] leading-none font-extrabold text-ambar" aria-hidden="true">{i + 1}</span>
+              {i < 2 && <span class="absolute top-16 bottom-2 left-[1.05rem] w-[3px] bg-[repeating-linear-gradient(to_bottom,#3a3e47_0_10px,transparent_10px_18px)] md:hidden" aria-hidden="true" />}
+              <div>
+                <h3 class="text-2xl font-bold uppercase md:mt-3">{p.t}</h3>
+                <p class="mt-1.5 text-niebla-osc">{p.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Zona de cobertura -->
+  <section class="py-12 md:py-20" aria-labelledby="cobertura">
+    <div class="mx-auto max-w-6xl px-4 md:px-6">
+      <div class="grid gap-10 md:grid-cols-2 md:gap-14">
+        <div>
+          <h2 id="cobertura" class="h2">
+            {pagina.tipo === 'servicio' ? `Dónde te recogemos` : `Grúa en ${pagina.ciudad}: zonas y vías`}
+          </h2>
+          <p class="mt-4 max-w-[60ch]">{pagina.intro}</p>
+
+          <h3 class="mt-7 text-xl font-bold uppercase">Zonas</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {pagina.zonas.map((z) => <li class="rounded-[4px] bg-niebla px-3 py-1.5 text-[0.9375rem]">{z}</li>)}
+          </ul>
+
+          <h3 class="mt-6 text-xl font-bold uppercase">Carreteras y accesos</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {pagina.vias.map((v) => <li class="rounded-[4px] border-2 border-asfalto bg-linea px-2.5 py-1 font-display text-lg leading-6 font-bold text-asfalto shadow-[inset_0_0_0_2px_var(--color-linea),inset_0_0_0_3px_var(--color-asfalto)]">{v}</li>)}
+          </ul>
+
+          <div class="mt-8 rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5">
+            <h3 class="flex items-center gap-2 text-xl font-bold uppercase"><Icon name="shield" size={22} class="text-ambar-texto" /> {pagina.consejo.titulo}</h3>
+            <p class="mt-2">{pagina.consejo.texto}</p>
+          </div>
+        </div>
+
+        <nav aria-label="Ciudades con servicio de grúa">
+          <h3 class="text-xl font-bold uppercase">Grúa urgente en otras ciudades</h3>
+          <div class="mt-4 space-y-6">
+            {
+              Object.entries(porComunidad).map(([comunidad, lista]) => (
+                <div>
+                  <p class="text-sm font-semibold text-arcen">{comunidad}</p>
+                  <ul class="mt-2 grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+                    {lista.map((e) => (
+                      <li>
+                        {e.slug === slugActual ? (
+                          <span class="flex min-h-11 items-center font-semibold" aria-current="page">{e.ciudadCorta}</span>
+                        ) : (
+                          <a href={`/${e.slug}/`} class="flex min-h-11 items-center text-autopista underline decoration-borde hover:decoration-autopista">
+                            {e.ciudadCorta}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+            {
+              serviciosLocales.length > 0 && (
+                <div>
+                  <p class="text-sm font-semibold text-arcen">Servicios en Barcelona</p>
+                  <ul class="mt-2 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                    {serviciosLocales.map((e) => (
+                      <li>
+                        {e.slug === slugActual ? (
+                          <span class="flex min-h-11 items-center font-semibold" aria-current="page">{e.ciudad}</span>
+                        ) : (
+                          <a href={`/${e.slug}/`} class="flex min-h-11 items-center text-autopista underline decoration-borde hover:decoration-autopista">
+                            {e.servicio === 'moto' ? 'Grúa para moto' : e.servicio === 'furgoneta' ? 'Grúa para furgoneta' : 'Arranque de batería'}
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Preguntas frecuentes -->
+  <section class="bg-niebla py-12 md:py-20" aria-labelledby="faq">
+    <div class="mx-auto max-w-6xl px-4 md:px-6">
+      <h2 id="faq" class="h2">Preguntas frecuentes</h2>
+      <div class="mt-6 max-w-3xl divide-y divide-borde rounded-[6px] border border-borde bg-linea">
+        {
+          faqs.map((f, i) => (
+            <details class="group" open={i === 0}>
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <Icon name="chevron" size={20} class="shrink-0 text-arcen transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <p class="px-5 pb-5 text-[#3b4048]">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="sobre-asfalto bg-asfalto text-linea" aria-labelledby="cierre">
+    <div class="linea-vial" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-4 py-12 md:flex md:items-center md:justify-between md:gap-10 md:px-6 md:py-16">
+      <div>
+        <h2 id="cierre" class="text-[2.25rem] leading-[2.5rem] font-extrabold uppercase md:text-5xl md:leading-[3.25rem]">
+          ¿Sigues parado? <span class="text-ambar">Te sacamos de ahí.</span>
+        </h2>
+        <p class="mt-3 text-niebla-osc">Precio cerrado antes de salir. 24 h, 365 días.</p>
+      </div>
+      <div class="mt-6 grid gap-3 md:mt-0 md:w-96 md:shrink-0">
+        <BotonLlamar posicion="cierre" class="w-full !min-h-16 !text-2xl" />
+        <BotonWhatsApp posicion="cierre" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. Pie -->
+<footer class="sobre-asfalto border-t border-[#2c3038] bg-asfalto text-niebla-osc">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-[0.9375rem] md:grid-cols-[1fr_auto] md:px-6">
+    <div>
+      <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="lazy" format="webp" />
+      <p class="mt-4 max-w-[52ch]">
+        Grúa urgente y asistencia en carretera 24 h. Teléfono <a href={telHref} class="font-semibold text-linea" data-call data-pos="pie">{PHONE.display}</a>.
+      </p>
+      <p class="mt-2 text-sm">{SITE.name} es una marca de {LEGAL.razonSocial} · {LEGAL.cif}</p>
+    </div>
+    <nav aria-label="Información legal">
+      <ul class="flex flex-wrap gap-x-6 gap-y-1 md:flex-col">
+        <li><a href="/aviso-legal/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Aviso legal</a></li>
+        <li><a href="/privacidad/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Política de privacidad</a></li>
+        <li><a href="/cookies/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Política de cookies</a></li>
+        <li><button type="button" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]" data-abrir-cookies>Configurar cookies</button></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="border-t border-[#2c3038] px-4 py-4 text-center text-sm">© {anio} {SITE.name}</p>
+</footer>
+
+<!-- Barra fija inferior (móvil): siempre visible, nunca tapada -->
+<div class="sobre-asfalto fixed inset-x-0 bottom-0 z-50 border-t border-[#2c3038] bg-asfalto/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" data-barra-contacto>
+  <div class="grid grid-cols-2 gap-2.5">
+    <BotonLlamar posicion="barra_inferior" variante="compacto" class="!min-h-14 !text-2xl" />
+    <BotonWhatsApp posicion="barra_inferior" mensaje={pagina.mensajeWhatsApp} texto="WhatsApp" class="!min-h-14" />
+  </div>
+</div>
+
+<ConsentBanner />
+
+<script>
+  import '../scripts/contacto';
+</script>

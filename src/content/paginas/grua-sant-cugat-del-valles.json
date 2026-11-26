@@ -1,0 +1,49 @@
+{
+  "orden": 9,
+  "ciudad": "Sant Cugat del Vallès",
+  "ciudadCorta": "Sant Cugat",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.472,
+    "lng": 2.086
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Entre la AP-7, la C-16 y los Túneles de Vallvidrera, Sant Cugat recibe mucho tráfico de entrada y salida a Barcelona. Llegamos a urbanizaciones y polígonos con precio cerrado.",
+  "zonas": [
+    "Centre",
+    "Mira-sol",
+    "Valldoreix",
+    "La Floresta",
+    "Les Planes",
+    "Volpelleres",
+    "Can Sant Joan",
+    "Sant Joan",
+    "Polígono Can Calopa"
+  ],
+  "vias": [
+    "AP-7",
+    "C-16 y Túneles de Vallvidrera",
+    "B-30",
+    "BP-1417"
+  ],
+  "consejo": {
+    "titulo": "Avería en los Túneles de Vallvidrera",
+    "texto": "Dentro del túnel no salgas a la calzada: usa el poste SOS y sigue las indicaciones del personal del túnel. Cuando te saquen, llámanos y te recogemos a la salida."
+  },
+  "faqs": [
+    {
+      "q": "¿Llegáis a las urbanizaciones de Valldoreix y La Floresta?",
+      "a": "Sí. Dinos la calle exacta o comparte tu ubicación: algunas calles tienen nombres parecidos."
+    },
+    {
+      "q": "¿Recogéis coches eléctricos?",
+      "a": "Sí, en plataforma y sin arrastrar las ruedas. Dinos el modelo al llamar."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Sant Cugat.",
+  "publicada": true
+}

@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { PHONE, telHref } from '../config/site';
+
+interface Props {
+  /** Posición del botón para los eventos (cabecera, bloque_principal, barra_inferior, servicios…) */
+  posicion: string;
+  class?: string;
+  /** compacto = solo icono + número corto (cabecera) */
+  variante?: 'normal' | 'compacto';
+  texto?: string;
+}
+const { posicion, class: cls = '', variante = 'normal', texto = 'Llamar ahora' } = Astro.props;
+---
+
+<a href={telHref} class:list={['btn btn-llamar', cls]} data-call data-pos={posicion}>
+  <Icon name="phone" size={variante === 'compacto' ? 20 : 24} />
+  {
+    variante === 'compacto' ? (
+      <span>Llamar</span>
+    ) : (
+      <span class="flex flex-col items-start leading-none">
+        <span>{texto}</span>
+        <span class="mt-1 font-sans text-[0.8125rem] font-semibold tracking-normal normal-case">{PHONE.display}</span>
+      </span>
+    )
+  }
+</a>

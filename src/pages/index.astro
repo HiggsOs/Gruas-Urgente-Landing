@@ -1,11 +1,51 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Landing, { type PaginaData } from '../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, jsonLd } from '../lib/paginas';
+import { faqsGenerales } from '../lib/faqs';
+import { DEFAULTS, SITE } from '../config/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const paginas = await getPaginasPublicadas();
+const bcn = paginas.find((p) => p.id === 'grua-barcelona')!.data;
+
+// Portada de la marca (España, por defecto Barcelona). ?ciudad=<slug> adapta el titular.
+const pagina: PaginaData = {
+  tipo: 'ciudad',
+  ciudad: 'Barcelona',
+  ciudadCorta: 'Barcelona',
+  provincia: 'Barcelona',
+  comunidad: bcn.comunidad,
+  minutos: bcn.minutos ?? DEFAULTS.minutos,
+  precioDesde: bcn.precioDesde ?? DEFAULTS.precioDesde,
+  intro:
+    'Grúas Urgente es la grúa de urgencia para quien se queda parado y no quiere esperar al seguro. Trabajamos en Barcelona y su área metropolitana, Girona, Tarragona, Madrid, Sevilla, Málaga y Alicante, con precio cerrado antes de salir.',
+  zonas: ['Barcelona y área metropolitana', 'Vallès', 'Maresme', 'Girona y Costa Brava', 'Tarragona y Reus', 'Madrid y sur metropolitano', 'Corredor del Henares', 'Sevilla', 'Málaga', 'Alicante'],
+  vias: ['AP-7', 'A-2', 'Rondas de Barcelona', 'M-30 y M-40', 'SE-30', 'A-7'],
+  consejo: {
+    titulo: 'Mientras llega la grúa',
+    texto:
+      'Enciende las luces de emergencia, ponte el chaleco antes de salir del coche y espera fuera de la calzada, detrás del guardarraíl si lo hay. En autovía, señaliza con la baliza V-16 si la llevas.',
+  },
+  faqs: [
+    {
+      q: '¿En qué ciudades trabajáis?',
+      a: 'Barcelona y su área metropolitana, Girona, Figueres, Blanes, Tarragona, Reus, Madrid y alrededores, Sevilla, Málaga y Alicante. Si estás en otro punto, llámanos y te decimos si llegamos y cuánto cuesta.',
+    },
+  ],
+  mensajeWhatsApp: 'Hola, necesito una grúa.',
+};
+
+const title = `Grúa urgente 24 h · Precio cerrado | ${SITE.name}`;
+const description = `Grúa urgente 24 h en ${pagina.minutos} min. Desde ${pagina.precioDesde} €, precio cerrado antes de salir, también sin seguro. Llama o escribe por WhatsApp.`;
+const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
+const ld = jsonLd({
+  path: '/',
+  pagina,
+  faqs,
+  areas: paginas.filter((p) => p.data.tipo === 'ciudad').map((p) => p.data.ciudad),
+});
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={title} description={description} path="/" ogImage="/og-gruas-urgente.jpg" jsonLd={ld}>
+  <Landing pagina={pagina} esPortada enlaces={enlaces(paginas)} />
 </Layout>

@@ -1,0 +1,48 @@
+{
+  "orden": 18,
+  "ciudad": "Reus",
+  "ciudadCorta": "Reus",
+  "provincia": "Tarragona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.1561,
+    "lng": 1.1069
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Reus mueve tráfico hacia el aeropuerto, la costa y el interior por la T-11, la C-14 y la N-420. Si tu coche se para, te damos precio y hora de llegada en la misma llamada.",
+  "zonas": [
+    "Centre",
+    "Mas Pellicer",
+    "Barri Fortuny",
+    "Sant Josep Obrer",
+    "Mas Abelló",
+    "Mas Iglesias",
+    "Polígono Agro-Reus",
+    "Aeropuerto de Reus"
+  ],
+  "vias": [
+    "T-11",
+    "C-14",
+    "N-420",
+    "A-7"
+  ],
+  "consejo": {
+    "titulo": "Si vas al aeropuerto",
+    "texto": "Si te quedas parado camino del aeropuerto de Reus, dinos la hora de tu vuelo: te ayudamos a priorizar entre llevar el coche al taller o dejarlo en un aparcamiento."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís los pueblos del Baix Camp?",
+      "a": "Sí: Cambrils, Riudoms, Vilaseca, La Selva del Camp. Precio según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis motos en Reus?",
+      "a": "Sí, en plataforma con sujeción para moto."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Reus.",
+  "publicada": true
+}

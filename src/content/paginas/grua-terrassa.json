@@ -1,0 +1,50 @@
+{
+  "orden": 4,
+  "ciudad": "Terrassa",
+  "ciudadCorta": "Terrassa",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.561,
+    "lng": 2.0089
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "En Terrassa muchas averías pasan en la C-58, en la B-40 o en los polígonos industriales de las afueras. Atendemos coches, motos y furgonetas de reparto con precio cerrado antes de salir.",
+  "zonas": [
+    "Centre",
+    "Ca n'Aurell",
+    "Can Palet",
+    "Sant Pere",
+    "La Maurina",
+    "Can Boada",
+    "Torre-sana",
+    "Les Fonts",
+    "Sant Llorenç",
+    "Polígono Santa Margarida"
+  ],
+  "vias": [
+    "C-58",
+    "B-40 (Autovía Orbital)",
+    "C-16",
+    "N-150"
+  ],
+  "consejo": {
+    "titulo": "Avería en la C-58",
+    "texto": "En la C-58 entre Terrassa y Sabadell no hay casi arcén en algunos tramos. Sal del coche por la derecha y espera fuera de la calzada. Dinos el punto kilométrico o la última salida."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis furgonetas en los polígonos de Terrassa?",
+      "a": "Sí, furgonetas de reparto incluidas. Dinos modelo y si va cargada para darte el precio exacto."
+    },
+    {
+      "q": "¿Me lleváis de Terrassa a un taller de Barcelona?",
+      "a": "Sí, con el precio del trayecto completo cerrado antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Terrassa.",
+  "publicada": true
+}

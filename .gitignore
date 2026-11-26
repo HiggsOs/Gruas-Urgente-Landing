@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Windows: metadatos de descarga (WSL)
+*:Zone.Identifier
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json

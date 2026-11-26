@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Landing from '../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, jsonLd, seo } from '../lib/paginas';
+import { faqsGenerales } from '../lib/faqs';
+
+export async function getStaticPaths() {
+  const paginas = await getPaginasPublicadas();
+  return paginas.map((p) => ({ params: { slug: p.id }, props: { pagina: p, todas: paginas } }));
+}
+
+const { pagina, todas } = Astro.props;
+const d = pagina.data;
+const path = `/${pagina.id}/`;
+const { title, description } = seo(d);
+const faqs = [...d.faqs, ...faqsGenerales(d)];
+const ld = jsonLd({ path, pagina: d, faqs, geo: d.geo, areas: [d.ciudad, ...d.zonas] });
+---
+
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld}>
+  <Landing pagina={d} slugActual={pagina.id} enlaces={enlaces(todas)} />
+</Layout>

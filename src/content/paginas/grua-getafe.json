@@ -1,0 +1,50 @@
+{
+  "orden": 23,
+  "ciudad": "Getafe",
+  "ciudadCorta": "Getafe",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.3057,
+    "lng": -3.7329
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "Getafe está rodeada por la A-4, la A-42, la M-45 y la M-50. Si te quedas parado en cualquiera de ellas o en un polígono, te damos el precio por teléfono y salimos.",
+  "zonas": [
+    "Centro",
+    "Sector 3",
+    "El Bercial",
+    "Juan de la Cierva",
+    "Getafe Norte",
+    "Los Molinos",
+    "Perales del Río",
+    "Polígono Los Ángeles",
+    "Polígono San Marcos"
+  ],
+  "vias": [
+    "A-4",
+    "A-42",
+    "M-45",
+    "M-50",
+    "M-406"
+  ],
+  "consejo": {
+    "titulo": "Avería en la A-4 o la A-42",
+    "texto": "Dinos el sentido y el punto kilométrico. Sal del coche por el lado del arcén y espera detrás de la bionda."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis en el Coliseum en día de partido?",
+      "a": "Sí, aunque los accesos se cortan. Dinos la calle exacta y buscamos el acceso libre."
+    },
+    {
+      "q": "¿Cubrís Pinto y Parla?",
+      "a": "Sí. Precio cerrado según el punto."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Getafe.",
+  "publicada": true
+}

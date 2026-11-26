@@ -1,0 +1,52 @@
+{
+  "orden": 25,
+  "ciudad": "Sevilla",
+  "ciudadCorta": "Sevilla",
+  "provincia": "Sevilla",
+  "comunidad": "Andalucía",
+  "geo": {
+    "lat": 37.3891,
+    "lng": -5.9845
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "En Sevilla el calor del verano castiga baterías y motores, y la SE-30 concentra muchas averías. Te damos precio cerrado por teléfono y salimos hacia ti.",
+  "zonas": [
+    "Casco Antiguo",
+    "Triana",
+    "Los Remedios",
+    "Nervión",
+    "Macarena",
+    "Sevilla Este",
+    "Bellavista",
+    "Cerro-Amate",
+    "Polígono Calonge",
+    "Polígono Store"
+  ],
+  "vias": [
+    "SE-30",
+    "SE-20",
+    "A-4",
+    "A-49",
+    "A-92",
+    "A-66"
+  ],
+  "consejo": {
+    "titulo": "Con calor extremo",
+    "texto": "Si el coche se para en pleno verano, no esperes dentro con el motor apagado y las ventanillas subidas. Busca sombra fuera de la calzada y llámanos."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís el Aljarafe y Dos Hermanas?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Entráis en el casco antiguo?",
+      "a": "Sí. Coordinamos contigo el acceso y el punto de carga."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Sevilla.",
+  "publicada": true
+}

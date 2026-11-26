@@ -1,0 +1,55 @@
+{
+  "tipo": "servicio",
+  "servicio": "furgoneta",
+  "orden": 12,
+  "ciudad": "Barcelona y área metropolitana",
+  "ciudadCorta": "Barcelona",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3874,
+    "lng": 2.1686
+  },
+  "minutos": 30,
+  "precioDesde": 89,
+  "mensajeWhatsApp": "Hola, necesito una grúa para furgoneta en Barcelona.",
+  "intro": "Una furgoneta de reparto parada son entregas perdidas. Recogemos furgonetas en Barcelona y su área metropolitana, cargadas o vacías, con precio cerrado antes de salir.",
+  "zonas": [
+    "Barcelona ciudad",
+    "Zona Franca",
+    "Mercabarna",
+    "L'Hospitalet",
+    "Badalona",
+    "Sant Adrià",
+    "Cornellà",
+    "El Prat",
+    "Polígonos del Baix Llobregat"
+  ],
+  "vias": [
+    "Ronda Litoral (B-10)",
+    "Ronda de Dalt (B-20)",
+    "A-2",
+    "C-31",
+    "B-23"
+  ],
+  "consejo": {
+    "titulo": "Dinos esto al llamar",
+    "texto": "Modelo, si va cargada y con cuánto peso aproximado, y si tiene techo elevado. Con eso traemos la grúa que corresponde a tu furgoneta y te damos el precio exacto."
+  },
+  "faqs": [
+    {
+      "q": "¿Hasta qué tamaño de furgoneta recogéis?",
+      "a": "Furgonetas y camperizadas. Dinos el modelo y la MMA al llamar y te confirmamos la grúa."
+    },
+    {
+      "q": "¿Podéis llevar la carga junto con la furgoneta?",
+      "a": "Depende del peso total. Dinos qué llevas y te lo confirmamos antes de salir."
+    },
+    {
+      "q": "¿Me dais factura para la empresa?",
+      "a": "Sí, con los datos de tu empresa."
+    }
+  ],
+  "valoresProvisionales": true,
+  "publicada": true
+}

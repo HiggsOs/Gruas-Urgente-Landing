@@ -1,0 +1,48 @@
+{
+  "orden": 15,
+  "ciudad": "Figueres",
+  "ciudadCorta": "Figueres",
+  "provincia": "Girona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 42.2667,
+    "lng": 2.96
+  },
+  "minutos": 40,
+  "precioDesde": 69,
+  "intro": "Figueres es la última gran parada antes de la frontera: mucho tráfico de paso por la AP-7 y la N-II. Recogemos coches de viaje, con matrícula española o extranjera, con precio cerrado.",
+  "zonas": [
+    "Centre",
+    "Culubret",
+    "La Marca de l'Ham",
+    "Sant Joan",
+    "Vilatenim",
+    "Polígono Vilamalla",
+    "La Jonquera",
+    "Roses y Empuriabrava"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II",
+    "C-260 hacia Roses",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si estás de viaje",
+    "texto": "Dinos al llamar si necesitas que llevemos el coche a un taller cercano o a tu ciudad de origen: te damos el precio de las dos opciones."
+  },
+  "faqs": [
+    {
+      "q": "¿Atendéis coches con matrícula extranjera?",
+      "a": "Sí. Te atendemos igual y te damos precio cerrado antes de salir."
+    },
+    {
+      "q": "¿Llegáis a la Costa Brava norte?",
+      "a": "Sí: Roses, Empuriabrava, L'Escala y alrededores. Precio según el punto exacto."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Figueres.",
+  "publicada": true
+}

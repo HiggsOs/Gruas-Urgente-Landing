@@ -1,0 +1,26 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { LEGAL, SITE } from '../config/site';
+---
+
+<Legal title="Política de privacidad" description="Cómo trata Grúas Urgente tus datos de contacto." path="/privacidad/">
+  <h2>Responsable</h2>
+  <p>{LEGAL.razonSocial} ({LEGAL.cif}), {LEGAL.domicilio}. Contacto: {LEGAL.email}.</p>
+  <h2>Qué datos tratamos</h2>
+  <ul>
+    <li>Los que nos das al llamar o escribir por WhatsApp: teléfono, nombre, ubicación y datos del vehículo.</li>
+    <li>Si aceptas las cookies de publicidad: el identificador del anuncio de Google que te trajo (gclid, gbraid o wbraid), los parámetros de campaña (UTM), la página de llegada y un código de referencia que se añade a tu mensaje de WhatsApp.</li>
+  </ul>
+  <h2>Para qué</h2>
+  <ul>
+    <li>Prestarte el servicio de grúa o asistencia que solicitas y facturarlo (ejecución de contrato).</li>
+    <li>Medir la eficacia de nuestros anuncios en Google: relacionamos tu contacto con el clic del anuncio y comunicamos a Google, de forma cifrada, los servicios realizados (conversiones, incluidas conversiones mejoradas con tu teléfono cifrado). Base: tu consentimiento, que puedes retirar en cualquier momento desde "Configurar cookies".</li>
+  </ul>
+  <h2>Conservación</h2>
+  <p>Los datos del servicio, durante los plazos legales de facturación. Los datos de atribución de anuncios, un máximo de 90 días en tu navegador y 30 días el código de WhatsApp en nuestros sistemas.</p>
+  <h2>Destinatarios</h2>
+  <p>Google Ireland Ltd. (medición de anuncios), proveedores de telefonía (CloudTalk) y de mensajería (WhatsApp / Meta), con las garantías del RGPD. No vendemos tus datos.</p>
+  <h2>Tus derechos</h2>
+  <p>Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {LEGAL.email}. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <p>Sitio: {SITE.url}</p>
+</Legal>

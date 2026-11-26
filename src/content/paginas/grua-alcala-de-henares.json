@@ -1,0 +1,49 @@
+{
+  "orden": 21,
+  "ciudad": "Alcalá de Henares",
+  "ciudadCorta": "Alcalá",
+  "provincia": "Madrid",
+  "comunidad": "Comunidad de Madrid",
+  "geo": {
+    "lat": 40.4818,
+    "lng": -3.364
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Alcalá vive pegada a la A-2, el corredor del Henares con más tráfico de furgonetas y camiones. Recogemos coches y furgonetas con precio cerrado antes de salir.",
+  "zonas": [
+    "Casco histórico",
+    "Reyes Católicos",
+    "Espartales",
+    "Ensanche",
+    "El Val",
+    "Nueva Alcalá",
+    "La Garena",
+    "Polígono Camarmilla",
+    "Polígono Puerta de Madrid"
+  ],
+  "vias": [
+    "A-2",
+    "M-300",
+    "R-2",
+    "M-203"
+  ],
+  "consejo": {
+    "titulo": "En el corredor del Henares",
+    "texto": "En la A-2 entre Torrejón y Alcalá dinos el sentido y la salida más cercana. Si es de noche, enciende las luces de emergencia y espera fuera."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Torrejón y Guadalajara?",
+      "a": "Sí. Te damos precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis furgonetas de empresa?",
+      "a": "Sí, con factura para tu empresa."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Alcalá.",
+  "publicada": true
+}

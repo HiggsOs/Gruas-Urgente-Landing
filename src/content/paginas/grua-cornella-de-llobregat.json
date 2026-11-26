@@ -1,0 +1,50 @@
+{
+  "orden": 8,
+  "ciudad": "Cornellà de Llobregat",
+  "ciudadCorta": "Cornellà",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.355,
+    "lng": 2.07
+  },
+  "minutos": 30,
+  "precioDesde": 69,
+  "intro": "Cornellà es cruce de la A-2, la B-23 y la Ronda de Dalt: si te quedas parado ahí, el tráfico no espera. Salimos con el precio cerrado y te sacamos de la vía.",
+  "zonas": [
+    "Centre",
+    "Almeda",
+    "Sant Ildefons",
+    "Fontsanta-Fatjó",
+    "Gavarra",
+    "Riera",
+    "Les Planes",
+    "Polígono Almeda",
+    "Entorno del RCDE Stadium"
+  ],
+  "vias": [
+    "B-23",
+    "A-2",
+    "Ronda de Dalt (B-20)",
+    "C-245",
+    "Ronda Litoral (B-10)"
+  ],
+  "consejo": {
+    "titulo": "Días de partido",
+    "texto": "Con partido en el RCDE Stadium los accesos se cortan. Si te quedas en la zona, dinos la calle y el número más cercano y buscamos el acceso libre."
+  },
+  "faqs": [
+    {
+      "q": "¿Me recogéis en el Baix Llobregat fuera de Cornellà?",
+      "a": "Sí: Sant Joan Despí, Esplugues, Sant Boi, El Prat. Te damos el precio según el punto exacto."
+    },
+    {
+      "q": "¿Hay que pagar por adelantado?",
+      "a": "No. Te decimos el precio cerrado antes de salir y pagas al terminar el servicio."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Cornellà.",
+  "publicada": true
+}

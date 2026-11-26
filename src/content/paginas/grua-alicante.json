@@ -1,0 +1,50 @@
+{
+  "orden": 27,
+  "ciudad": "Alicante",
+  "ciudadCorta": "Alicante",
+  "provincia": "Alicante",
+  "comunidad": "Comunitat Valenciana",
+  "geo": {
+    "lat": 38.3452,
+    "lng": -0.481
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "Alicante reparte el tráfico entre la A-7, la A-70 y la N-332 de la costa. Recogemos tu coche en la ciudad, la playa o el polígono con precio cerrado.",
+  "zonas": [
+    "Centro",
+    "Playa de San Juan",
+    "Carolinas",
+    "Benalúa",
+    "San Blas",
+    "Albufereta",
+    "Polígono Las Atalayas",
+    "Polígono Pla de la Vallonga",
+    "Aeropuerto de El Altet"
+  ],
+  "vias": [
+    "A-7",
+    "A-70",
+    "A-31",
+    "N-332",
+    "AP-7"
+  ],
+  "consejo": {
+    "titulo": "En la N-332 de la costa",
+    "texto": "Hay tramos sin arcén. Si te paras, enciende las luces de emergencia, pon el triángulo y espera fuera del coche lejos del tráfico."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís San Vicente y Elche?",
+      "a": "Sí. Precio cerrado según el punto exacto."
+    },
+    {
+      "q": "¿Recogéis en el aeropuerto de El Altet?",
+      "a": "Sí. Dinos el aparcamiento."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Alicante.",
+  "publicada": true
+}

@@ -1,0 +1,51 @@
+{
+  "orden": 14,
+  "ciudad": "Girona",
+  "ciudadCorta": "Girona",
+  "provincia": "Girona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.9794,
+    "lng": 2.8214
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "En Girona y su entorno trabajamos la AP-7, la N-II y el Eix Transversal, además del casco urbano. Te damos el precio cerrado antes de salir, también si no tienes seguro.",
+  "zonas": [
+    "Barri Vell",
+    "Eixample",
+    "Santa Eugènia",
+    "Montilivi",
+    "Sant Narcís",
+    "Pont Major",
+    "Taialà",
+    "Germans Sàbat",
+    "Salt",
+    "Polígono Mas Xirgu"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II y A-2",
+    "C-66",
+    "C-25 (Eix Transversal)",
+    "C-65"
+  ],
+  "consejo": {
+    "titulo": "Si te paras en el Barri Vell",
+    "texto": "Las calles del casco antiguo tienen acceso restringido. Dinos la calle y buscamos contigo el punto de carga más cercano."
+  },
+  "faqs": [
+    {
+      "q": "¿Llegáis al aeropuerto de Girona?",
+      "a": "Sí. Dinos el aparcamiento o la zona y te recogemos allí."
+    },
+    {
+      "q": "¿Hacéis traslados desde Girona a Barcelona?",
+      "a": "Sí, con el precio del trayecto completo cerrado antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Girona.",
+  "publicada": true
+}

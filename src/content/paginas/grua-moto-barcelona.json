@@ -1,0 +1,54 @@
+{
+  "tipo": "servicio",
+  "servicio": "moto",
+  "orden": 11,
+  "ciudad": "Barcelona y área metropolitana",
+  "ciudadCorta": "Barcelona",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3874,
+    "lng": 2.1686
+  },
+  "minutos": 30,
+  "precioDesde": 59,
+  "mensajeWhatsApp": "Hola, necesito una grúa para moto en Barcelona.",
+  "intro": "Una moto averiada en Barcelona no se puede empujar por la Diagonal. La cargamos en plataforma, sujeta con cinchas y calzo de rueda, y la llevamos a tu taller o a casa con precio cerrado.",
+  "zonas": [
+    "Barcelona ciudad",
+    "L'Hospitalet",
+    "Badalona",
+    "Cornellà",
+    "Esplugues",
+    "Sant Adrià",
+    "Santa Coloma",
+    "El Prat",
+    "Sant Cugat"
+  ],
+  "vias": [
+    "Rondas de Barcelona",
+    "Avinguda Diagonal",
+    "C-31 y C-32",
+    "A-2"
+  ],
+  "consejo": {
+    "titulo": "Antes de que llegue la grúa",
+    "texto": "Aparta la moto de la calzada si puedes moverla sin riesgo, quita el casco y objetos del baúl y ten a mano la llave del candado o del bloqueo de disco."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis scooters, motos grandes y trail?",
+      "a": "Sí. Dinos el modelo y la cilindrada al llamar para traer la sujeción adecuada."
+    },
+    {
+      "q": "¿Y si la moto está en un parking de motos o con candado?",
+      "a": "Necesitamos la llave del candado o bloqueo. Si la moto está en un parking, dinos la planta y el acceso."
+    },
+    {
+      "q": "¿Cuánto cuesta una grúa para moto en Barcelona?",
+      "a": "Te damos el precio cerrado al llamar, según dónde está la moto y adónde va."
+    }
+  ],
+  "valoresProvisionales": true,
+  "publicada": true
+}

@@ -1,0 +1,48 @@
+{
+  "orden": 28,
+  "publicada": false,
+  "ciudad": "Valencia",
+  "ciudadCorta": "Valencia",
+  "provincia": "Valencia",
+  "comunidad": "Comunitat Valenciana",
+  "geo": {
+    "lat": 39.4699,
+    "lng": -0.3763
+  },
+  "minutos": 35,
+  "precioDesde": 69,
+  "intro": "PENDIENTE: publicar solo si hay cobertura en Valencia. En Valencia el tráfico se concentra en la V-30, la V-21 y la CV-35.",
+  "zonas": [
+    "Ciutat Vella",
+    "Eixample",
+    "Ruzafa",
+    "Campanar",
+    "Benimaclet",
+    "El Cabanyal",
+    "Patraix",
+    "Polígono Vara de Quart"
+  ],
+  "vias": [
+    "V-30",
+    "V-21",
+    "CV-35",
+    "A-7"
+  ],
+  "consejo": {
+    "titulo": "PENDIENTE",
+    "texto": "Contenido pendiente de confirmar cobertura."
+  },
+  "faqs": [
+    {
+      "q": "¿Cubrís Valencia?",
+      "a": "PENDIENTE de confirmar cobertura."
+    },
+    {
+      "q": "¿Precio?",
+      "a": "Precio cerrado antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Valencia."
+}

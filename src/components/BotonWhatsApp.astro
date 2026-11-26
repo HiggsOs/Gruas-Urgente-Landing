@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { WHATSAPP } from '../config/site';
+
+interface Props {
+  posicion: string;
+  mensaje?: string;
+  class?: string;
+  texto?: string;
+}
+const { posicion, mensaje = WHATSAPP.defaultMessage, class: cls = '', texto = 'WhatsApp' } = Astro.props;
+// href sin código: funciona aunque el JS no cargue. El script añade el código y la ubicación.
+const href = `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(mensaje)}`;
+---
+
+<a href={href} class:list={['btn btn-wa', cls]} data-wa data-pos={posicion} data-msg={mensaje} rel="noopener">
+  <Icon name="whatsapp" size={24} />
+  <span>{texto}</span>
+</a>
