@@ -39,6 +39,8 @@
   --color-borde: #dde0e4;
   --color-whatsapp: #25d366;
   --color-niebla-osc: #b9bec7;     /* Texto secundario sobre asfalto (9,6:1) */
+  --color-filete: #2c3038;         /* Filete fino sobre asfalto (divisores, barra inferior) */
+  --color-raya: #3a3e47;           /* Raya/borde visible sobre asfalto */
 
   --font-display: "Barlow Condensed", "Barlow Fallback", system-ui, sans-serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -313,6 +315,73 @@
   .faq-placa, .faq-placa::before, .faq-placa::after { transition: none; }
   .faq::details-content { transition: none; }
 }
+
+/* ---------- Pie: placa de confianza ---------- */
+.pie {
+  border-top: 1px dashed var(--color-raya);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+/* En la landing, la reserva de la barra fija va dentro del pie (asfalto),
+   no en el body: así no asoma una franja clara bajo el pie. */
+body:has([data-barra-contacto]) { padding-bottom: 0; }
+@media (max-width: 767px) {
+  .pie { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+}
+/* Mientras el aviso de cookies está abierto, el pie deja sitio debajo
+   para que los enlaces legales sigan alcanzables. */
+html[data-consent='pending'] .pie { padding-bottom: calc(6rem + var(--alto-aviso, 10rem) + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) {
+  html[data-consent='pending'] .pie { padding-bottom: calc(var(--alto-aviso, 11rem) + 1rem); }
+}
+@media (min-width: 1024px) {
+  html[data-consent='pending'] .pie { padding-bottom: var(--alto-aviso, 4.5rem); }
+}
+
+/* Panel de cartel: asfalto elevado con filete blanco interior */
+.pie-placa {
+  border-radius: 6px;
+  background: var(--color-asfalto-2);
+  padding: 1.25rem;
+  box-shadow: inset 0 0 0 1px var(--color-asfalto-2), inset 0 0 0 3px rgb(255 255 255 / 0.85);
+}
+@media (min-width: 768px) {
+  .pie-placa { padding: 1.5rem 1.75rem; }
+}
+
+.pie-telefono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-linea);
+  text-decoration: none;
+}
+.pie-telefono:hover span { text-decoration: underline; text-decoration-color: var(--color-ambar); text-underline-offset: 0.15em; }
+@media (min-width: 768px) {
+  .pie-telefono { font-size: 2.5rem; }
+}
+
+.pie-titular { margin-top: 0.75rem; max-width: 60ch; }
+
+.pie-enlace {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+  color: var(--color-linea);
+  text-decoration: underline;
+  text-decoration-color: var(--color-niebla-osc);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.pie-enlace:hover { text-decoration-color: var(--color-ambar); text-decoration-thickness: 2px; }
 
 /* ---------- Cobertura: mapa interactivo ---------- */
 .cob {

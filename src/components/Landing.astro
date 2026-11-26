@@ -633,29 +633,41 @@ const anio = new Date().getFullYear();
 </main>
 
 <!-- 8. Pie -->
-<footer class="sobre-asfalto border-t border-[#2c3038] bg-asfalto text-niebla-osc">
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-[0.9375rem] md:grid-cols-[1fr_auto] md:px-6">
-    <div>
-      <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="lazy" format="webp" />
-      <p class="mt-4 max-w-[52ch]">
-        Grúa urgente y asistencia en carretera 24 h. Teléfono <a href={telHref} class="font-semibold text-linea" data-call data-pos="pie">{PHONE.display}</a>.
+<footer class="pie sobre-asfalto bg-asfalto text-niebla-osc">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-10 pb-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12 md:px-6 md:pt-12">
+    <!-- Placa de confianza: quién responde al teléfono -->
+    <div class="pie-placa">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-8 w-auto" loading="lazy" format="webp" />
+        <ul class="flex flex-wrap gap-2" role="list">
+          <li class="placa border-niebla-osc text-linea !text-base">24 h · 365 días</li>
+          <li class="placa border-niebla-osc text-linea !text-base">{esPortada ? `${numCiudades} ciudades` : pagina.ciudad}</li>
+        </ul>
+      </div>
+      <a href={telHref} class="pie-telefono" data-call data-pos="pie">
+        <Icon name="phone" size={24} class="shrink-0 text-ambar" />
+        <span>{PHONE.display}</span>
+      </a>
+      <p class="pie-titular">
+        {SITE.name} es una marca de <span class="text-linea">{LEGAL.razonSocial}</span> · <span class="whitespace-nowrap">CIF <span class="text-linea">{LEGAL.cif}</span></span><br class="hidden md:inline" />
+        <span class="md:hidden"> · </span>{LEGAL.domicilio}
       </p>
-      <p class="mt-2 text-sm">{SITE.name} es una marca de {LEGAL.razonSocial} · {LEGAL.cif}</p>
     </div>
-    <nav aria-label="Información legal">
-      <ul class="flex flex-wrap gap-x-6 gap-y-1 md:flex-col">
-        <li><a href="/aviso-legal/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Aviso legal</a></li>
-        <li><a href="/privacidad/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Política de privacidad</a></li>
-        <li><a href="/cookies/" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]">Política de cookies</a></li>
-        <li><button type="button" class="flex min-h-11 items-center text-linea underline decoration-[#3a3e47]" data-abrir-cookies>Configurar cookies</button></li>
+
+    <nav aria-label="Información legal" class="md:pt-1">
+      <ul class="grid gap-x-6 sm:grid-cols-2 md:grid-cols-1" role="list">
+        <li><a href="/aviso-legal/" class="pie-enlace">Aviso legal</a></li>
+        <li><a href="/privacidad/" class="pie-enlace">Política de privacidad</a></li>
+        <li><a href="/cookies/" class="pie-enlace">Política de cookies</a></li>
+        <li><button type="button" class="pie-enlace" data-abrir-cookies>Configurar cookies</button></li>
       </ul>
+      <p class="mt-4 text-sm">© {anio} {SITE.name}</p>
     </nav>
   </div>
-  <p class="border-t border-[#2c3038] px-4 py-4 text-center text-sm">© {anio} {SITE.name}</p>
 </footer>
 
 <!-- Barra fija inferior (móvil): siempre visible, nunca tapada -->
-<div class="sobre-asfalto fixed inset-x-0 bottom-0 z-50 border-t border-[#2c3038] bg-asfalto/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" data-barra-contacto>
+<div class="sobre-asfalto fixed inset-x-0 bottom-0 z-50 border-t border-filete bg-asfalto/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" data-barra-contacto>
   <div class="grid grid-cols-2 gap-2.5">
     <BotonLlamar posicion="barra_inferior" variante="compacto" class="!min-h-14 !text-2xl" />
     <BotonWhatsApp posicion="barra_inferior" mensaje={pagina.mensajeWhatsApp} texto="WhatsApp" class="!min-h-14" />

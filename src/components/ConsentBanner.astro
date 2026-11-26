@@ -17,7 +17,7 @@
   aria-label="Aviso de cookies"
 >
   <p class="text-sm leading-5 md:text-[0.9375rem] md:leading-6">
-    Usamos cookies para medir qué anuncios funcionan y mejorar el servicio. La página funciona igual si las rechazas.
+    Usamos cookies para medir qué anuncios funcionan y mejorar el servicio. La página funciona igual si las rechazas.{' '}
     <a href="/cookies/" class="font-semibold text-autopista underline">Más información</a>
   </p>
   <div class="mt-3 grid grid-cols-2 gap-2">
@@ -25,6 +25,18 @@
     <button type="button" class="btn !min-h-12 bg-asfalto !text-lg text-linea" data-consent-choice="all">Aceptar</button>
   </div>
 </div>
+
+<script>
+  // Publica el alto real del aviso (--alto-aviso) para que el pie deje ese
+  // hueco debajo y los enlaces legales sigan alcanzables con el aviso abierto.
+  const aviso = document.getElementById('banner-cookies');
+  if (aviso && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const h = aviso.offsetHeight;
+      if (h) document.documentElement.style.setProperty('--alto-aviso', `${h}px`);
+    }).observe(aviso);
+  }
+</script>
 
 <style>
   :global(html[data-consent='pending']) .cookie-banner {

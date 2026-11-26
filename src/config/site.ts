@@ -61,4 +61,21 @@ export const LEGAL = {
   email: '[email de contacto pendiente]',
 };
 
+/**
+ * Freno de lanzamiento: la LSSI (art. 10) obliga a publicar los datos reales
+ * del titular. En `astro build` (producción) falla si queda algún «pendiente»;
+ * en `astro dev` se deja pasar para poder seguir trabajando.
+ */
+if (import.meta.env.PROD) {
+  const pendientes = Object.entries(LEGAL)
+    .filter(([, v]) => /pendiente/i.test(v))
+    .map(([k]) => k);
+  if (pendientes.length) {
+    throw new Error(
+      `Datos legales sin rellenar en src/config/site.ts (LEGAL): ${pendientes.join(', ')}. ` +
+        'No se publica la web con «pendiente» en el aviso legal ni en el pie.',
+    );
+  }
+}
+
 export const telHref = `tel:${PHONE.e164}`;
