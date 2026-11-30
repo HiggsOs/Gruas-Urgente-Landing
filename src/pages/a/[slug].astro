@@ -1,0 +1,30 @@
+---
+/**
+ * Versión de anuncio (NO listada) de cada landing por ciudad/servicio: /a/<slug>/.
+ * Es la URL final de las campañas de Google Ads para captar contactos nuevos.
+ *
+ * - noindex (meta + X-Robots-Tag en public/_headers) y fuera del sitemap.
+ * - Ninguna página de la web enlaza aquí.
+ * - Sin salidas: el logo no enlaza y no hay directorio de otras ciudades.
+ * - Sin datos estructurados (los lleva la página orgánica).
+ * - dataLayer: landing_tipo = "anuncio" para separar conversiones en GTM.
+ *
+ * El contenido sale del mismo JSON que la página orgánica (src/content/paginas/).
+ */
+import Layout from '../../layouts/Layout.astro';
+import Landing from '../../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, seo } from '../../lib/paginas';
+
+export async function getStaticPaths() {
+  const paginas = await getPaginasPublicadas();
+  return paginas.map((p) => ({ params: { slug: p.id }, props: { pagina: p, todas: paginas } }));
+}
+
+const { pagina, todas } = Astro.props;
+const d = pagina.data;
+const { title, description } = seo(d);
+---
+
+<Layout title={title} description={description} path={`/a/${pagina.id}/`} ogImage="/og-gruas-urgente.jpg" noindex landingTipo="anuncio">
+  <Landing pagina={d} slugActual={pagina.id} enlaces={enlaces(todas)} anuncio />
+</Layout>

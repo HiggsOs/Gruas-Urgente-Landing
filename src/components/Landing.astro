@@ -66,9 +66,14 @@ interface Props {
   esPortada?: boolean;
   slugActual?: string;
   enlaces: CiudadEnlace[];
+  /**
+   * Versión de anuncio (no listada): sin salidas a otras páginas de la web
+   * (logo sin enlace, sin directorio de ciudades). Solo Llamar / WhatsApp.
+   */
+  anuncio?: boolean;
 }
 
-const { pagina, esPortada = false, slugActual = '', enlaces } = Astro.props;
+const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false } = Astro.props;
 const { minutos, precioDesde, ciudadCorta } = pagina;
 
 /* ---------- Titular (coherencia con el anuncio) ---------- */
@@ -228,9 +233,15 @@ const anio = new Date().getFullYear();
 <!-- 1. Cabecera -->
 <header class="cabecera sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
-    <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
-      <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
-    </a>
+    {anuncio ? (
+      <span class="shrink-0">
+        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+      </span>
+    ) : (
+      <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
+        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+      </a>
+    )}
     <div class="flex items-center gap-5">
       <a href={telHref} class="hidden font-display text-2xl font-bold tracking-wide text-linea no-underline hover:text-ambar lg:block" data-call data-pos="cabecera_numero">
         {PHONE.display}
@@ -573,14 +584,14 @@ const anio = new Date().getFullYear();
         )}
       </dl>
 
-      <!-- Cobertura interactiva: mapa + selector de comunidad -->
-      <nav aria-labelledby="directorio" class="revela mt-8 md:mt-10">
+      <!-- Cobertura interactiva: mapa + selector de comunidad (no en la versión de anuncio: serían salidas) -->
+      {!anuncio && <nav aria-labelledby="directorio" class="revela mt-8 md:mt-10">
         <h3 id="directorio" class="h2 text-balance">{esPortada ? 'Ciudades con grúa urgente' : 'Grúa urgente en otras ciudades'}</h3>
         <p class="mt-2 max-w-[60ch] text-arcen">Elige tu comunidad y te enseñamos sus ciudades y lo que tardamos en llegar.</p>
         <div class="mt-6">
           <MapaCobertura enlaces={enlaces} slugActual={slugActual} comunidadInicial={esPortada ? '' : pagina.comunidad} mensajeWhatsApp={pagina.mensajeWhatsApp} />
         </div>
-      </nav>
+      </nav>}
     </div>
   </section>
 

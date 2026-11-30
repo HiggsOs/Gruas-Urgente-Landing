@@ -16,6 +16,7 @@ pnpm build      # genera dist/ (portada + páginas por ciudad/servicio + sitemap
 | Páginas por ciudad/servicio (minutos, precio, zonas, vías, FAQ locales) | `src/content/paginas/<slug>.json` — el nombre del archivo es la URL |
 | Reseñas reales de Google | `src/data/resenas.json` (vacío = bloque oculto y sin AggregateRating) |
 | Plantilla | `src/components/Landing.astro` |
+| Versión de anuncio no listada (`/a/<slug>/`, URL final de Google Ads) | `src/pages/a/[slug].astro` — mismo JSON que la orgánica; noindex, fuera del sitemap, sin enlaces a otras páginas, `landing_tipo: "anuncio"` en el dataLayer |
 | Registro de clics de WhatsApp | `functions/api/wa-click.ts` (Cloudflare Pages Function + KV `WA_CLICKS`) |
 
 Para añadir una ciudad: copia un JSON de `src/content/paginas/`, cambia el nombre del archivo (`grua-<ciudad>.json`) y escribe contenido **propio** (intro, zonas, vías, consejo, FAQ). Pon `"valoresProvisionales": false` cuando negocio confirme minutos y precio; el build avisa de las que siguen provisionales. `"publicada": false` la excluye (p. ej. Valencia hasta confirmar cobertura).
