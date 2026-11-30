@@ -1,26 +1,108 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { LEGAL, SITE } from '../config/site';
+
+const dominio = new URL(SITE.url).hostname;
+const mailto = `mailto:${LEGAL.email}`;
 ---
 
-<Legal title="Política de privacidad" description="Cómo trata Grúas Urgente tus datos de contacto." path="/privacidad/">
-  <h2>Responsable</h2>
-  <p>{LEGAL.razonSocial} ({LEGAL.cif}), {LEGAL.domicilio}. Contacto: {LEGAL.email}.</p>
-  <h2>Qué datos tratamos</h2>
+<Legal title="Política de privacidad" description="Cómo trata Grúas Urgente tus datos personales." path="/privacidad/">
+  <p>{LEGAL.razonSocial} ({dominio}) informa sobre su política de privacidad respecto del tratamiento y protección de los datos personales de los usuarios y clientes que puedan recabarse mediante la navegación o la contratación de servicios a través de este sitio web.</p>
+  <p>El titular garantiza el cumplimiento de la normativa vigente en materia de protección de datos personales: la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), y el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016 (RGPD).</p>
+  <p>El uso de este sitio web implica la aceptación de esta política de privacidad y de las condiciones incluidas en el <a href="/aviso-legal/">aviso legal</a>.</p>
+
+  <h2>Identidad del responsable</h2>
   <ul>
-    <li>Los que nos das al llamar o escribir por WhatsApp: teléfono, nombre, ubicación y datos del vehículo.</li>
-    <li>Si aceptas las cookies de publicidad: el identificador del anuncio de Google que te trajo (gclid, gbraid o wbraid), los parámetros de campaña (UTM), la página de llegada y un código de referencia que se añade a tu mensaje de WhatsApp.</li>
+    <li>Titular: {LEGAL.razonSocial}</li>
+    <li>NIF/CIF: {LEGAL.cif}</li>
+    <li>Domicilio: {LEGAL.domicilio}</li>
+    <li>Correo electrónico: <a href={mailto}>{LEGAL.email}</a></li>
+    <li>Sitio web: {dominio}</li>
   </ul>
-  <h2>Para qué</h2>
+
+  <h2>Principios aplicados en el tratamiento de datos</h2>
   <ul>
-    <li>Prestarte el servicio de grúa o asistencia que solicitas y facturarlo (ejecución de contrato).</li>
-    <li>Medir la eficacia de nuestros anuncios en Google: relacionamos tu contacto con el clic del anuncio y comunicamos a Google, de forma cifrada, los servicios realizados (conversiones, incluidas conversiones mejoradas con tu teléfono cifrado). Base: tu consentimiento, que puedes retirar en cualquier momento desde "Configurar cookies".</li>
+    <li><strong>Licitud, lealtad y transparencia:</strong> el titular solo trata tus datos con una base legal válida y te informa previamente, con transparencia, de los fines para los que los usa.</li>
+    <li><strong>Minimización de datos:</strong> solo se piden los datos estrictamente necesarios para el fin para el que se solicitan.</li>
+    <li><strong>Limitación del plazo de conservación:</strong> los datos se mantienen durante el tiempo estrictamente necesario para cada fin. Los plazos concretos se indican más abajo.</li>
+    <li><strong>Integridad y confidencialidad:</strong> tus datos se tratan de forma que se garantice su seguridad, confidencialidad e integridad. El titular toma las precauciones necesarias para evitar el acceso no autorizado o el uso indebido por parte de terceros.</li>
   </ul>
-  <h2>Conservación</h2>
-  <p>Los datos del servicio, durante los plazos legales de facturación. Los datos de atribución de anuncios, un máximo de 90 días en tu navegador y 30 días el código de WhatsApp en nuestros sistemas.</p>
-  <h2>Destinatarios</h2>
-  <p>Google Ireland Ltd. (medición de anuncios), proveedores de telefonía (CloudTalk) y de mensajería (WhatsApp / Meta), con las garantías del RGPD. No vendemos tus datos.</p>
+
+  <h2>Obtención de datos personales</h2>
+  <p>Para navegar por {dominio} no es necesario que facilites ningún dato personal. Solo nos proporcionas datos personales en estos casos:</p>
+  <ul>
+    <li>Al llamarnos por teléfono para pedir una grúa o asistencia.</li>
+    <li>Al escribirnos por WhatsApp o por correo electrónico.</li>
+    <li>Si aceptas las cookies de publicidad, al llegar a la web desde un anuncio (ver «Navegación web»).</li>
+  </ul>
+
+  <h2>Finalidad del tratamiento de datos personales</h2>
+  <p>Cuando contactas con el titular o contratas un servicio, facilitas información de carácter personal de la que el responsable es el titular. Los datos y su finalidad dependen de la vía de contacto:</p>
+  <ul>
+    <li><strong>Llamada, WhatsApp o correo electrónico:</strong> nombre, teléfono, ubicación y datos del vehículo, para prestarte el servicio de grúa o asistencia que solicitas, responder a tus consultas, quejas o reclamaciones y emitir la factura correspondiente.</li>
+    <li><strong>Medición de anuncios (solo con tu consentimiento):</strong> el identificador del anuncio de Google que te trajo (gclid, gbraid o wbraid), los parámetros de campaña (UTM), la página de llegada y un código de referencia que se añade a tu mensaje de WhatsApp. Sirven para relacionar tu contacto con el clic del anuncio y comunicar a Google, de forma cifrada, los servicios realizados (conversiones, incluidas conversiones mejoradas con tu teléfono cifrado).</li>
+    <li><strong>Cumplimiento legal:</strong> para garantizar el cumplimiento de las condiciones del aviso legal y de la normativa aplicable, incluida la fiscal.</li>
+  </ul>
+  <p>El titular no utiliza tus datos para enviarte publicidad individual.</p>
+
+  <h2>Legitimación para el tratamiento de datos</h2>
+  <ul>
+    <li><strong>Ejecución de un contrato:</strong> los datos necesarios para prestarte el servicio que pides y facturarlo.</li>
+    <li><strong>Obligación legal:</strong> la conservación de facturas y documentación contable.</li>
+    <li><strong>Consentimiento:</strong> la medición de anuncios y las cookies no esenciales. Puedes retirarlo en cualquier momento desde «Configurar cookies», sin que afecte a la licitud del tratamiento anterior.</li>
+  </ul>
+
+  <h2>Categorías de datos personales</h2>
+  <ul>
+    <li>Datos identificativos y de contacto (nombre, teléfono).</li>
+    <li>Datos de localización del servicio y del vehículo.</li>
+    <li>Datos de navegación y de campaña publicitaria, solo con consentimiento.</li>
+  </ul>
+
+  <h2>Conservación de datos personales</h2>
+  <p>Los datos del servicio se conservan mientras dure la relación y, después, durante los plazos legales de facturación y prescripción de responsabilidades. Los datos de atribución de anuncios se guardan un máximo de 90 días en tu navegador y 30 días el código de WhatsApp en nuestros sistemas. En todo caso, puedes solicitar su supresión cuando no exista obligación legal de conservarlos.</p>
+
+  <h2>Destinatarios de datos personales</h2>
+  <p>No se comunicarán tus datos a terceros salvo obligación legal o cuando sea necesario para prestar el servicio solicitado. Para ello el titular se apoya en estos proveedores, que actúan como encargados del tratamiento o como responsables independientes:</p>
+  <ul>
+    <li>Google Ireland Ltd.: medición de anuncios.</li>
+    <li>CloudTalk: telefonía.</li>
+    <li>WhatsApp / Meta Platforms Ireland Ltd.: mensajería.</li>
+    <li>Cloudflare, Inc.: alojamiento del sitio web.</li>
+  </ul>
+  <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con las garantías previstas en el RGPD (decisión de adecuación del Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo). No vendemos tus datos.</p>
+
+  <h2>Navegación web</h2>
+  <p>Al navegar por {dominio} pueden recogerse datos no identificativos, como la dirección IP, un registro de cómo se usa el sitio y hábitos de navegación. El titular usa esta información para obtener datos estadísticos, administrar el sitio y medir la eficacia de sus anuncios.</p>
+
+  <h2>Política de cookies</h2>
+  <p>En cumplimiento de la Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico (LSSI), el RGPD y la LOPDGDD, te informamos de que este sitio utiliza cookies y tecnologías similares que almacenan y recuperan información cuando navegas. Las cookies no esenciales solo se instalan si las aceptas desde el panel de configuración. También puedes configurar tu navegador para bloquearlas, aunque eso puede dificultar la navegación. Tienes el detalle en la <a href="/cookies/">política de cookies</a>.</p>
+
+  <h2>Contenido de otros sitios web</h2>
+  <p>Las páginas de este sitio pueden incluir contenido incrustado de otras webs (por ejemplo, mapas o imágenes), que se comporta exactamente igual que si hubieras visitado esa otra web. Esos sitios pueden recopilar datos sobre ti, usar cookies, incrustar código de seguimiento de terceros y supervisar tu interacción con ese contenido.</p>
+
+  <h2>Seguridad de los datos personales</h2>
+  <p>Para proteger tus datos personales, el titular adopta las medidas técnicas y organizativas necesarias para evitar su pérdida, mal uso, acceso indebido, divulgación, alteración o destrucción, de conformidad con la normativa vigente de protección de datos. El sitio web se sirve cifrado (HTTPS) y su proveedor de alojamiento cuenta con medidas de seguridad adecuadas para garantizar la integridad y confidencialidad de la información.</p>
+
   <h2>Tus derechos</h2>
-  <p>Acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {LEGAL.email}. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-  <p>Sitio: {SITE.url}</p>
+  <p>Sobre tus datos personales tienes derecho a:</p>
+  <ul>
+    <li>Solicitar el acceso a los datos almacenados.</li>
+    <li>Solicitar su rectificación o supresión.</li>
+    <li>Solicitar la limitación de su tratamiento.</li>
+    <li>Oponerte al tratamiento.</li>
+    <li>Solicitar la portabilidad de tus datos.</li>
+    <li>Retirar el consentimiento que hayas dado.</li>
+  </ul>
+  <p>Para ejercerlos, envía un correo electrónico a <a href={mailto}>{LEGAL.email}</a> indicando qué derecho quieres ejercer. Si hay dudas razonables sobre tu identidad, podremos pedirte que la acredites (por ejemplo, con una copia del DNI o documento equivalente).</p>
+  <p>Si consideras que el tratamiento de tus datos infringe la normativa, tienes derecho a la tutela judicial efectiva y a presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+  <h2>Exactitud y veracidad de los datos personales</h2>
+  <p>Te comprometes a que los datos que facilites sean correctos, completos, exactos y vigentes, y a mantenerlos actualizados. Eres el único responsable de la veracidad de los datos que remitas.</p>
+
+  <h2>Aceptación y consentimiento</h2>
+  <p>Como usuario del sitio web declaras haber sido informado de las condiciones sobre protección de datos personales y aceptas su tratamiento por parte del titular en la forma y para las finalidades indicadas en esta política.</p>
+
+  <h2>Cambios en la política de privacidad</h2>
+  <p>El titular se reserva el derecho a modificar esta política de privacidad para adaptarla a novedades legislativas o jurisprudenciales y a prácticas del sector. Estará vigente hasta que se publique una versión modificada. Para cualquier duda: <a href={mailto}>{LEGAL.email}</a>.</p>
 </Legal>

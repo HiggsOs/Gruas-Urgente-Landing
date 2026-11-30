@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// PENDIENTE: dominio definitivo de la marca (también en PUBLIC_SITE_URL).
-const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://www.gruasurgente.es';
+// Dominio de la marca (se puede sobrescribir con PUBLIC_SITE_URL).
+const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://grua-urgente.es';
 
 // https://astro.build/config
 export default defineConfig({

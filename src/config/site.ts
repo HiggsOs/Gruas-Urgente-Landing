@@ -3,15 +3,13 @@
  * cambiar antes de lanzar vive aquí.
  *
  * PENDIENTE antes de producción (spec "Decisiones pendientes"):
- *  - SITE_URL: dominio definitivo de la marca.
  *  - GTM_ID / GOOGLE_ADS_ID: contenedores reales.
- *  - LEGAL: datos de la sociedad para el aviso legal.
  *  - Formas de pago: confirmar con operaciones.
  */
 
 export const SITE = {
   name: 'Grúas Urgente',
-  url: import.meta.env.PUBLIC_SITE_URL ?? 'https://www.gruasurgente.es',
+  url: import.meta.env.PUBLIC_SITE_URL ?? 'https://grua-urgente.es',
   locale: 'es_ES',
 };
 
@@ -38,7 +36,7 @@ export const WHATSAPP = {
 export const TRACKING = {
   /** Contenedor de Google Tag Manager (web). Vacío = no se carga. */
   gtmId: import.meta.env.PUBLIC_GTM_ID ?? '',
-  /** Dominio propio del GTM server-side (p. ej. https://metrics.gruasurgente.es). Vacío = googletagmanager.com */
+  /** Dominio propio del GTM server-side (p. ej. https://metrics.grua-urgente.es). Vacío = googletagmanager.com */
   gtmServerUrl: import.meta.env.PUBLIC_GTM_SERVER_URL ?? '',
 };
 
@@ -54,11 +52,10 @@ export const PAGO = {
 };
 
 export const LEGAL = {
-  // PENDIENTE: datos reales de la sociedad titular de la marca.
-  razonSocial: '[Razón social pendiente]',
-  cif: '[CIF pendiente]',
-  domicilio: '[Domicilio social pendiente]',
-  email: '[email de contacto pendiente]',
+  razonSocial: 'Autofix Mobility S.L.',
+  cif: 'B75551176',
+  domicilio: 'Carrer de les Flors, 20, 43894 Camarles (Tarragona)',
+  email: 'autofixmobility@gmail.com',
 };
 
 /**
