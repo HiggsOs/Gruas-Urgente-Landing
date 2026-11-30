@@ -1,0 +1,194 @@
+---
+/**
+ * Grúa animada sobre la carretera del bloque principal (bucle de 8 s):
+ * llega, baja la plataforma, sube el coche averiado con el cabrestante y se va.
+ *
+ * Dos capas con el mismo viewBox: el coche debajo y la grúa encima. La carga
+ * (plataforma, cable, coche subiendo) ocurre dentro del SVG en unidades del
+ * dibujo; la llegada y la salida mueven las capas en `cqw` (ancho de la
+ * carretera), así la grúa entra y sale por los bordes en cualquier pantalla.
+ *
+ * Con reduced-motion no se anima nada: se ve la grúa parada con el coche cargado.
+ */
+interface Props {
+  class?: string;
+}
+const { class: clase } = Astro.props;
+const vb = '50 80 704 174';
+---
+
+<div class:list={['gu-carretera', clase]} aria-hidden="true">
+  <div class="gu-escena">
+   <!-- La salida mueve este bloque entero: coche y grúa se van juntos, sin poder desfasarse -->
+   <div class="gu-capa gu-salida">
+    <!-- Capa 1: el coche averiado -->
+    <div class="gu-capa gu-aparece">
+      <svg class="gu-svg" viewBox={vb} xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g transform="translate(55 0)">
+          <g class="gu-coche">
+            <path class="s" fill="#0b4f9c" d="M2 232V214Q2 206 10 204L48 198L78 176Q84 172 92 172H140Q148 172 154 178L176 200L192 204Q198 206 198 214V232Z"></path>
+            <path class="s" fill="#b9bec7" d="M86 180L64 198H112V180Z"></path>
+            <path class="s" fill="#b9bec7" d="M120 180V198H168L150 180Z"></path>
+            <g class="rueda gu-rc"><circle class="neu" cx="40" cy="233" r="17"></circle><circle class="llanta" cx="40" cy="233" r="8"></circle><circle class="perno" cx="40" cy="229" r="1.6"></circle><circle class="perno" cx="43.5" cy="235" r="1.6"></circle><circle class="perno" cx="36.5" cy="235" r="1.6"></circle></g>
+            <g class="rueda gu-rc"><circle class="neu" cx="160" cy="233" r="17"></circle><circle class="llanta" cx="160" cy="233" r="8"></circle><circle class="perno" cx="160" cy="229" r="1.6"></circle><circle class="perno" cx="163.5" cy="235" r="1.6"></circle><circle class="perno" cx="156.5" cy="235" r="1.6"></circle></g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Capa 2: la grúa -->
+    <div class="gu-capa gu-llegada">
+      <svg class="gu-svg" viewBox={vb} xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <g class="gu-grua">
+          <g class="gu-destello"><circle cx="365" cy="104" r="22" fill="#ffb800" opacity=".4"></circle></g>
+          <g>
+            <rect class="s" fill="#5b616b" x="20" y="194" width="312" height="12"></rect>
+            <rect class="s" fill="#5b616b" x="20" y="206" width="10" height="16"></rect>
+            <rect class="s" fill="#5b616b" x="310" y="120" width="12" height="76"></rect>
+          </g>
+          <g class="gu-plataforma">
+            <rect class="s" fill="#5b616b" x="30" y="180" width="270" height="14"></rect>
+            <circle fill="#b9bec7" cx="50" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="90" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="130" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="170" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="210" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="250" cy="187" r="2.5"></circle><circle fill="#b9bec7" cx="285" cy="187" r="2.5"></circle>
+          </g>
+          <g>
+            <rect class="s" fill="#5b616b" x="300" y="178" width="8" height="18"></rect>
+            <rect class="s" fill="#5b616b" x="288" y="162" width="20" height="18" rx="3"></rect>
+            <circle class="s" fill="#b9bec7" cx="299" cy="171" r="5"></circle>
+          </g>
+          <g class="gu-cable"><line class="cable" x1="199" y1="171" x2="299" y2="171"></line></g>
+          <g>
+            <path class="s" fill="#ffffff" d="M322 210V112Q322 108 326 108H392Q398 108 401 113L420 150L436 156Q442 158 442 164V210H378.7A26 26 0 0 0 341.3 210Z"></path>
+            <path class="s" fill="#3a3e47" d="M336 118H390L406 148H336Z"></path>
+            <rect class="s" fill="#ffb800" x="322" y="164" width="120" height="18"></rect>
+            <text class="rotulo" x="382" y="177.5">GRÚAS URGENTE</text>
+            <rect class="s" fill="#5b616b" x="436" y="196" width="12" height="14" rx="2"></rect>
+          </g>
+          <g><rect class="s" fill="#ffb800" x="352" y="99" width="26" height="9" rx="3"></rect></g>
+          <g class="rueda gu-rg"><circle class="neu" cx="90" cy="228" r="22"></circle><circle class="llanta" cx="90" cy="228" r="11"></circle><circle class="perno" cx="90" cy="222" r="2.2"></circle><circle class="perno" cx="95.2" cy="231" r="2.2"></circle><circle class="perno" cx="84.8" cy="231" r="2.2"></circle></g>
+          <g class="rueda gu-rg"><circle class="neu" cx="360" cy="228" r="22"></circle><circle class="llanta" cx="360" cy="228" r="11"></circle><circle class="perno" cx="360" cy="222" r="2.2"></circle><circle class="perno" cx="365.2" cy="231" r="2.2"></circle><circle class="perno" cx="354.8" cy="231" r="2.2"></circle></g>
+        </g>
+      </svg>
+    </div>
+   </div>
+  </div>
+</div>
+
+<style>
+  /* ---- Carretera: franja inferior del bloque, referencia de los cqw ---- */
+  .gu-carretera {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    container-type: inline-size;
+    overflow: hidden;
+    pointer-events: none;
+    padding-bottom: 6px; /* alto de la línea vial: las ruedas apoyan encima */
+  }
+  .gu-escena {
+    position: relative;
+    width: min(84cqw, 30rem);
+    aspect-ratio: 704 / 174;
+    margin-inline: auto;
+  }
+  .gu-capa { position: absolute; inset: 0; }
+  .gu-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* Escritorio: la grúa rueda sobre la línea vial del final del bloque */
+  @media (min-width: 64rem) {
+    .gu-escena {
+      width: min(40cqw, 36rem);
+      margin-right: max(1.5rem, calc((100cqw - 72rem) / 2 + 1.5rem));
+    }
+  }
+
+  /* ---- Dibujo ---- */
+  .s { stroke: #16181d; stroke-width: 3; stroke-linejoin: round; }
+  .neu { fill: #16181d; stroke: #3a3e47; stroke-width: 3; }
+  .llanta { fill: #b9bec7; stroke: #16181d; stroke-width: 3; }
+  .perno { fill: #16181d; }
+  .cable { stroke: #b9bec7; stroke-width: 2; }
+  .rotulo {
+    font: 800 12px var(--font-display);
+    fill: #16181d;
+    text-anchor: middle;
+    letter-spacing: 0.4px;
+  }
+  g { transform-box: fill-box; }
+  .rueda, .gu-coche { transform-origin: 50% 50%; }
+  .gu-plataforma, .gu-cable { transform-origin: 100% 50%; }
+
+  /* Estado en reposo (y con reduced-motion): grúa parada con el coche cargado */
+  .gu-grua { transform: translateX(300px); }
+  .gu-coche { transform: translate(305px, -70px); }
+  .gu-cable, .gu-destello { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Llegada (solo la grúa) y salida (todo junto), en ancho de carretera */
+    .gu-llegada { animation: gu-llegada 8s linear infinite; }
+    .gu-salida { animation: gu-salida 8s linear infinite; }
+    .gu-aparece { animation: gu-aparece 8s linear infinite; }
+
+    /* Carga, en unidades del dibujo */
+    .gu-coche { animation: gu-coche 8s linear infinite; }
+    .gu-plataforma { animation: gu-plat 8s linear infinite; }
+    .gu-cable { animation: gu-cable 8s linear infinite; }
+    .gu-rg { animation: gu-rg 8s linear infinite; }
+    .gu-rc { animation: gu-rc 8s linear infinite; }
+    .gu-destello { animation: gu-luz 8s linear infinite; }
+
+    .gu-llegada, .gu-salida { will-change: transform; }
+  }
+
+  @keyframes gu-llegada {
+    0% { transform: translateX(-100cqw); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    18.75%, 100% { transform: translateX(0); }
+  }
+  @keyframes gu-salida {
+    0%, 68.75% { transform: translateX(0); animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+    100% { transform: translateX(100cqw); }
+  }
+  @keyframes gu-aparece {
+    0% { opacity: 0; }
+    5%, 100% { opacity: 1; }
+  }
+  @keyframes gu-rg {
+    0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    18.75%, 68.75% { transform: rotate(2400deg); animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+    100% { transform: rotate(4800deg); }
+  }
+  @keyframes gu-plat {
+    0%, 18.75% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-in-out; }
+    25% { transform: translate(-70px, 0) rotate(0deg); animation-timing-function: ease-in-out; }
+    31.25%, 56.25% { transform: translate(-70px, 0) rotate(-12deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    64% { transform: translate(0, 3px) rotate(0deg); animation-timing-function: ease-in-out; }
+    68.75%, 100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes gu-coche {
+    0%, 31.25% { transform: translate(0, 0) rotate(0deg); }
+    40% { transform: translate(80px, -10px) rotate(-6deg); }
+    46.25% { transform: translate(160px, -25.3px) rotate(-12deg); }
+    56.25% { transform: translate(228.5px, -39.9px) rotate(-12deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    64% { transform: translate(305px, -67px) rotate(0deg); animation-timing-function: ease-in-out; }
+    68.75%, 100% { transform: translate(305px, -70px) rotate(0deg); }
+  }
+  @keyframes gu-rc {
+    0%, 31.25% { transform: rotate(0deg); }
+    40% { transform: rotate(270deg); }
+    46.25% { transform: rotate(540deg); }
+    56.25%, 100% { transform: rotate(776deg); }
+  }
+  @keyframes gu-cable {
+    0%, 28% { opacity: 0; transform: rotate(-8.86deg) scaleX(3.502); }
+    31.25% { opacity: 1; transform: rotate(-8.86deg) scaleX(3.502); }
+    40% { transform: rotate(-7.25deg) scaleX(2.672); }
+    46.25% { transform: rotate(-2.47deg) scaleX(1.854); }
+    56.25% { transform: rotate(3.24deg) scaleX(1.169); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    64% { transform: rotate(17.6deg) scaleX(0.43); animation-timing-function: ease-in-out; }
+    68.75% { opacity: 1; transform: rotate(21.3deg) scaleX(0.44); }
+    72%, 100% { opacity: 0; transform: rotate(21.3deg) scaleX(0.44); }
+  }
+  @keyframes gu-luz {
+    0%, 68.75%, 74%, 80%, 86%, 92%, 98%, 100% { opacity: 0; }
+    71%, 77%, 83%, 89%, 95% { opacity: 1; }
+  }
+</style>

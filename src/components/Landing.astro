@@ -9,6 +9,7 @@ import BotonLlamar from './BotonLlamar.astro';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import ConsentBanner from './ConsentBanner.astro';
 import MapaCobertura from './MapaCobertura.astro';
+import GruaAnimada from './GruaAnimada.astro';
 import { PHONE, LEGAL, SITE, telHref } from '../config/site';
 import { faqsGenerales } from '../lib/faqs';
 import resenas from '../data/resenas.json';
@@ -248,7 +249,7 @@ const anio = new Date().getFullYear();
       izquierda y por abajo; encima, las condiciones como placas, titular gigante, texto y una
       consola de aviso a todo el ancho (Llamar · WhatsApp · Ubicación) con piezas unidas.
     -->
-    <div class="mx-auto grid max-w-6xl px-4 pt-6 pb-10 md:px-6 md:pt-14 md:pb-16 lg:flex lg:min-h-[min(calc(100svh-4.5rem),54rem)] lg:flex-col lg:justify-end lg:pt-16 lg:pb-24">
+    <div class="mx-auto grid max-w-6xl px-4 pt-6 pb-0 md:px-6 md:pt-14 md:pb-0 lg:flex lg:min-h-[min(calc(100svh-4.5rem),54rem)] lg:flex-col lg:justify-end lg:pt-16 lg:pb-48">
       <div class="lg:relative lg:z-10 lg:flex lg:flex-col">
 
         <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] lg:contents">
@@ -318,7 +319,7 @@ const anio = new Date().getFullYear();
           {esPortada && (
             <span class="in-data-ciudad:hidden">
               <strong class="font-semibold">Llegamos en {minutos} min en {numCiudades} ciudades.</strong>
-              <span class="text-niebla-osc"> ¿Estás en otro punto? Dinos dónde y te damos al momento la hora de llegada. Sin seguro y con precio cerrado antes de salir.</span>
+              <span class="text-niebla-osc"> ¿Estás en otro punto? Dinos dónde y te damos al momento la hora de llegada. Con precio cerrado antes de salir.</span>
             </span>
           )}
           <span class:list={[esPortada && 'hidden in-data-ciudad:inline']}>
@@ -344,9 +345,9 @@ const anio = new Date().getFullYear();
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col lg:absolute lg:inset-0 lg:mt-0">
-        <div class="h-2 w-full shrink-0 rounded-t-[6px] bg-ambar lg:hidden" aria-hidden="true"></div>
-        <div class="relative overflow-hidden rounded-b-[6px] lg:h-full lg:rounded-none">
+      <div class="-mx-4 mt-8 flex flex-col md:-mx-6 lg:absolute lg:inset-0 lg:mx-0 lg:mt-0">
+        <div class="h-2 w-full shrink-0 bg-ambar lg:hidden" aria-hidden="true"></div>
+        <div class="relative overflow-hidden lg:h-full">
         <Picture
           src={fotoHero}
           formats={['avif', 'webp']}
@@ -354,10 +355,16 @@ const anio = new Date().getFullYear();
           widths={[480, 760, 1100, 1600, 2048]}
           sizes="100vw"
           alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
-          class="h-foto aspect-[16/10] w-full rounded-b-[6px] object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:object-[70%_30%]"
+          class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-[70%_30%]"
           loading="eager"
           fetchpriority="high"
         />
+        <!-- Móvil/tablet: la foto llega a la carretera; se oscurece abajo para que la grúa animada se lea -->
+        <div
+          class="pointer-events-none absolute inset-0 lg:hidden"
+          style="background: linear-gradient(0deg, rgb(22 24 29 / 0.9) 0%, rgb(22 24 29 / 0.55) 22%, rgb(22 24 29 / 0) 50%);"
+          aria-hidden="true"
+        ></div>
         <!-- Velo para que el texto se lea sobre la foto (solo escritorio) -->
         <div
           class="pointer-events-none absolute inset-0 hidden lg:block"
@@ -367,6 +374,8 @@ const anio = new Date().getFullYear();
         </div>
       </div>
     </div>
+    <!-- La grúa rueda sobre la línea vial del final del bloque (móvil y escritorio) -->
+    <GruaAnimada />
     <div class="linea-vial relative z-10" aria-hidden="true"></div>
   </section>
 
