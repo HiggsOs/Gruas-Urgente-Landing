@@ -2,6 +2,9 @@
 /* 800 en mayúsculas/cifras/signos incrustada en el CSS: sin cambio de fuente en el titular (CLS). */
 @import "./fuente-titular.css";
 
+/* Bloque principal oculto (sin pintar) hasta que la 800 incrustada está lista: ver Landing.astro. */
+html.espera-titular .bloque-principal { visibility: hidden; }
+
 /* Barlow Condensed: autoalojada, solo 700 y 800 (titulares, botones, cifras). */
 @font-face {
   font-family: "Barlow Condensed";

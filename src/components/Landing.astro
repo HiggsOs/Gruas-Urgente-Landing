@@ -253,7 +253,20 @@ const anio = new Date().getFullYear();
 
 <main id="contenido">
   <!-- 2. Bloque principal -->
-  <section class="sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
+  <section class="bloque-principal sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
+    <script is:inline>
+      // La 800 del titular va incrustada en el CSS, pero el navegador la descodifica en paralelo:
+      // si pinta antes, el titular sale en 4 líneas con la fuente del sistema y luego salta a 2
+      // (CLS ~0,18). El bloque no se pinta hasta tenerla (milisegundos, sin red); tope de 500 ms.
+      (function () {
+        var d = document.documentElement, f = document.fonts;
+        if (!f || !f.load) return;
+        d.classList.add('espera-titular');
+        var listo = function () { d.classList.remove('espera-titular'); };
+        f.load('800 40px "Barlow Condensed"', 'GRÚA').then(listo, listo);
+        setTimeout(listo, 500);
+      })();
+    </script>
     <!--
       Móvil/tablet: cartel (titular + condiciones), texto, botones y foto apilados.
       Escritorio (lg): cartel de cine. La foto ocupa todo el bloque a sangre, oscurecida por la
