@@ -198,8 +198,17 @@ const css = [
         if (!el || fila.scrollWidth <= fila.clientWidth) return;
         fila.scrollTo({ left: el.offsetLeft - fila.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
+      // Posición inicial cuando el mapa se acerca a la pantalla, no durante la carga
+      // (leer offsetLeft al parsear fuerza un layout completo: «reflow forzado»).
       var marcado = fila.querySelector('input:checked + label');
-      if (marcado) fila.scrollLeft = marcado.offsetLeft - fila.offsetLeft - 16;
+      if (marcado && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entradas) {
+          if (!entradas[0].isIntersecting) return;
+          io.disconnect();
+          fila.scrollLeft = marcado.offsetLeft - fila.offsetLeft - 16;
+        }, { rootMargin: '300px 0px' });
+        io.observe(fila);
+      }
       fila.addEventListener('change', function (e) { centra(e.target.nextElementSibling); });
     })();
   </script>

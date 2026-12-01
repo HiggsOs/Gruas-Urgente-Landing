@@ -84,6 +84,10 @@ function cabecerasPorRuta(path) {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'geolocation=(self), camera=(), microphone=()',
+    // HTTPS lo termina el proxy de EasyPanel; el navegador recordará usar siempre HTTPS.
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   };
   if (path.startsWith('/_astro/') || path.startsWith('/fonts/')) {
     h['Cache-Control'] = 'public, max-age=31536000, immutable';

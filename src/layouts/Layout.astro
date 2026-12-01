@@ -44,7 +44,8 @@ const gtmSrc = TRACKING.gtmId
 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- La 800 del titular va incrustada en el CSS (fuente-titular.css); se precarga la 700 (botones, chips). -->
+    <link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Consent Mode v2 (modo avanzado): todo denegado por defecto, antes de cualquier etiqueta -->
     <script is:inline data-landing={landingTipo}>
