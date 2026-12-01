@@ -25,6 +25,6 @@ const d = pagina.data;
 const { title, description } = seo(d);
 ---
 
-<Layout title={title} description={description} path={`/a/${pagina.id}/`} ogImage="/og-gruas-urgente.jpg" noindex landingTipo="anuncio">
+<Layout title={title} description={description} path={`/a/${pagina.id}/`} ogImage="/og-gruas-urgente.jpg" noindex landingTipo="anuncio" precargarFotoHero>
   <Landing pagina={d} slugActual={pagina.id} enlaces={enlaces(todas)} anuncio />
 </Layout>

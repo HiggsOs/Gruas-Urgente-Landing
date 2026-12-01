@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import { SITE, TRACKING } from '../config/site';
+import { FOTO_HERO, FOTO_HERO_ANCHOS } from '../config/fotoHero';
 
 interface Props {
   title: string;
@@ -12,9 +14,14 @@ interface Props {
   jsonLd?: object[];
   /** Tipo de landing para segmentar en GTM: "organica" o "anuncio". */
   landingTipo?: 'organica' | 'anuncio';
+  /** Precarga la foto del bloque principal (LCP) desde el <head>. Solo en las landings. */
+  precargarFotoHero?: boolean;
 }
 
-const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica' } = Astro.props;
+const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica', precargarFotoHero = false } = Astro.props;
+// Mismas variantes AVIF que el <Picture> del bloque principal (mismas URL): el navegador
+// empieza a bajarla con la primera línea del HTML, sin esperar a llegar al <img>.
+const fotoHero = precargarFotoHero ? await getImage({ src: FOTO_HERO, format: 'avif', widths: FOTO_HERO_ANCHOS }) : null;
 const canonical = new URL(path, SITE.url).href;
 const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 const gtmSrc = TRACKING.gtmId
@@ -42,6 +49,9 @@ const gtmSrc = TRACKING.gtmId
     <meta property="og:url" content={canonical} />
     {og && <meta property="og:image" content={og} />}
 
+    {fotoHero && (
+      <link rel="preload" as="image" type="image/avif" imagesrcset={fotoHero.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
+    )}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <!-- La 800 del titular va incrustada en el CSS (fuente-titular.css); se precarga la 700 (botones, chips). -->

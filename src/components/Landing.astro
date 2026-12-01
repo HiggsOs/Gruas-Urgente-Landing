@@ -15,7 +15,7 @@ import { faqsGenerales } from '../lib/faqs';
 import resenas from '../data/resenas.json';
 
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
-import fotoHero from '../assets/fotos/grua-urgente-coche-cargado-plataforma.webp';
+import { FOTO_HERO as fotoHero, FOTO_HERO_ANCHOS } from '../config/fotoHero';
 import fotoDeportivo from '../assets/fotos/grua-traslado-deportivo.webp';
 import fotoFurgoneta from '../assets/fotos/grua-furgoneta-averiada.webp';
 import fotoMonovolumen from '../assets/fotos/grua-monovolumen-remolque.webp';
@@ -376,7 +376,7 @@ const anio = new Date().getFullYear();
           src={fotoHero}
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
-          widths={[480, 760, 1100, 1400, 1600, 2048]}
+          widths={FOTO_HERO_ANCHOS}
           sizes="100vw"
           alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
           class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-[70%_30%]"

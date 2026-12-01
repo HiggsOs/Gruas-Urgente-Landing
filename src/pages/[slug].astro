@@ -17,6 +17,6 @@ const faqs = [...d.faqs, ...faqsGenerales(d)];
 const ld = jsonLd({ path, pagina: d, faqs, geo: d.geo, areas: [d.ciudad, ...d.zonas] });
 ---
 
-<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld}>
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero>
   <Landing pagina={d} slugActual={pagina.id} enlaces={enlaces(todas)} />
 </Layout>
