@@ -235,11 +235,11 @@ const anio = new Date().getFullYear();
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
     {anuncio ? (
       <span class="shrink-0">
-        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+        <Image src={logoClaro} width={116} densities={[1, 2]} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
       </span>
     ) : (
       <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
-        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+        <Image src={logoClaro} width={116} densities={[1, 2]} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
       </a>
     )}
     <div class="flex items-center gap-5">
@@ -677,7 +677,7 @@ const anio = new Date().getFullYear();
     <!-- Placa de confianza: quién responde al teléfono -->
     <div class="pie-placa">
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <Image src={logoClaro} width={232} alt="Grúas Urgente" class="h-8 w-auto" loading="lazy" format="webp" />
+        <Image src={logoClaro} width={93} densities={[1, 2]} alt="Grúas Urgente" class="h-8 w-auto" loading="lazy" format="webp" />
         <ul class="flex flex-wrap gap-2" role="list">
           <li class="placa border-niebla-osc text-linea !text-base">24 h · 365 días</li>
           <li class="placa border-niebla-osc text-linea !text-base">{esPortada ? `${numCiudades} ciudades` : pagina.ciudad}</li>
