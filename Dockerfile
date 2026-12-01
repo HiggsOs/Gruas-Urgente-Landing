@@ -15,7 +15,7 @@ COPY . .
 # Las PUBLIC_* se graban en el HTML al compilar: en EasyPanel van como
 # "Build Args" (o variables de entorno disponibles en el build), no solo en runtime.
 ARG PUBLIC_SITE_URL=https://grua-urgente.es
-ARG PUBLIC_GTM_ID=
+ARG PUBLIC_GTM_ID=GTM-5FVJB4FT
 ARG PUBLIC_GTM_SERVER_URL=
 ENV PUBLIC_SITE_URL=$PUBLIC_SITE_URL \
     PUBLIC_GTM_ID=$PUBLIC_GTM_ID \
