@@ -2,7 +2,7 @@
  * Lógica de contacto y atribución de la landing (único JS propio).
  *  - Consentimiento (Consent Mode v2) y banner.
  *  - Captura de gclid / gbraid / wbraid / UTM en cookie propia de 90 días (solo con consentimiento de publicidad).
- *  - Código de atribución de WhatsApp + registro en el Worker (sin bloquear nunca el contacto).
+ *  - Código de atribución de WhatsApp + registro en /api/wa-click (sin bloquear nunca el contacto).
  *  - Ubicación opcional para el mensaje de WhatsApp.
  *  - Eventos call_click / whatsapp_click / location_shared al dataLayer.
  */

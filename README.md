@@ -17,9 +17,27 @@ pnpm build      # genera dist/ (portada + páginas por ciudad/servicio + sitemap
 | Reseñas reales de Google | `src/data/resenas.json` (vacío = bloque oculto y sin AggregateRating) |
 | Plantilla | `src/components/Landing.astro` |
 | Versión de anuncio no listada (`/a/<slug>/`, URL final de Google Ads) | `src/pages/a/[slug].astro` — mismo JSON que la orgánica; noindex, fuera del sitemap, sin enlaces a otras páginas, `landing_tipo: "anuncio"` en el dataLayer |
-| Registro de clics de WhatsApp | `functions/api/wa-click.ts` (Cloudflare Pages Function + KV `WA_CLICKS`) |
+| Registro de clics de WhatsApp | `server/server.mjs` (`/api/wa-click`, SQLite en `/data/wa-clicks.db`) |
+| Cabeceras de caché/seguridad, redirecciones, 404 | `server/server.mjs` |
 
 Para añadir una ciudad: copia un JSON de `src/content/paginas/`, cambia el nombre del archivo (`grua-<ciudad>.json`) y escribe contenido **propio** (intro, zonas, vías, consejo, FAQ). Pon `"valoresProvisionales": false` cuando negocio confirme minutos y precio; el build avisa de las que siguen provisionales. `"publicada": false` la excluye (p. ej. Valencia hasta confirmar cobertura).
+
+## Despliegue (EasyPanel)
+
+Imagen Docker propia (`Dockerfile`): compila con pnpm y sirve `dist/` con un servidor Node sin dependencias (`server/server.mjs`) que también atiende `/api/wa-click`.
+
+En EasyPanel → App → *Source*: repositorio Git, *Build*: **Dockerfile**.
+
+| Dónde | Qué |
+|---|---|
+| Build Args | `PUBLIC_GTM_ID`, `PUBLIC_GTM_SERVER_URL`, `PUBLIC_SITE_URL` (se graban en el HTML al compilar: cambiarlas exige redesplegar) |
+| Environment | `MIDDLEWARE_TOKEN` (obligatorio para el `GET` del middleware), `MIDDLEWARE_URL` (opcional) |
+| Mounts | Volumen en `/data` (si no, los códigos de WhatsApp se pierden en cada despliegue) |
+| Domains | `grua-urgente.es` y `www` → puerto **3000**, HTTPS activado |
+
+DNS en Hostinger: registros `A` de `@` y `www` a la IP del servidor de EasyPanel.
+
+Prueba local: `docker build -t gruas-urgente . && docker run -p 3000:3000 -v gruas-data:/data gruas-urgente`.
 
 ## Medición
 
@@ -32,4 +50,4 @@ Para añadir una ciudad: copia un JSON de `src/content/paginas/`, cambia el nomb
 
 ## Pendiente antes de lanzar
 
-Dominio, ID de GTM y Google Ads, CMP certificada, ID del KV, datos legales de la sociedad, formas de pago, minutos/precio por ciudad, reseñas reales, revisión legal de textos y banner.
+Dominio, ID de GTM y Google Ads, CMP certificada, datos legales de la sociedad, formas de pago, minutos/precio por ciudad, reseñas reales, revisión legal de textos y banner.

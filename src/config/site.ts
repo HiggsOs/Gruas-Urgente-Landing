@@ -29,7 +29,7 @@ export const WHATSAPP = {
   display: '+34 643 18 82 62',
   /** Mensaje por defecto; cada página puede definir el suyo. */
   defaultMessage: 'Hola, necesito una grúa.',
-  /** Endpoint del Worker que registra el código de atribución. */
+  /** Endpoint (server/server.mjs) que registra el código de atribución. */
   endpoint: '/api/wa-click',
 };
 

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro 7 (generación estática) + Tailwind CSS 4. Islas mínimas de JS (WhatsApp, consentimiento). Hosting previsto: Cloudflare Pages + Workers (registro de clics de WhatsApp). GTM web + GTM server-side en la UE.
+Astro 7 (generación estática) + Tailwind CSS 4. Islas mínimas de JS (WhatsApp, consentimiento). Hosting: EasyPanel (Docker, servidor Node propio que también registra los clics de WhatsApp). GTM web + GTM server-side en la UE.
 
 ## Users
 
