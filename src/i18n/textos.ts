@@ -592,9 +592,9 @@ export const TEXTOS: Record<Lang, Textos> = { es, ca, en, fr, de };
 export const PAGO_TXT: Record<Lang, string> = {
   es: PAGO.formas,
   ca: 'targeta, Bizum o efectiu',
-  en: 'card, cash or Bizum',
-  fr: 'carte bancaire, espèces ou Bizum',
-  de: 'Karte, bar oder Bizum',
+  en: 'card, Bizum or cash',
+  fr: 'carte bancaire, Bizum ou espèces',
+  de: 'Karte, Bizum oder bar',
 };
 
 /** Ruta de una página en un idioma: '/grua-x/' → '/ca/grua-x/'. */

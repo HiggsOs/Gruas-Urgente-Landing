@@ -54,7 +54,7 @@ export const DEFAULTS = {
 };
 
 export const PAGO = {
-  // PENDIENTE: confirmar con operaciones antes de lanzar.
+  // Confirmado por negocio (2026-12-03). Si cambia, actualizar también PAGO_TXT en src/i18n/textos.ts.
   formas: 'tarjeta, Bizum o efectivo',
 };
 
