@@ -48,11 +48,12 @@ const pagina: PaginaData = {
   mensajeWhatsApp: 'Hola, necesito una grúa.',
 };
 
-const title = `Grúa urgente 24 h en toda España · Precio cerrado | ${SITE.name}`;
-const description = `Grúa urgente 24 h en toda España. En ${pagina.minutos} min en las principales ciudades, desde ${pagina.precioDesde} €, precio cerrado y sin seguro. Llama o escribe por WhatsApp.`;
+const title = `Grúa urgente 24 h en toda España, desde ${pagina.precioDesde} € | ${SITE.name}`;
+const description = `¿Coche parado? Grúa urgente 24 h en toda España: llegamos en ${pagina.minutos} min, precio cerrado desde ${pagina.precioDesde} € y sin esperar al seguro. Llama o escribe por WhatsApp.`;
 const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
 const ld = jsonLd({
   path: '/',
+  portada: true,
   pagina,
   faqs,
   areas: paginas.filter((p) => p.data.tipo === 'ciudad').map((p) => p.data.ciudad),

@@ -66,6 +66,8 @@ export function jsonLd(opts: {
   faqs: { q: string; a: string }[];
   geo?: { lat: number; lng: number };
   areas: string[];
+  /** Solo en la portada: WebSite (nombre del sitio en Google) y Organization (logo). */
+  portada?: boolean;
 }) {
   const url = new URL(opts.path, SITE.url).href;
   const negocio: Record<string, unknown> = {
@@ -76,6 +78,7 @@ export function jsonLd(opts: {
     url: SITE.url,
     telephone: PHONE.e164,
     image: `${SITE.url}/og-gruas-urgente.jpg`,
+    logo: `${SITE.url}/icon-512.png`,
     priceRange: `Desde ${opts.pagina.precioDesde} €`,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -124,5 +127,18 @@ export function jsonLd(opts: {
     })),
   };
 
-  return [negocio, servicio, faq];
+  if (!opts.portada) return [negocio, servicio, faq];
+
+  // Google toma el nombre del sitio (la línea encima de la URL) de WebSite.name en la portada.
+  const sitio = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#sitio`,
+    name: SITE.name,
+    alternateName: ['Grúa Urgente', 'grua-urgente.es'],
+    url: `${SITE.url}/`,
+    inLanguage: 'es-ES',
+    publisher: { '@id': `${SITE.url}/#negocio` },
+  };
+  return [sitio, negocio, servicio, faq];
 }
