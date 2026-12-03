@@ -229,13 +229,14 @@ export function jsonLdGuia(opts: {
   path: string;
   nombre: string;
   servicio: string;
-  precioDesde: number;
+  /** Precio mínimo confirmado para toda el área; sin él no hay Offer. */
+  precioDesde?: number;
   faqs: { q: string; a: string }[];
 }) {
   const url = new URL(opts.path, SITE.url).href;
   const espana = { '@type': 'Country', name: 'España' };
   const [web, negocio] = nodosBase(espana);
-  const servicio = {
+  const servicio: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: opts.servicio,
@@ -243,11 +244,13 @@ export function jsonLdGuia(opts: {
     url,
     provider: { '@id': `${SITE.url}/#negocio` },
     areaServed: espana,
-    offers: {
+  };
+  if (opts.precioDesde != null) {
+    servicio.offers = {
       '@type': 'Offer',
       priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.precioDesde, priceCurrency: 'EUR' },
-    },
-  };
+    };
+  }
   const migas = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

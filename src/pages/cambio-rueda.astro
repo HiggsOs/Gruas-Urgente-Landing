@@ -1,0 +1,80 @@
+---
+/**
+ * Servicio para toda España: cambio de rueda. Búsquedas «cambio de rueda a domicilio»,
+ * «pinchazo en carretera», «reventón rueda». Sin precio confirmado: precio cerrado al
+ * llamar y sin Offer. Solo lo confirmado: cambiamos la rueda por tu repuesto o llevamos
+ * el coche al taller.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { ciudadesHub } from '../lib/hubServicio';
+import { PAGO } from '../config/site';
+
+const path = '/cambio-rueda/';
+const faqs = [
+  {
+    q: '¿Cuánto cuesta que me cambien la rueda?',
+    a: 'Te damos el precio cerrado al llamar, según dónde estés. Si hay que llevar el coche al taller, también te decimos ese precio antes de salir.',
+  },
+  {
+    q: '¿Traéis la rueda nueva?',
+    a: 'Cambiamos la rueda pinchada por tu rueda de repuesto. Si no tienes repuesto o también está mal, llevamos el coche al taller que digas.',
+  },
+  {
+    q: 'Mi coche solo tiene kit antipinchazos. ¿Qué hago?',
+    a: 'Si el kit no sirve (corte en el flanco, reventón o llanta dañada), llámanos: llevamos el coche a un taller de neumáticos.',
+  },
+  {
+    q: '¿Y si tengo tornillos antirrobo?',
+    a: 'Busca la llave del tornillo antirrobo: suele ir en la guantera o junto al gato. Sin ella no se puede quitar la rueda en el sitio y habría que llevar el coche al taller.',
+  },
+  {
+    q: '¿Cómo se paga?',
+    a: `Al terminar, con ${PAGO.formas}. No hace falta seguro y te damos factura.`,
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Cambio de rueda', servicio: 'Cambio de rueda a domicilio 24 h', faqs });
+const grupos = await ciudadesHub('rueda');
+---
+
+<Guia
+  title="Cambio de rueda a domicilio 24 h, pinchazo | Grúas Urgente"
+  description="Pinchazo o reventón: cambiamos la rueda por tu repuesto donde estés, 24 h. Si no hay repuesto, llevamos el coche al taller. Precio cerrado y sin seguro."
+  path={path}
+  jsonLd={ld}
+  migas="Cambio de rueda"
+  h1={'Cambio de rueda <span class="text-ambar">donde estés</span>, 24 h'}
+  entradilla="Pinchazo o reventón en la calle, en el parking o en la carretera: vamos y cambiamos la rueda por tu repuesto. Si no tienes repuesto o no se puede cambiar, llevamos el coche al taller. Precio cerrado antes de salir."
+  placas={['Precio cerrado', 'Con tu repuesto', 'Sin seguro']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, tengo un pinchazo y necesito cambiar la rueda."
+  ciudades={{ titulo: 'Cambio de rueda en tu ciudad', texto: 'También vamos a cambiar ruedas en todas estas ciudades:', grupos }}
+>
+  <h2>Si pinchas en la carretera</h2>
+  <ol>
+    <li><strong>Sal de la calzada</strong> si puedes: al arcén, a una salida o a un área de servicio. No sigas mucho con la rueda pinchada o puedes dañar la llanta.</li>
+    <li><strong>Enciende las luces de emergencia y señaliza con la baliza V-16.</strong> Ponte el chaleco antes de salir del coche.</li>
+    <li><strong>Sal por el lado contrario al tráfico</strong> y espera fuera de la calzada, detrás del guardarraíl si lo hay.</li>
+    <li><strong>Llámanos o escríbenos por WhatsApp</strong> con tu ubicación. En autopista, dinos el punto kilométrico y el sentido.</li>
+  </ol>
+
+  <h2>Qué hacemos</h2>
+  <ul>
+    <li><strong>Si tienes rueda de repuesto</strong> (normal o de galleta), la cambiamos en el sitio y sigues tu camino.</li>
+    <li><strong>Si no tienes repuesto</strong>, solo llevas kit antipinchazos o el repuesto también está mal, llevamos el coche al taller de neumáticos que digas.</li>
+    <li><strong>Si la llanta o la suspensión han sufrido</strong>, mejor no seguir: lo llevamos al taller.</li>
+  </ul>
+  <p>Ten a mano la llave del tornillo antirrobo si tu coche lo lleva: sin ella no se puede quitar la rueda.</p>
+
+  <h2>Cuánto cuesta</h2>
+  <p>
+    Te damos el <strong>precio cerrado al llamar</strong>, según dónde estés y si hay que llevar el coche al taller. Es el que pagas: el recargo de
+    noche, fin de semana o festivo ya va incluido. Más detalles en <a href="/precio-grua/">precio de la grúa</a>.
+  </p>
+
+  <h2>Dónde trabajamos</h2>
+  <p>
+    En Cataluña salen nuestras grúas desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. En el resto de España va una grúa de nuestra
+    red de colaboradores, con el precio cerrado que te damos nosotros.
+  </p>
+</Guia>

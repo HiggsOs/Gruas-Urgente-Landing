@@ -1,0 +1,82 @@
+---
+/**
+ * Servicio para toda España: arranque de batería. Búsquedas «arranque de batería»,
+ * «asistencia batería», «coche no arranca batería». Precio confirmado solo en Barcelona
+ * (desde 80 €); en el resto, precio cerrado al llamar. Sin Offer nacional.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { ciudadesHub } from '../lib/hubServicio';
+import { PAGO } from '../config/site';
+
+const path = '/arranque-bateria/';
+const faqs = [
+  {
+    q: '¿Cuánto cuesta arrancar la batería?',
+    a: 'En Barcelona, desde 80 €. En el resto de España te damos el precio cerrado al llamar. Si al final hay que llevar el coche al taller, también te decimos ese precio antes.',
+  },
+  {
+    q: '¿Y si no es la batería?',
+    a: 'Si no arranca con el arrancador, te lo llevamos al taller con el precio cerrado que te dimos al llamar.',
+  },
+  {
+    q: '¿Arrancáis el coche en el parking de casa?',
+    a: 'Sí. Dinos la planta y la altura libre del parking.',
+  },
+  {
+    q: '¿Arrancáis coches híbridos o eléctricos?',
+    a: 'Dinos el modelo: en muchos híbridos se puede arrancar la batería de 12 V; si no, lo trasladamos en plataforma.',
+  },
+  {
+    q: '¿Cómo se paga?',
+    a: `Al terminar, con ${PAGO.formas}. No hace falta seguro y te damos factura.`,
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Arranque de batería', servicio: 'Arranque de batería a domicilio 24 h', faqs });
+const grupos = await ciudadesHub('bateria');
+---
+
+<Guia
+  title="Arranque de batería a domicilio 24 h | Grúas Urgente"
+  description="¿El coche no arranca? Vamos con arrancador a tu calle o parking, 24 h. Si no es la batería, al taller con precio cerrado. En Barcelona, desde 80 €."
+  path={path}
+  jsonLd={ld}
+  migas="Arranque de batería"
+  h1={'Arranque de batería <span class="text-ambar">donde estés</span>, 24 h'}
+  entradilla="Si el coche no arranca, casi siempre es la batería. Vamos con arrancador a tu calle, tu parking o la carretera y lo intentamos en el sitio. Si no arranca, te lo llevamos al taller con el precio ya pactado."
+  placas={['Barcelona desde 80 €', 'En casa o en ruta', 'Sin seguro']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, mi coche no arranca (batería)."
+  ciudades={{ titulo: 'Arranque de batería en tu ciudad', texto: 'También vamos a arrancar coches en todas estas ciudades:', grupos }}
+>
+  <h2>Cómo saber si es la batería</h2>
+  <p>Es muy probable que sea la batería si, al girar la llave o pulsar el botón de arranque:</p>
+  <ul>
+    <li>el cuadro parpadea o se apaga;</li>
+    <li>se oye un clic, pero el motor no gira;</li>
+    <li>el motor gira muy despacio y no llega a arrancar.</li>
+  </ul>
+  <p>
+    Apaga luces, radio y climatización, y <strong>no insistas más de tres veces</strong>: si es otra avería, forzar el arranque puede empeorarla.
+  </p>
+
+  <h2>Qué hacemos</h2>
+  <ol>
+    <li><strong>Vamos con arrancador</strong> a donde esté el coche: la calle, el parking de casa o del trabajo, o la carretera.</li>
+    <li><strong>Lo intentamos arrancar en el sitio.</strong></li>
+    <li><strong>Si no arranca</strong>, no es la batería o hay otra avería: lo cargamos en la grúa y lo llevamos a tu taller con el precio cerrado que te dimos al llamar.</li>
+  </ol>
+
+  <h2>Cuánto cuesta</h2>
+  <p>
+    En Barcelona, el arranque de batería cuesta <strong>desde 80 €</strong>. En el resto de España te damos el precio al llamar. En todos los casos es un
+    precio cerrado, con el recargo de noche, fin de semana o festivo ya incluido. Más detalles en <a href="/precio-grua/">precio de la grúa</a>.
+  </p>
+
+  <h2>Parkings, híbridos y eléctricos</h2>
+  <ul>
+    <li><strong>Parking subterráneo:</strong> dinos la planta y la altura libre para llevar el vehículo que cabe.</li>
+    <li><strong>Híbridos:</strong> en muchos se puede arrancar la batería de 12 V. Dinos el modelo.</li>
+    <li><strong>Eléctricos sin carga o que no se encienden:</strong> si no se puede arrancar en el sitio, lo llevamos en plataforma, sin arrastrar las ruedas.</li>
+  </ul>
+</Guia>

@@ -1,0 +1,92 @@
+---
+/**
+ * Servicio para toda España: grúa para moto. Búsquedas «grúa moto», «grúa para moto
+ * averiada», «traslado moto averiada». Precio confirmado solo en Barcelona (desde 80 €);
+ * en el resto, precio cerrado al llamar. Sin Offer nacional.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { ciudadesHub } from '../lib/hubServicio';
+import { PAGO } from '../config/site';
+
+const path = '/grua-moto/';
+const faqs = [
+  {
+    q: '¿Cuánto cuesta una grúa para moto?',
+    a: 'En Barcelona, desde 80 €. En el resto de España te damos el precio cerrado al llamar, según dónde está la moto y adónde la llevamos. Ese precio no cambia al llegar.',
+  },
+  {
+    q: '¿Recogéis scooters, motos grandes y trail?',
+    a: 'Sí. Dinos el modelo y la cilindrada al llamar para llevar la sujeción adecuada.',
+  },
+  {
+    q: '¿Cómo se lleva la moto en la grúa?',
+    a: 'Sobre plataforma, sujeta con cinchas y con la rueda delantera calzada, para que no se mueva ni se raye durante el trayecto.',
+  },
+  {
+    q: '¿Y si la moto tiene candado o está en un parking?',
+    a: 'Necesitamos la llave del candado o del bloqueo de disco. Si está en un parking, dinos la planta y cómo se accede.',
+  },
+  {
+    q: '¿Necesito seguro para pedirla?',
+    a: `No. Te damos el precio cerrado y pagas al terminar, con ${PAGO.formas}. Te damos factura por si quieres reclamarla a tu aseguradora.`,
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Grúa para moto', servicio: 'Grúa para moto 24 h', faqs });
+const grupos = await ciudadesHub('moto');
+---
+
+<Guia
+  title="Grúa para moto 24 h, precio cerrado | Grúas Urgente"
+  description="Grúa para moto 24 h: scooters, trail y motos grandes en plataforma, con cinchas y calzo. Precio cerrado y sin seguro. En Barcelona, desde 80 €."
+  path={path}
+  jsonLd={ld}
+  migas="Grúa para moto"
+  h1={'Grúa para moto, <span class="text-ambar">24 h</span> y con precio cerrado'}
+  entradilla="Si la moto no arranca, ha pinchado o has tenido un accidente, la recogemos en plataforma y la llevamos a tu taller, a casa o adonde digas. Te damos el precio total antes de salir."
+  placas={['Barcelona desde 80 €', 'Scooter, trail y maxi', 'Sin seguro']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, necesito una grúa para moto."
+  ciudades={{ titulo: 'Grúa para moto en tu ciudad', texto: 'También recogemos motos en todas estas ciudades:', grupos }}
+>
+  <h2>Qué motos recogemos</h2>
+  <ul>
+    <li><strong>Scooters y ciclomotores</strong>, de 50 cc a maxiscooters.</li>
+    <li><strong>Motos de carretera, naked y deportivas.</strong></li>
+    <li><strong>Trail y motos grandes.</strong> Dinos el modelo y la cilindrada para llevar la sujeción adecuada.</li>
+  </ul>
+  <p>
+    Las cargamos <strong>sobre plataforma, sujetas con cinchas y con calzo de rueda</strong>. La moto no va arrastrada ni sobre su caballete, así
+    que llega como salió.
+  </p>
+
+  <h2>Cuánto cuesta</h2>
+  <p>
+    En Barcelona, la grúa para moto cuesta <strong>desde 80 €</strong> en un trayecto corto dentro de la ciudad. En el resto de España te damos el
+    precio al llamar.
+  </p>
+  <p>
+    En todos los casos es un <strong>precio cerrado</strong>: lo que te decimos antes de salir es lo que pagas. Sube con la distancia hasta el destino
+    y de noche, en fin de semana o festivo, y ya va incluido en el precio que te damos. Más detalles en <a href="/precio-grua/">precio de la grúa</a>.
+  </p>
+
+  <h2>Antes de que llegue la grúa</h2>
+  <ul>
+    <li>Si puedes moverla sin riesgo, aparta la moto de la calzada y quédate tú fuera de ella.</li>
+    <li>Quita el casco y lo que lleves en el baúl o en las maletas.</li>
+    <li>Ten a mano la llave del candado o del bloqueo de disco.</li>
+    <li>Si está en un parking, dinos la planta y el acceso.</li>
+  </ul>
+
+  <h2>Cómo pedirla</h2>
+  <ol>
+    <li>Llama o escribe por WhatsApp y mándanos tu ubicación.</li>
+    <li>Dinos el modelo de la moto, qué le pasa y adónde la llevamos.</li>
+    <li>Te damos el precio cerrado y un tiempo orientativo de llegada. Si te parece bien, salimos.</li>
+    <li>Pagas al terminar, con tarjeta, Bizum o efectivo, y te damos factura.</li>
+  </ol>
+  <p>
+    En Cataluña salen nuestras grúas desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. En el resto de España la recoge una grúa de
+    nuestra red de colaboradores.
+  </p>
+</Guia>

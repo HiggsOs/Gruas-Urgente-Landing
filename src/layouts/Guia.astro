@@ -13,7 +13,7 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import Icon from '../components/Icon.astro';
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
 import { PHONE, LEGAL, SITE, telHref } from '../config/site';
-import { GUIAS } from '../data/guias';
+import { PAGINAS_INFO } from '../data/guias';
 
 interface Props {
   title: string;
@@ -28,10 +28,12 @@ interface Props {
   placas: string[];
   faqs: { q: string; a: string }[];
   mensajeWhatsApp: string;
+  /** Páginas de ciudad a las que enlazar (servicios para toda España). */
+  ciudades?: { titulo: string; texto?: string; grupos: { nombre: string; items: { path: string; nombre: string }[] }[] };
 }
-const { title, description, path, jsonLd, migas, h1, entradilla, placas, faqs, mensajeWhatsApp } = Astro.props;
+const { title, description, path, jsonLd, migas, h1, entradilla, placas, faqs, mensajeWhatsApp, ciudades } = Astro.props;
 const anio = new Date().getFullYear();
-const otras = GUIAS.filter((g) => g.path !== path);
+const otras = PAGINAS_INFO.filter((g) => g.path !== path);
 ---
 
 <Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={jsonLd}>
@@ -80,7 +82,7 @@ const otras = GUIAS.filter((g) => g.path !== path);
         [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-[1.75rem] [&_h2]:leading-8 [&_h2]:font-bold [&_h2]:uppercase md:[&_h2]:text-4xl md:[&_h2]:leading-10 [&_h2:first-child]:mt-0
         [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-bold
         [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-2 [&_li]:pl-1
-        [&_strong]:font-semibold [&_a]:font-semibold [&_a]:text-autopista [&_a]:underline [&_a]:underline-offset-2
+        [&_strong]:font-semibold [&_p>a]:font-semibold [&_p>a]:text-autopista [&_p>a]:underline [&_p>a]:underline-offset-2
         [&_table]:mt-5 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-base
         [&_th]:border-b-2 [&_th]:border-asfalto [&_th]:px-3 [&_th]:py-2 [&_th]:align-bottom
         [&_td]:border-b [&_td]:border-borde [&_td]:px-3 [&_td]:py-3 [&_td]:align-top"
@@ -96,6 +98,29 @@ const otras = GUIAS.filter((g) => g.path !== path);
         </div>
       </aside>
     </article>
+
+    {
+      ciudades && (
+        <section class="border-t border-borde py-12 md:py-16" aria-labelledby="ciudades">
+          <div class="mx-auto max-w-3xl px-4 md:px-6">
+            <h2 id="ciudades" class="h2 uppercase">{ciudades.titulo}</h2>
+            {ciudades.texto && <p class="mt-3 text-arcen">{ciudades.texto}</p>}
+            {ciudades.grupos.map((g) => (
+              <>
+                <h3 class="mt-6 text-lg font-bold">{g.nombre}</h3>
+                <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2" role="list">
+                  {g.items.map((c) => (
+                    <li>
+                      <a href={c.path} class="font-semibold text-autopista underline underline-offset-2">{c.nombre}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
     <!-- Preguntas frecuentes -->
     <section class="bg-niebla py-12 md:py-20" aria-labelledby="faq">
@@ -167,7 +192,7 @@ const otras = GUIAS.filter((g) => g.path !== path);
       </div>
       <nav aria-label="Información legal" class="md:pt-1">
         <ul class="grid gap-x-6 sm:grid-cols-2 md:grid-cols-1" role="list">
-          {GUIAS.map((g) => <li><a href={g.path} class="pie-enlace">{g.texto}</a></li>)}
+          {PAGINAS_INFO.map((g) => <li><a href={g.path} class="pie-enlace">{g.texto}</a></li>)}
           <li><a href="/aviso-legal/" class="pie-enlace">Aviso legal</a></li>
           <li><a href="/privacidad/" class="pie-enlace">Política de privacidad</a></li>
           <li><a href="/cookies/" class="pie-enlace">Política de cookies</a></li>

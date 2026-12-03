@@ -1,0 +1,86 @@
+---
+/**
+ * Servicio para toda España: grúa para furgoneta. Búsquedas «grúa furgoneta», «grúa
+ * para furgoneta cargada», «grúa camper». Precio confirmado solo en Barcelona (desde
+ * 100 €); en el resto, precio cerrado al llamar. Sin Offer nacional.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { ciudadesHub } from '../lib/hubServicio';
+import { PAGO } from '../config/site';
+
+const path = '/grua-furgoneta/';
+const faqs = [
+  {
+    q: '¿Cuánto cuesta una grúa para furgoneta?',
+    a: 'En Barcelona, desde 100 €. En el resto de España, y siempre que la furgoneta vaya cargada o sea grande, te damos el precio cerrado al llamar, según modelo, peso y destino.',
+  },
+  {
+    q: '¿Hasta qué tamaño de furgoneta recogéis?',
+    a: 'Furgonetas de reparto y camperizadas. Dinos el modelo y la MMA al llamar y te confirmamos la grúa.',
+  },
+  {
+    q: '¿Podéis llevar la carga junto con la furgoneta?',
+    a: 'Depende del peso total. Dinos qué llevas y cuánto pesa más o menos y te lo confirmamos antes de salir.',
+  },
+  {
+    q: '¿Me dais factura para la empresa?',
+    a: `Sí, con los datos de tu empresa. Pagas al terminar, con ${PAGO.formas}.`,
+  },
+  {
+    q: '¿Necesito seguro?',
+    a: 'No. Te damos el precio cerrado al llamar y salimos en cuanto lo confirmas, tengas seguro o no.',
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Grúa para furgoneta', servicio: 'Grúa para furgoneta 24 h', faqs });
+const grupos = await ciudadesHub('furgoneta');
+---
+
+<Guia
+  title="Grúa para furgoneta 24 h, cargada o vacía | Grúas Urgente"
+  description="Grúa para furgoneta 24 h: de reparto o camperizada, cargada o vacía. Dinos modelo y carga y te damos el precio cerrado. Factura para empresa."
+  path={path}
+  jsonLd={ld}
+  migas="Grúa para furgoneta"
+  h1={'Grúa para furgoneta, <span class="text-ambar">cargada o vacía</span>'}
+  entradilla="Una furgoneta parada son entregas o trabajos perdidos. Dinos el modelo y lo que lleva, te damos el precio cerrado y la llevamos a tu taller, a la nave o adonde digas, a cualquier hora."
+  placas={['Barcelona desde 100 €', 'Reparto y camper', 'Factura empresa']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, necesito una grúa para furgoneta."
+  ciudades={{ titulo: 'Grúa para furgoneta en tu ciudad', texto: 'También recogemos furgonetas en todas estas ciudades:', grupos }}
+>
+  <h2>Qué furgonetas recogemos</h2>
+  <ul>
+    <li><strong>Furgonetas de reparto y de trabajo</strong>, vacías o cargadas, si el peso total lo permite.</li>
+    <li><strong>Furgonetas camperizadas.</strong></li>
+    <li><strong>Furgonetas eléctricas</strong>: dinos el modelo y te decimos cómo hay que cargarla.</li>
+  </ul>
+  <p>Para traer la grúa que toca, al llamar te preguntamos:</p>
+  <ul>
+    <li>el <strong>modelo</strong> y la <strong>MMA</strong> (está en la ficha técnica);</li>
+    <li>si va <strong>cargada</strong> y con cuánto peso aproximado;</li>
+    <li>si tiene <strong>techo elevado</strong> o va en un parking con altura limitada.</li>
+  </ul>
+
+  <h2>Cuánto cuesta</h2>
+  <p>
+    En Barcelona, la grúa para furgoneta cuesta <strong>desde 100 €</strong> en un trayecto corto dentro de la ciudad. Fuera de Barcelona, y siempre
+    que vaya cargada o sea grande, te damos el precio al llamar, según modelo, peso y destino.
+  </p>
+  <p>
+    Es un <strong>precio cerrado</strong>: no cambia al llegar. El recargo de noche, fin de semana o festivo ya va incluido. Más detalles en <a href="/precio-grua/">precio de la grúa</a>.
+  </p>
+
+  <h2>Para empresas y autónomos</h2>
+  <ul>
+    <li><strong>Factura con los datos de tu empresa</strong>, para tu contabilidad o para reclamarla a la aseguradora.</li>
+    <li><strong>Pago al terminar</strong>, con tarjeta, Bizum o efectivo.</li>
+    <li><strong>24 h, 365 días</strong>: si se para de madrugada o en festivo, también vamos.</li>
+  </ul>
+
+  <h2>Dónde trabajamos</h2>
+  <p>
+    En Cataluña salen nuestras grúas desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. En el resto de España la recoge una grúa de
+    nuestra red de colaboradores, con el precio cerrado que te damos nosotros.
+  </p>
+</Guia>
