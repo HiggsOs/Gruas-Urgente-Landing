@@ -1,0 +1,46 @@
+{
+  "orden": 8.8,
+  "ciudad": "Rubí",
+  "ciudadCorta": "Rubí",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.4933,
+    "lng": 2.0325
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "Rubí está entre la AP-7 y la B-30, a pocos minutos de Terrassa, donde tenemos grúa. Te damos el precio cerrado al llamar y salimos hacia ti.",
+  "zonas": [
+    "Centre",
+    "Ca n'Oriol",
+    "Sant Muç",
+    "Castellnou",
+    "Can Rosés",
+    "Les Torres",
+    "El Pinar"
+  ],
+  "vias": [
+    "AP-7",
+    "B-30",
+    "C-16 (enlace)"
+  ],
+  "consejo": {
+    "titulo": "Si te paras en la AP-7 o la B-30",
+    "texto": "Son vías rápidas con muchos camiones. Sal del coche por el lado del arcén, ponte detrás del guardarraíl y llámanos desde ahí con el punto kilométrico."
+  },
+  "faqs": [
+    {
+      "q": "¿Desde dónde sale la grúa a Rubí?",
+      "a": "Desde Terrassa, en el Vallès Occidental. Te decimos el tiempo exacto al llamar."
+    },
+    {
+      "q": "¿Lleváis el coche a un taller de Sabadell o Terrassa?",
+      "a": "Sí, al taller que elijas, con el precio cerrado del trayecto completo antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Rubí.",
+  "publicada": true
+}

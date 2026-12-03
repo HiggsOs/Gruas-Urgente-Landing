@@ -1,0 +1,46 @@
+{
+  "orden": 8.6,
+  "ciudad": "Martorell",
+  "ciudadCorta": "Martorell",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.4745,
+    "lng": 1.9306
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "Martorell es el cruce de la A-2, la AP-7 y la B-40, con mucho camión y tráfico de polígono. Tenemos grúa en Abrera, a pocos kilómetros: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "zonas": [
+    "Martorell",
+    "Sant Andreu de la Barca",
+    "Castellbisbal",
+    "Sant Esteve Sesrovires",
+    "Gelida",
+    "Polígonos industriales"
+  ],
+  "vias": [
+    "A-2",
+    "AP-7",
+    "B-40",
+    "N-II"
+  ],
+  "consejo": {
+    "titulo": "En el nudo de la A-2 con la AP-7",
+    "texto": "Hay muchos ramales y camiones. Si se para, no cruces la calzada a pie: luces de emergencia, chaleco y espera detrás del guardarraíl. Dinos el ramal y el punto kilométrico."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis vehículos en los polígonos de Martorell?",
+      "a": "Sí. Dinos el nombre del polígono y la calle, y si es una furgoneta cargada, para darte el precio cerrado."
+    },
+    {
+      "q": "¿Desde dónde sale la grúa?",
+      "a": "Desde Abrera, en el Baix Llobregat Nord. Te decimos el tiempo exacto al llamar."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Martorell.",
+  "publicada": true
+}

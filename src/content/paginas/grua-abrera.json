@@ -1,0 +1,45 @@
+{
+  "orden": 8.7,
+  "ciudad": "Abrera y Esparreguera",
+  "ciudadCorta": "Abrera",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.5167,
+    "lng": 1.9014
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "Tenemos grúa en Abrera. Desde aquí cubrimos Esparreguera, Olesa y la subida a Montserrat por la C-55, con el precio cerrado por teléfono antes de salir.",
+  "zonas": [
+    "Abrera",
+    "Esparreguera",
+    "Olesa de Montserrat",
+    "Collbató",
+    "El Bruc",
+    "Martorell"
+  ],
+  "vias": [
+    "A-2",
+    "C-55",
+    "B-40"
+  ],
+  "consejo": {
+    "titulo": "En la C-55 hacia Montserrat",
+    "texto": "Los fines de semana hay mucho tráfico y tramos sin arcén. Si se para, busca un ensanche o una gasolinera, pon el triángulo o la baliza V-16 y espera fuera del coche."
+  },
+  "faqs": [
+    {
+      "q": "¿Tenéis grúa en Abrera?",
+      "a": "Sí, tenemos grúa en Abrera y salimos desde aquí. Te decimos el tiempo exacto al llamar."
+    },
+    {
+      "q": "¿Me recogéis si voy a Montserrat?",
+      "a": "Sí. Dinos la carretera y el punto kilométrico o el aparcamiento, y te damos el precio cerrado antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Abrera.",
+  "publicada": true
+}

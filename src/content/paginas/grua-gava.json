@@ -1,0 +1,45 @@
+{
+  "orden": 8.4,
+  "ciudad": "Gavà",
+  "ciudadCorta": "Gavà",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3049,
+    "lng": 2.0018
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "De Gavà Mar al centro, las averías suelen llegar en la C-32 y en los accesos a la playa. Salimos desde el Baix Llobregat con el precio cerrado antes de salir.",
+  "zonas": [
+    "Centre",
+    "Gavà Mar",
+    "Can Tintorer",
+    "Bruguers",
+    "Les Colomeres",
+    "Diagonal"
+  ],
+  "vias": [
+    "C-32",
+    "C-245",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si te paras en la C-32",
+    "texto": "Arrímate al arcén todo lo que puedas, enciende las luces de emergencia y sal por el lado del arcén con el chaleco puesto. Espera detrás del guardarraíl y llámanos desde ahí."
+  },
+  "faqs": [
+    {
+      "q": "¿Hacéis arranque de batería en Gavà?",
+      "a": "Sí. Lo intentamos en el sitio con arrancador y, si no es la batería, te remolcamos al taller que elijas."
+    },
+    {
+      "q": "¿Cuánto cuesta la grúa en Gavà?",
+      "a": "Depende de dónde estés y adónde va el coche. Te damos el precio cerrado al llamar y no cambia al llegar."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Gavà.",
+  "publicada": true
+}

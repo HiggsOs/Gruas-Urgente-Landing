@@ -1,0 +1,47 @@
+{
+  "orden": 8.1,
+  "ciudad": "El Prat de Llobregat",
+  "ciudadCorta": "El Prat",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3264,
+    "lng": 2.0952
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "En El Prat las averías se concentran en los accesos al aeropuerto, la C-31 y la C-32. Tenemos grúa en el Baix Llobregat: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "zonas": [
+    "Centre",
+    "Sant Cosme",
+    "Sant Jordi",
+    "Eixample",
+    "Aeropuerto T1",
+    "Aeropuerto T2",
+    "Platja del Prat"
+  ],
+  "vias": [
+    "C-31",
+    "C-32",
+    "Ronda Litoral (B-10)",
+    "Accesos al aeropuerto"
+  ],
+  "consejo": {
+    "titulo": "Si te quedas en los accesos al aeropuerto",
+    "texto": "No te pares en los carriles de llegada a la terminal: avanza hasta un arcén o zona señalizada, pon las luces de emergencia y espera fuera del coche. Dinos la terminal y el punto exacto al llamar."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis coches en los aparcamientos del aeropuerto?",
+      "a": "Dinos terminal, aparcamiento y planta al llamar. Si es cubierto, dinos también la altura libre: te confirmamos cómo lo sacamos y el precio antes de salir."
+    },
+    {
+      "q": "¿Me lleváis a un taller de otra ciudad del Baix Llobregat?",
+      "a": "Sí: Sant Boi, Cornellà, Viladecans o donde elijas, con el precio cerrado del trayecto completo antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en El Prat.",
+  "publicada": true
+}

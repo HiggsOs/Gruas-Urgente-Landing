@@ -10,7 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
-  "intro": "Badalona tiene dos caras para una grúa: el frente litoral con la C-31 y las cuestas de Llefià, La Salut y Montigalà. Llegamos a las dos y te damos el precio cerrado antes de salir.",
+  "intro": "Tenemos grúa en Badalona. Badalona tiene dos caras para una grúa: el frente litoral con la C-31 y las cuestas de Llefià, La Salut y Montigalà. Llegamos a las dos y te damos el precio cerrado antes de salir.",
   "zonas": [
     "Centre",
     "Llefià",
@@ -34,6 +34,10 @@
     "texto": "En calles con pendiente como las de La Salut o Montigalà, deja la marcha puesta, el freno de mano y gira las ruedas hacia el bordillo. Dinos la pendiente al llamar para traer el equipo adecuado."
   },
   "faqs": [
+    {
+      "q": "¿Tenéis grúa en Badalona?",
+      "a": "Sí, tenemos grúa en Badalona y salimos desde aquí a Santa Coloma, Montgat, Sant Adrià y el Maresme. Te decimos el tiempo exacto al llamar."
+    },
     {
       "q": "¿Venís al puerto de Badalona?",
       "a": "Sí. Dinos el muelle o el aparcamiento y te recogemos allí."

@@ -1,0 +1,46 @@
+{
+  "orden": 8.3,
+  "ciudad": "Castelldefels",
+  "ciudadCorta": "Castelldefels",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.2806,
+    "lng": 1.9767
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "Castelldefels vive entre la playa y la C-32: en verano el tráfico hacia la costa se dispara, y en la C-31 del Garraf las curvas no perdonan. Te damos el precio cerrado al llamar y salimos hacia ti.",
+  "zonas": [
+    "Centre",
+    "Platja",
+    "Bellamar",
+    "Montmar",
+    "Can Bou",
+    "El Poal",
+    "Lluminetes"
+  ],
+  "vias": [
+    "C-32",
+    "C-31 (costas del Garraf)",
+    "Autovía de Castelldefels"
+  ],
+  "consejo": {
+    "titulo": "En la C-31 del Garraf",
+    "texto": "Es una carretera de curvas junto al mar sin apenas arcén. Si se para el coche, no te quedes dentro: pon el triángulo o la baliza V-16 y espera detrás del guardarraíl. Dinos el punto kilométrico al llamar."
+  },
+  "faqs": [
+    {
+      "q": "¿Recogéis coches en la zona de playa en verano?",
+      "a": "Sí. Dinos la calle o el aparcamiento exacto; con el tráfico de verano te decimos el tiempo de llegada real al llamar."
+    },
+    {
+      "q": "¿Me lleváis el coche a casa si no es en Castelldefels?",
+      "a": "Sí, a tu casa o a tu taller, con el precio cerrado del trayecto completo antes de salir."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Castelldefels.",
+  "publicada": true
+}

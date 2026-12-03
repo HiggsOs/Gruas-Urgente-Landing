@@ -1,0 +1,47 @@
+{
+  "orden": 8.9,
+  "ciudad": "Esplugues de Llobregat",
+  "ciudadCorta": "Esplugues",
+  "provincia": "Barcelona",
+  "comunidad": "Cataluña",
+  "geo": {
+    "lat": 41.3767,
+    "lng": 2.088
+  },
+  "minutos": 30,
+  "precioDesde": 100,
+  "intro": "Esplugues está pegada a la Ronda de Dalt y a la B-23, al final de la Diagonal. Tenemos grúa en L'Hospitalet, al lado: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "zonas": [
+    "Centre",
+    "Can Vidalet",
+    "La Plana",
+    "Finestrelles",
+    "Ciutat Diagonal",
+    "La Mallola",
+    "Montesa"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "B-23",
+    "Avinguda Diagonal",
+    "N-340"
+  ],
+  "consejo": {
+    "titulo": "En la Ronda de Dalt",
+    "texto": "Si se te para el coche, no salgas a la calzada: luces de emergencia, chaleco y espera detrás de la barrera. Dinos la salida más cercana al llamar."
+  },
+  "faqs": [
+    {
+      "q": "¿Desde dónde sale la grúa a Esplugues?",
+      "a": "Desde L'Hospitalet, a pocos kilómetros. Te decimos el tiempo exacto al llamar."
+    },
+    {
+      "q": "¿Sacáis coches de parkings subterráneos?",
+      "a": "Dinos la planta y la altura libre al llamar y te confirmamos cómo lo sacamos y el precio."
+    }
+  ],
+  "tipo": "ciudad",
+  "valoresProvisionales": true,
+  "mensajeWhatsApp": "Hola, necesito una grúa en Esplugues.",
+  "publicada": true
+}

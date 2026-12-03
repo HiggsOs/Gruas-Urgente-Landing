@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Landing, { type PaginaData } from '../components/Landing.astro';
-import { getPaginasPublicadas, enlaces, jsonLd } from '../lib/paginas';
+import { getPaginasPublicadas, enlaces, jsonLd, HUBS } from '../lib/paginas';
 import { faqsGenerales } from '../lib/faqs';
 import { DEFAULTS, SITE } from '../config/site';
 
@@ -66,5 +66,5 @@ const ld = jsonLd({
 ---
 
 <Layout title={title} description={description} path="/" ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero>
-  <Landing pagina={pagina} esPortada enlaces={enlaces(paginas)} />
+  <Landing pagina={pagina} esPortada enlaces={enlaces(paginas)} hub={{ href: HUBS['Cataluña'].path, texto: HUBS['Cataluña'].texto }} />
 </Layout>

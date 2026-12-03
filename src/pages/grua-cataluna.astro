@@ -1,0 +1,72 @@
+---
+/**
+ * Página de comunidad (hub): grúa urgente en Cataluña.
+ * Reúne las ciudades catalanas (directorio abierto en Cataluña), dice desde dónde
+ * salen las grúas y recibe el enlace de cada landing catalana (y sus migas).
+ */
+import Layout from '../layouts/Layout.astro';
+import Landing, { type PaginaData } from '../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, jsonLd, seo, HUBS } from '../lib/paginas';
+import { faqsGenerales } from '../lib/faqs';
+
+const hub = HUBS['Cataluña'];
+const paginas = await getPaginasPublicadas();
+const catalanas = paginas.filter((p) => p.data.comunidad === 'Cataluña' && p.data.tipo === 'ciudad');
+
+const pagina: PaginaData & { valoresProvisionales: boolean } = {
+  tipo: 'ciudad',
+  ciudad: 'Cataluña',
+  ciudadCorta: 'Cataluña',
+  provincia: 'Cataluña',
+  comunidad: 'Cataluña',
+  minutos: 30,
+  minutosConfirmados: false,
+  valoresProvisionales: true,
+  precioDesde: 100,
+  intro:
+    "Tenemos grúas en Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. Desde ahí cubrimos Barcelona y su área metropolitana, el Vallès, el Baix Llobregat, el Maresme y la Costa Brava sur, y llegamos también a Girona, Tarragona y Lleida. Te decimos el tiempo exacto y el precio cerrado al llamar, antes de salir.",
+  zonas: [
+    'Barcelonès',
+    'Baix Llobregat',
+    'Vallès Occidental',
+    'Vallès Oriental',
+    'Maresme',
+    'Selva (Costa Brava sur)',
+    'Gironès y Alt Empordà',
+    'Camp de Tarragona',
+    'Segrià',
+  ],
+  vias: ['AP-7', 'A-2', 'C-58', 'C-32', 'C-31', 'C-33', 'B-23', 'Rondas de Barcelona (B-10, B-20)'],
+  consejo: {
+    titulo: 'Si te paras en la AP-7',
+    texto:
+      'Es la vía con más camiones de Cataluña. Enciende las luces de emergencia, pon la baliza V-16, sal por el lado del arcén con el chaleco y espera detrás del guardarraíl. Dinos el punto kilométrico y el sentido al llamar.',
+  },
+  faqs: [
+    {
+      q: '¿Desde dónde salen las grúas en Cataluña?',
+      a: "Desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. Sale la grúa que esté más cerca de ti.",
+    },
+    {
+      q: '¿Vais también a Girona, Tarragona y Lleida?',
+      a: 'Sí. Al estar más lejos de nuestras grúas, el tiempo de espera es mayor: te lo decimos exacto al llamar, junto con el precio cerrado.',
+    },
+    {
+      q: '¿Puedo hablaros en catalán?',
+      a: 'Sí, en catalán o en castellano, como prefieras.',
+    },
+  ],
+  mensajeWhatsApp: 'Hola, necesito una grúa en Cataluña.',
+};
+
+const path = hub.path;
+const { title } = seo(pagina);
+const description =
+  "Grúa urgente 24 h en Cataluña, sin seguro. Grúas en Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. Precio cerrado antes de salir.";
+const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
+const ld = jsonLd({ path, pagina, faqs, areas: catalanas.map((p) => p.data.ciudad), region: true });
+---
+
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero>
+  <Landing pagina={pagina} enlaces={enlaces(paginas)} />
+</Layout>

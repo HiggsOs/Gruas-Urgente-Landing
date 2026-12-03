@@ -19,6 +19,11 @@ export async function getPaginasPublicadas(): Promise<Pagina[]> {
   return todas.sort((a, b) => a.data.orden - b.data.orden);
 }
 
+/** Páginas de comunidad (hub): sus ciudades enlazan a ellas y las llevan en las migas. */
+export const HUBS: Record<string, { path: string; name: string; texto: string }> = {
+  Cataluña: { path: '/grua-cataluna/', name: 'Grúa en Cataluña', texto: 'Ver grúa urgente en toda Cataluña →' },
+};
+
 /** Datos de la plantilla: los minutos solo se prometen si negocio los ha confirmado. */
 export function datosLanding(p: Pagina): PaginaData {
   return { ...p.data, minutosConfirmados: !p.data.valoresProvisionales };
@@ -86,6 +91,10 @@ export function jsonLd(opts: {
   faqs: { q: string; a: string }[];
   /** Municipios atendidos (solo ciudades, nunca barrios). */
   areas: string[];
+  /** La página es de una comunidad (p. ej. Cataluña), no de un municipio. */
+  region?: boolean;
+  /** Página intermedia en las migas (p. ej. la comunidad). */
+  padre?: { name: string; path: string };
 }) {
   const url = new URL(opts.path, SITE.url).href;
   const esPortada = opts.path === '/';
@@ -139,6 +148,8 @@ export function jsonLd(opts: {
     provider: { '@id': `${SITE.url}/#negocio` },
     areaServed: esPortada
       ? { '@type': 'Country', name: 'España' }
+      : opts.region
+      ? { '@type': 'AdministrativeArea', name: opts.pagina.ciudad }
       : {
           '@type': 'City',
           name: opts.pagina.ciudad,
@@ -158,9 +169,10 @@ export function jsonLd(opts: {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: servicio.name, item: url },
-        ],
+          { name: 'Inicio', item: `${SITE.url}/` },
+          ...(opts.padre ? [{ name: opts.padre.name, item: new URL(opts.padre.path, SITE.url).href }] : []),
+          { name: servicio.name as string, item: url },
+        ].map((m, i) => ({ '@type': 'ListItem', position: i + 1, ...m })),
       };
 
   const faq = {

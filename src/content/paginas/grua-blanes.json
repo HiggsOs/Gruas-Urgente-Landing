@@ -10,7 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
-  "intro": "En Blanes, Lloret y Tossa el verano multiplica las averías: calor, atascos y aparcamientos llenos. Llegamos a la costa con precio cerrado y te sacamos de la carretera.",
+  "intro": "Tenemos grúa en Blanes. En Blanes, Lloret y Tossa el verano multiplica las averías: calor, atascos y aparcamientos llenos. Llegamos a la costa con precio cerrado y te sacamos de la carretera.",
   "zonas": [
     "Blanes",
     "Lloret de Mar",
@@ -32,6 +32,10 @@
     "texto": "En la GI-682 no te quedes en una curva: avanza si puedes hasta un apartadero, pon el triángulo y llama desde fuera del coche."
   },
   "faqs": [
+    {
+      "q": "¿Tenéis grúa en Blanes?",
+      "a": "Sí, tenemos grúa en Blanes y salimos desde aquí a Lloret, Tossa, Malgrat y Pineda. Te decimos el tiempo exacto al llamar."
+    },
     {
       "q": "¿Trabajáis en agosto y festivos en la costa?",
       "a": "Sí, 24 h los 365 días. En temporada alta te decimos el tiempo real de llegada al llamar."

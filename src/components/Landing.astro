@@ -74,9 +74,11 @@ interface Props {
    * (logo sin enlace, sin directorio de ciudades). Solo Llamar / WhatsApp.
    */
   anuncio?: boolean;
+  /** Enlace a la página de la comunidad (p. ej. /grua-cataluna/) en el directorio de ciudades. */
+  hub?: { href: string; texto: string };
 }
 
-const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false } = Astro.props;
+const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false, hub } = Astro.props;
 const { minutos, precioDesde, ciudadCorta } = pagina;
 // Solo se promete un tiempo cuando negocio lo ha confirmado; si no, "24 h" y el tiempo exacto al llamar.
 const conTiempo = pagina.minutosConfirmados === true;
@@ -616,7 +618,12 @@ const anio = new Date().getFullYear();
       <!-- Cobertura interactiva: mapa + selector de comunidad (no en la versión de anuncio: serían salidas) -->
       {!anuncio && <nav aria-labelledby="directorio" class="revela mt-8 md:mt-10">
         <h3 id="directorio" class="h2 text-balance">{esPortada ? 'Ciudades con grúa urgente' : 'Grúa urgente en otras ciudades'}</h3>
-        <p class="mt-2 max-w-[60ch] text-arcen">Elige tu comunidad y te enseñamos sus ciudades y lo que tardamos en llegar.</p>
+        <p class="mt-2 max-w-[60ch] text-arcen">Elige tu comunidad y te enseñamos sus ciudades.</p>
+        {hub && (
+          <p class="mt-3">
+            <a href={hub.href} class="inline-flex min-h-12 items-center font-semibold text-autopista underline">{hub.texto}</a>
+          </p>
+        )}
         <div class="mt-6">
           <MapaCobertura enlaces={enlaces} slugActual={slugActual} comunidadInicial={esPortada ? '' : pagina.comunidad} mensajeWhatsApp={pagina.mensajeWhatsApp} />
         </div>

@@ -10,7 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
-  "intro": "En Terrassa muchas averías pasan en la C-58, en la B-40 o en los polígonos industriales de las afueras. Atendemos coches, motos y furgonetas de reparto con precio cerrado antes de salir.",
+  "intro": "Tenemos grúa en Terrassa. En Terrassa muchas averías pasan en la C-58, en la B-40 o en los polígonos industriales de las afueras. Atendemos coches, motos y furgonetas de reparto con precio cerrado antes de salir.",
   "zonas": [
     "Centre",
     "Ca n'Aurell",
@@ -34,6 +34,10 @@
     "texto": "En la C-58 entre Terrassa y Sabadell no hay casi arcén en algunos tramos. Sal del coche por la derecha y espera fuera de la calzada. Dinos el punto kilométrico o la última salida."
   },
   "faqs": [
+    {
+      "q": "¿Tenéis grúa en Terrassa?",
+      "a": "Sí, tenemos grúa en Terrassa y salimos desde aquí a Sabadell, Rubí, Sant Cugat y el resto del Vallès. Te decimos el tiempo exacto al llamar."
+    },
     {
       "q": "¿Recogéis furgonetas en los polígonos de Terrassa?",
       "a": "Sí, furgonetas de reparto incluidas. Dinos modelo y si va cargada para darte el precio exacto."
