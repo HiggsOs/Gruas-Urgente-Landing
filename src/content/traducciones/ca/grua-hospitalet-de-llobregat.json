@@ -2,6 +2,11 @@
   "ciudad": "L'Hospitalet de Llobregat",
   "ciudadCorta": "l'Hospitalet",
   "intro": "Tenim grua a l'Hospitalet. L'Hospitalet és entre la Gran Via, la Ronda Litoral i la Ronda de Dalt, tres vies on una avaria bloqueja un carril en segons. Et traiem d'aquí ràpid i et diem el preu abans de moure la grua.",
+  "detalle": [
+    "L'Hospitalet és una de les nostres bases. Des d'aquí sortim a tota la ciutat, de Collblanc i la Torrassa a Bellvitge i el Gornal, i a Barcelona, Esplugues, Cornellà i el Prat. Som a pocs minuts de la Gran Via, la Ronda Litoral i la Ronda de Dalt.",
+    "La Gran Via i la Carretera del Mig concentren molt de trànsit, sobretot quan hi ha congressos a Fira Gran Via. A Pedrosa i als polígons de la Zona Franca treballem amb furgonetes de repartiment i vehicles d'empresa: digues-nos el model i si va carregada.",
+    "Si el cotxe és en un aparcament subterrani del centre, mira l'alçada lliure de l'entrada i la planta abans de trucar. Amb això et confirmem com el traiem i el preu."
+  ],
   "zonas": [
     "Bellvitge",
     "Gran Via-Fira",

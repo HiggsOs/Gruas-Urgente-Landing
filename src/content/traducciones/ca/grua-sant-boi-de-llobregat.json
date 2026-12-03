@@ -2,6 +2,11 @@
   "ciudad": "Sant Boi de Llobregat",
   "ciudadCorta": "Sant Boi",
   "intro": "Sant Boi és entre la C-32, la C-245 i l'entrada a la Ronda Litoral, amb molt trànsit de polígon a primera hora. Et donem el preu tancat per telèfon i sortim des del Baix Llobregat.",
+  "detalle": [
+    "Sant Boi és a pocs minuts de les nostres bases de Viladecans i l'Hospitalet. Arribem al centre, a Marianao, Casablanca i Ciutat Cooperativa, i als polígons, amb molt de trànsit de furgonetes de repartiment a primera hora.",
+    "La C-32 i la C-245 tenen molt de trànsit i poc lloc per aturar-se. Si el cotxe se t'atura, intenta arribar a un carrer lateral o a una benzinera. Si no pots, llums d'emergència, armilla i espera fora del cotxe.",
+    "Et portem el cotxe al taller que triïs a Sant Boi, Cornellà, el Prat o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Marianao",

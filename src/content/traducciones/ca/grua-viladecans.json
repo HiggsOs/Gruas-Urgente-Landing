@@ -2,6 +2,11 @@
   "ciudad": "Viladecans",
   "ciudadCorta": "Viladecans",
   "intro": "Tenim grua a Viladecans. Cobrim la ciutat, la C-245 i la C-32 fins al Prat i Castelldefels, amb el preu tancat per telèfon abans de sortir.",
+  "detalle": [
+    "Viladecans és una de les nostres bases. Des d'aquí sortim a tota la ciutat i a Gavà, Castelldefels, Sant Boi i el Prat, per la C-245 i la C-32. És la grua més propera si t'atures al delta del Llobregat o camí de les platges.",
+    "Molts cotxes els recollim en aparcaments comunitaris i de centres comercials. Abans de trucar, mira la planta i l'alçada lliure de l'entrada: amb això et diem com el traiem i el preu.",
+    "Et portem el cotxe al taller que triïs al Baix Llobregat o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Barri Antic",

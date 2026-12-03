@@ -2,6 +2,11 @@
   "ciudad": "Girona",
   "ciudadCorta": "Girona",
   "intro": "A Girona i el seu entorn treballem l'AP-7, l'N-II i l'Eix Transversal, a més del nucli urbà. Et donem el preu tancat abans de sortir, també si no tens assegurança.",
+  "detalle": [
+    "A Girona la majoria de serveis són en tres llocs: el nucli urbà, amb el Barri Vell i els seus carrers d'accés restringit; els polígons de Mas Xirgu i Domeny; i els grans eixos, l'AP-7 i la N-II cap al nord i el sud, i la C-66 cap a Banyoles i la Costa Brava.",
+    "L'aeroport de Girona té molt moviment de vols de baix cost. Si el cotxe se t'atura camí de l'aeroport, digues-nos l'hora del vol: et donem el preu per portar-lo a un taller i que puguis agafar l'avió.",
+    "Portem cotxes des de Girona a qualsevol taller de la província o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Barri Vell",
     "Eixample",

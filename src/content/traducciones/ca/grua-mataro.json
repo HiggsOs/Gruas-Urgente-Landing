@@ -2,6 +2,11 @@
   "ciudad": "Mataró",
   "ciudadCorta": "Mataró",
   "intro": "Entre la C-32 i l'N-II, Mataró és el centre del Maresme i el punt on més cotxes es queden aturats camí de la costa. Et recollim a la ciutat o a l'autopista amb preu tancat.",
+  "detalle": [
+    "Mataró és la capital del Maresme. Des d'aquí cobrim la costa, de Premià i Vilassar a Arenys, Canet, Calella i Pineda, i l'interior per la C-60 cap a Granollers. Molts serveis són a la C-32 i a la N-II, que va enganxada al mar.",
+    "A l'estiu, la N-II i els accessos a les platges s'omplen. Si t'atures a la N-II, surt del cotxe pel costat contrari al trànsit i espera fora de la calçada. A la C-32, digues-nos el sentit i l'última sortida que has passat.",
+    "Et portem el cotxe al taller que triïs al Maresme o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Cerdanyola",

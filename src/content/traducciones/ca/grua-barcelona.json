@@ -2,6 +2,11 @@
   "ciudad": "Barcelona",
   "ciudadCorta": "Barcelona",
   "intro": "A Barcelona la majoria d'avaries ens arriben des de les Rondes, la Diagonal i els pàrquings de barri. Sortim cap a tu amb el preu ja tancat per telèfon, sense esperar que l'assegurança obri l'expedient.",
+  "detalle": [
+    "A Barcelona treballem des de les nostres bases de l'Hospitalet i Badalona, als dos extrems de la ciutat. Així arribem per la Ronda Litoral a Sants, la Zona Franca i Montjuïc, i per la Ronda de Dalt a Nou Barris, Sant Andreu i Horta.",
+    "Bona part dels cotxes que recollim a la ciutat són en aparcaments subterranis. Abans de trucar, mira l'alçada lliure que marca l'entrada i a quina planta és el cotxe: amb això sabem si hi entra la plataforma o com cal treure'l, i et donem el preu sense sorpreses.",
+    "Si el cotxe no és on el vas deixar, potser se l'ha endut la grua municipal. Això no és una avaria: es gestiona amb el dipòsit de l'Ajuntament i no el podem treure nosaltres. Si és una avaria o un accident, te'l portem al taller que triïs, a Barcelona o fora."
+  ],
   "zonas": [
     "Eixample",
     "Gràcia",

@@ -2,6 +2,11 @@
   "ciudad": "Cornellà de Llobregat",
   "ciudadCorta": "Cornellà",
   "intro": "Cornellà és cruïlla de l'A-2, la B-23 i la Ronda de Dalt: si et quedes aturat aquí, el trànsit no espera. Sortim amb el preu tancat i et traiem de la via.",
+  "detalle": [
+    "Cornellà és molt a prop de la nostra base de l'Hospitalet. Per això sortim de pressa tant al centre i a Almeda com als accessos de la B-23 i de l'A-2, on s'ajunten el trànsit d'entrada a Barcelona i el dels polígons del Baix Llobregat.",
+    "A la Ronda de Dalt i a la B-23 hi ha poc lloc per aturar-se: si et quedes sense motor, continua amb la inèrcia fins al voral o la sortida més propera, encén els llums d'emergència i espera darrere la barrera. Quan ens truquis, digues-nos el sentit i l'última sortida.",
+    "Si el teu taller és a Sant Joan Despí, Esplugues, Sant Boi o Barcelona, et portem el cotxe directament, amb el preu tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Almeda",

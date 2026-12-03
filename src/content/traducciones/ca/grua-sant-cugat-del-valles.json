@@ -2,6 +2,11 @@
   "ciudad": "Sant Cugat del Vallès",
   "ciudadCorta": "Sant Cugat",
   "intro": "Entre l'AP-7, la C-16 i els Túnels de Vallvidrera, Sant Cugat rep molt trànsit d'entrada i sortida de Barcelona. Arribem a urbanitzacions i polígons amb preu tancat.",
+  "detalle": [
+    "Sant Cugat és a pocs minuts de la nostra base de Terrassa. Arribem al centre, a Mira-sol, Valldoreix, la Floresta i les Planes, i als polígons de la ciutat. Molts serveis són a l'AP-7 i a la C-16, l'entrada i sortida de Barcelona pels Túnels de Vallvidrera.",
+    "A les urbanitzacions del parc de Collserola, molts carrers són estrets i amb pujada. Digues-nos el carrer exacte o comparteix la teva ubicació per WhatsApp, i si el cotxe és en pendent.",
+    "Et portem el cotxe al taller que triïs a Sant Cugat, Rubí, Terrassa o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Mira-sol",

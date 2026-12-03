@@ -2,6 +2,11 @@
   "ciudad": "Martorell",
   "ciudadCorta": "Martorell",
   "intro": "Martorell és la cruïlla de l'A-2, l'AP-7 i la B-40, amb molt camió i trànsit de polígon. Tenim grua a Abrera, a pocs quilòmetres: et donem el preu tancat quan truques i sortim cap a tu.",
+  "detalle": [
+    "Martorell és a pocs quilòmetres de la nostra base d'Abrera. És un dels nusos amb més trànsit pesant de Catalunya: s'hi creuen l'A-2, l'AP-7 i la B-40, i hi ha grans polígons industrials amb molts camions i furgonetes.",
+    "Als polígons, moltes naus s'assemblen. Digues-nos el nom del polígon, el carrer i el número, o comparteix la teva ubicació per WhatsApp. Si és un vehicle d'empresa, et donem factura amb les dades de l'empresa.",
+    "Et portem el cotxe al taller que triïs a Martorell, Sant Andreu de la Barca, Castellbisbal o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Martorell",
     "Sant Andreu de la Barca",

@@ -2,6 +2,11 @@
   "ciudad": "Gavà",
   "ciudadCorta": "Gavà",
   "intro": "De Gavà Mar al centre, les avaries solen arribar a la C-32 i als accessos a la platja. Sortim des del Baix Llobregat amb el preu tancat abans de sortir.",
+  "detalle": [
+    "Gavà és al costat de la nostra base de Viladecans. Arribem en poc temps al centre, a Gavà Mar i als barris de muntanya, i a la C-32 i la C-245, les dues vies per on entra i surt gairebé tot el trànsit de la ciutat.",
+    "A Gavà Mar, a l'estiu, els aparcaments de platja s'omplen. Si el cotxe no arrenca allà, comparteix la teva ubicació per WhatsApp i digues-nos a quina fila o a prop de quin xiringuito és: et trobem a la primera.",
+    "Et portem el cotxe al taller que triïs, a Gavà, Viladecans, Castelldefels o Barcelona, o a casa teva, amb el preu tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Gavà Mar",

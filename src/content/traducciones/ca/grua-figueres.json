@@ -2,6 +2,11 @@
   "ciudad": "Figueres",
   "ciudadCorta": "Figueres",
   "intro": "Figueres és l'última gran parada abans de la frontera: molt trànsit de pas per l'AP-7 i l'N-II. Recollim cotxes de viatge, amb matrícula espanyola o estrangera, amb preu tancat.",
+  "detalle": [
+    "Figueres és la capital de l'Alt Empordà i l'última ciutat gran abans de la frontera. Per l'AP-7 i la N-II hi passen molts cotxes de viatge, d'Espanya i de la resta d'Europa, i la C-260 porta a Roses, Empuriabrava i Cadaqués, amb molt de trànsit a l'estiu.",
+    "Si viatges i el cotxe se t'atura, et donem dos preus tancats: portar-lo a un taller de la zona o portar-lo fins a la teva ciutat. Així tries amb tots els números al davant. Si el cotxe és de lloguer, truca abans a l'empresa de lloguer per si té la seva pròpia assistència.",
+    "Si no parles castellà, escriu-nos per WhatsApp en el teu idioma: et responem i t'enviem la grua igualment."
+  ],
   "zonas": [
     "Centre",
     "Culubret",

@@ -2,6 +2,11 @@
   "ciudad": "Lleida",
   "ciudadCorta": "Lleida",
   "intro": "A Lleida treballem l'A-2, l'AP-2, l'A-22 i els camins de fruita del Segrià. Preu tancat per telèfon, amb assegurança o sense.",
+  "detalle": [
+    "A Lleida treballem el nucli urbà i els grans eixos que passen per la ciutat: l'A-2 cap a Barcelona i Saragossa, l'AP-2, l'A-22 cap a Osca i la C-13 cap al Pirineu. Al Segrià hi ha molts camins agrícoles entre finques de fruita.",
+    "A les finques i els camins rurals, digues-nos el camí i un punt de referència, o comparteix la teva ubicació per WhatsApp: moltes finques no tenen adreça. Si és un tractor o maquinària agrícola, digues-nos el model i el pes per portar la grua adequada i donar-te el preu tancat.",
+    "A l'hivern, amb la boira, la visibilitat pot baixar a pocs metres a l'A-2 i a la N-240. Si t'atures, surt del cotxe, posa't darrere la tanca i truca'ns des d'allà."
+  ],
   "zonas": [
     "Centre Històric",
     "Cappont",

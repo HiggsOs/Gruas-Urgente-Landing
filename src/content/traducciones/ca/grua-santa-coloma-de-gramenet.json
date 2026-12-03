@@ -2,6 +2,11 @@
   "ciudad": "Santa Coloma de Gramenet",
   "ciudadCorta": "Santa Coloma",
   "intro": "Santa Coloma té carrers estrets i amb pendent, i la Ronda de Dalt passa just al costat. Venim amb la grua adequada al carrer on siguis i amb el preu tancat.",
+  "detalle": [
+    "Santa Coloma és enganxada a la nostra base de Badalona. Arribem al centre i a barris amb pujada com Singuerlín, Can Franquesa o el Fondo, i als accessos de la Ronda de Dalt al costat del riu Besòs.",
+    "Molts carrers són estrets i empinats, amb cotxes aparcats als dos costats. Abans de trucar, mira si el carrer fa pendent i si hi cap un camió: així portem la grua adequada i no perdem temps.",
+    "Et portem el cotxe al taller que triïs a Santa Coloma, Badalona o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Fondo",

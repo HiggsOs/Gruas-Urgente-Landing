@@ -2,6 +2,11 @@
   "ciudad": "Reus",
   "ciudadCorta": "Reus",
   "intro": "Reus mou trànsit cap a l'aeroport, la costa i l'interior per la T-11, la C-14 i l'N-420. Si el cotxe se t'atura, et donem preu i hora d'arribada en la mateixa trucada.",
+  "detalle": [
+    "Reus és la capital del Baix Camp. Treballem el nucli urbà i els polígons de la ciutat, i els eixos que surten cap a la costa i l'interior: la T-11 cap a Tarragona, la C-14 cap a Montblanc i la N-420 cap a Falset.",
+    "A l'estiu, molt de trànsit va cap a Salou i Cambrils. Si el cotxe se t'atura camí de l'aeroport de Reus, digues-nos l'hora del vol i et donem el preu per portar-lo a un taller o deixar-lo en un aparcament.",
+    "Portem cotxes des de Reus a qualsevol taller del Camp de Tarragona o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Mas Pellicer",

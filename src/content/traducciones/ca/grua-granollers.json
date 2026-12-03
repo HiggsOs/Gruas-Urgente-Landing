@@ -2,6 +2,11 @@
   "ciudad": "Granollers",
   "ciudadCorta": "Granollers",
   "intro": "Granollers és el nus del Vallès Oriental: AP-7, C-17 i C-60 es creuen a pocs minuts. Si el cotxe se t'atura, et donem el preu per telèfon i sortim.",
+  "detalle": [
+    "Granollers és el centre del Vallès Oriental. Molts serveis són a l'AP-7, la C-17 i la C-60, i als polígons del Congost i dels voltants, amb molt de trànsit de furgonetes de repartiment i camions.",
+    "Amb curses al Circuit de Barcelona-Catalunya, a Montmeló, els accessos es col·lapsen. Si et quedes aturat aquells dies, digues-nos la carretera, el sentit i el punt quilomètric, i et donem un temps d'arribada realista.",
+    "Et portem el cotxe al taller que triïs a Granollers, les Franqueses, Canovelles, la Garriga o Mollet, o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Congost",

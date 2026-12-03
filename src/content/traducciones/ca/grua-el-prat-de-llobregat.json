@@ -2,6 +2,11 @@
   "ciudad": "El Prat de Llobregat",
   "ciudadCorta": "el Prat",
   "intro": "Al Prat les avaries es concentren als accessos a l'aeroport, la C-31 i la C-32. Tenim grua al Baix Llobregat: et donem el preu tancat quan truques i sortim cap a tu.",
+  "detalle": [
+    "El Prat és entre les nostres bases de l'Hospitalet i Viladecans, així que hi arribem per la Ronda Litoral o per la C-31 i la C-32. Recollim cotxes al nucli urbà, als polígons a tocar de la Zona Franca, a la platja i a l'entorn de l'aeroport.",
+    "A l'aeroport, les terminals T1 i T2 tenen accessos i aparcaments diferents. Abans de trucar, mira la terminal, l'aparcament i la planta. Si tens un vol, digues-nos-ho: t'ajudem a decidir si deixem el cotxe en un taller o a casa teva perquè no perdis l'avió.",
+    "Si vas llogar el cotxe, truca abans a l'empresa de lloguer: potser té la seva pròpia assistència. Si triga o no et contesta, et donem preu tancat i factura per reclamar-ho després."
+  ],
   "zonas": [
     "Centre",
     "Sant Cosme",

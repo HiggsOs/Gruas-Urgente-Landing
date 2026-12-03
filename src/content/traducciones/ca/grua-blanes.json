@@ -2,6 +2,11 @@
   "ciudad": "Blanes i Costa Brava sud",
   "ciudadCorta": "Blanes",
   "intro": "Tenim grua a Blanes. A Blanes, Lloret i Tossa l'estiu multiplica les avaries: calor, embussos i aparcaments plens. Arribem a la costa amb preu tancat i et traiem de la carretera.",
+  "detalle": [
+    "La nostra base de Blanes és a la porta de la Costa Brava, entre la desembocadura de la Tordera i Lloret. Des d'aquí arribem a Lloret de Mar i Tossa per la GI-682, a Malgrat, Palafolls i Pineda per la N-II, i a la C-32 i l'AP-7 cap a l'interior.",
+    "A l'estiu la costa s'omple i moltes avaries són de cotxes carregats per a les vacances: escalfaments als embussos, bateries que no arrenquen després de dies al sol, punxades als aparcaments de platja. Si ets de vacances i el cotxe no és d'aquí, te'l portem a un taller de la zona o a la teva ciutat, amb el preu de les dues opcions abans de sortir.",
+    "Si no parles castellà, escriu-nos per WhatsApp en el teu idioma: et responem i t'enviem la grua igualment."
+  ],
   "zonas": [
     "Blanes",
     "Lloret de Mar",

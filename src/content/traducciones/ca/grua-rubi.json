@@ -2,6 +2,11 @@
   "ciudad": "Rubí",
   "ciudadCorta": "Rubí",
   "intro": "Rubí és entre l'AP-7 i la B-30, a pocs minuts de Terrassa, on tenim grua. Et donem el preu tancat quan truques i sortim cap a tu.",
+  "detalle": [
+    "Rubí és a pocs minuts de la nostra base de Terrassa. Arribem al centre i als barris, a les urbanitzacions de Can Rosés, les Torres i el Pinar, i als polígons de la ciutat, amb molt de moviment de furgonetes i camions.",
+    "A les urbanitzacions molts carrers tenen noms semblants i poques referències. Comparteix la teva ubicació per WhatsApp amb el botó d'aquesta pàgina i et trobem a la primera. Si el cotxe és en una pujada, digues-nos-ho quan truquis.",
+    "Et portem el cotxe al taller que triïs a Rubí, Terrassa, Sabadell o Sant Cugat, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Ca n'Oriol",

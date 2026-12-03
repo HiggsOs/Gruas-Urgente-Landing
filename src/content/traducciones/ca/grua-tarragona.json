@@ -2,6 +2,11 @@
   "ciudad": "Tarragona",
   "ciudadCorta": "Tarragona",
   "intro": "Tarragona combina nucli urbà, polígon químic i grans eixos com l'AP-7 i l'A-7. Recollim cotxes, motos i furgonetes amb preu tancat, també sense assegurança.",
+  "detalle": [
+    "A Tarragona treballem el nucli urbà, de la Part Alta al Serrallo, els polígons industrials de l'entorn del port i del Francolí, i els grans eixos: l'AP-7, l'A-7 i la N-340 per la costa, i l'A-27 cap a Valls i Montblanc.",
+    "A l'estiu, molt de trànsit va cap a Salou, Cambrils i la Costa Daurada. Si ets de vacances i el cotxe s'atura, et donem dos preus tancats: portar-lo a un taller de la zona o portar-lo a la teva ciutat.",
+    "Si no parles castellà, escriu-nos per WhatsApp en el teu idioma: et responem i t'enviem la grua igualment."
+  ],
   "zonas": [
     "Part Alta",
     "Eixample",

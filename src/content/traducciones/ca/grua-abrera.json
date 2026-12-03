@@ -2,6 +2,11 @@
   "ciudad": "Abrera i Esparreguera",
   "ciudadCorta": "Abrera",
   "intro": "Tenim grua a Abrera. Des d'aquí cobrim Esparreguera, Olesa i la pujada a Montserrat per la C-55, amb el preu tancat per telèfon abans de sortir.",
+  "detalle": [
+    "La nostra base d'Abrera és al costat de l'A-2, a pocs minuts d'Esparreguera, Olesa de Montserrat, Martorell i Sant Esteve Sesrovires. Des d'aquí també cobrim l'A-2 cap al Bruc i Igualada, una pujada llarga en què, a l'estiu, convé vigilar la temperatura del motor.",
+    "Montserrat rep molts visitants els caps de setmana. Si el cotxe se t'atura a les carreteres de pujada o als aparcaments de la muntanya, digues-nos on ets exactament: als revolts busquem amb tu un punt segur per carregar-lo sense tallar el pas.",
+    "Te'l portem al taller que triïs a Abrera, Esparreguera o Martorell, a casa teva a Barcelona o a una altra província. Sempre amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Abrera",
     "Esparreguera",

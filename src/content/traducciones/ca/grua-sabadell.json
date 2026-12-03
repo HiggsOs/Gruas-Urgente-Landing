@@ -2,6 +2,11 @@
   "ciudad": "Sabadell",
   "ciudadCorta": "Sabadell",
   "intro": "Sabadell concentra molt trànsit a la Ronda Oest, la C-58 i els polígons del sud. Si et quedes aturat, et diem per telèfon quant costa i quan arribem.",
+  "detalle": [
+    "Sabadell és a pocs minuts de la nostra base de Terrassa per la C-58. Arribem al centre, a barris com la Creu Alta, Gràcia, Can Rull o Torre-romeu, i als polígons del sud i de l'oest, amb molt de trànsit d'empreses.",
+    "La C-58 entre Sabadell i Barcelona té molt de trànsit a les hores punta i poc voral en alguns trams. Si t'atures, surt per la dreta i espera darrere la barrera. Digues-nos el sentit i l'última sortida que has passat.",
+    "Et portem el cotxe al taller que triïs a Sabadell, Terrassa, Barberà o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "La Creu Alta",

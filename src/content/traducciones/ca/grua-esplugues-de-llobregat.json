@@ -2,6 +2,11 @@
   "ciudad": "Esplugues de Llobregat",
   "ciudadCorta": "Esplugues",
   "intro": "Esplugues és tocant a la Ronda de Dalt i a la B-23, al final de la Diagonal. Tenim grua a l'Hospitalet, al costat: et donem el preu tancat quan truques i sortim cap a tu.",
+  "detalle": [
+    "Esplugues és enganxada a la nostra base de l'Hospitalet. Arribem al centre, a Can Vidalet, la Plana i Finestrelles, i als accessos de la Ronda de Dalt i la B-23, on s'aturen molts cotxes a les hores d'entrada i sortida de Barcelona.",
+    "A l'entorn de la Diagonal i dels hospitals de la zona hi ha molt trànsit i poc lloc per carregar. Digues-nos el carrer i el número més proper, o comparteix la teva ubicació per WhatsApp, i busquem amb tu un punt de càrrega que no talli el pas.",
+    "Et portem el cotxe al taller que triïs, a Esplugues, Cornellà, l'Hospitalet o Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Can Vidalet",

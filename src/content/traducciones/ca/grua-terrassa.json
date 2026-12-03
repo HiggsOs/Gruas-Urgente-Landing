@@ -2,6 +2,11 @@
   "ciudad": "Terrassa",
   "ciudadCorta": "Terrassa",
   "intro": "Tenim grua a Terrassa. A Terrassa moltes avaries passen a la C-58, a la B-40 o als polígons industrials dels afores. Atenem cotxes, motos i furgonetes de repartiment amb preu tancat abans de sortir.",
+  "detalle": [
+    "Terrassa és una de les nostres bases. Des d'aquí sortim a tota la ciutat, de Ca n'Aurell i Can Palet a Sant Pere, les Fonts i Torre-sana, i a la resta del Vallès Occidental: Sabadell, Rubí, Sant Cugat, Matadepera i Viladecavalls.",
+    "Molts serveis són a la C-58 cap a Sabadell i Barcelona, a la C-16 cap a Manresa i a la B-40. Als polígons dels afores treballem amb furgonetes de repartiment i vehicles d'empresa: digues-nos el model i si va carregada.",
+    "Et portem el cotxe al taller que triïs al Vallès o a Barcelona, amb el preu del trajecte complet tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Ca n'Aurell",

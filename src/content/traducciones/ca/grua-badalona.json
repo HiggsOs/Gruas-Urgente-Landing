@@ -2,6 +2,11 @@
   "ciudad": "Badalona",
   "ciudadCorta": "Badalona",
   "intro": "Tenim grua a Badalona. Badalona té dues cares per a una grua: el front litoral amb la C-31 i les pujades de Llefià, la Salut i Montigalà. Arribem a totes dues i et donem el preu tancat abans de sortir.",
+  "detalle": [
+    "La nostra base de Badalona ens deixa a prop de tot el Barcelonès Nord: Santa Coloma de Gramenet, Sant Adrià de Besòs i Montgat, i l'entrada al Maresme per la C-31 i la C-32. És la grua que surt quan t'atures a la Ronda de Dalt en sentit Besòs.",
+    "A la part baixa, a tocar del mar, les avaries solen passar a la C-31 i als accessos al port esportiu. A la part alta, a Llefià, la Salut, Montigalà o Bufalà, els carrers són empinats i estrets: si ens dius el pendent i si hi ha cotxes aparcats als dos costats, portem la grua que hi cap.",
+    "Als polígons de les Guixeres i de l'entorn de la C-31 hi ha moltes furgonetes de repartiment. Si és la teva, digues-nos el model i si va carregada i et donem el preu tancat abans de sortir."
+  ],
   "zonas": [
     "Centre",
     "Llefià",
