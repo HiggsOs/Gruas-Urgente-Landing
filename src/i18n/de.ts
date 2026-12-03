@@ -133,7 +133,8 @@ export const de: Textos = {
     tituloServicio: 'Wo wir Sie abholen',
     carreteras: 'Straßen und Zufahrten',
     zonas: 'Gebiete',
-    otrasCiudades: 'Abschleppdienst in anderen Städten',
+    otrasCiudades: 'Abschleppdienst in Städten in der Nähe',
+    todasCiudades: (n) => `Alle ${n} Städte ansehen`,
     eligeComunidad: 'Wählen Sie eine Region, um ihre Städte zu sehen.',
   },
 

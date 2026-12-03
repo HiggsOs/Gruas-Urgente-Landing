@@ -137,7 +137,8 @@ export const fr: Textos = {
     tituloServicio: 'Où nous intervenons',
     carreteras: 'Routes et accès',
     zonas: 'Quartiers',
-    otrasCiudades: "Dépanneuse dans d'autres villes",
+    otrasCiudades: 'Dépanneuse dans les villes proches',
+    todasCiudades: (n) => `Voir les ${n} villes`,
     eligeComunidad: 'Choisissez une région pour voir ses villes.',
   },
 
