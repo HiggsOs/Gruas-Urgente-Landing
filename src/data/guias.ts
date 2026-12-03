@@ -2,6 +2,7 @@
 export const GUIAS = [
   { path: '/precio-grua/', texto: 'Precio de la grúa' },
   { path: '/grua-sin-seguro/', texto: 'Grúa sin seguro' },
+  { path: '/averia-en-carretera/', texto: 'Qué hacer si te quedas tirado' },
 ];
 
 /** Páginas de servicio para toda España, por id de servicio de la landing. */

@@ -1,0 +1,143 @@
+---
+/**
+ * Guía: qué hacer si te quedas tirado en la carretera. Búsquedas «qué hacer si te quedas
+ * tirado en la carretera», «avería en autopista qué hacer», «coche parado en el arcén»,
+ * «baliza V-16». Normas generales de tráfico en España (DGT) a fecha 2026-12; el resto,
+ * datos confirmados del servicio (precio desde 100 €, 24 h, pago, sin seguro).
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { PAGO } from '../config/site';
+
+const path = '/averia-en-carretera/';
+const faqs = [
+  {
+    q: '¿Es obligatoria la baliza V-16?',
+    a: 'Sí. Desde el 1 de enero de 2026, la señal obligatoria para un vehículo inmovilizado en la vía es la baliza V-16 conectada, que avisa a la DGT de tu posición. Se pone en el techo sin salir a la calzada, por eso sustituye a los triángulos.',
+  },
+  {
+    q: '¿Me quedo dentro del coche o salgo?',
+    a: 'En autopista, autovía o carretera con tráfico rápido, lo más seguro es salir por el lado contrario al tráfico, con el chaleco puesto, y esperar detrás del guardarraíl o lejos de la calzada. Dentro del coche estás expuesto si otro vehículo lo golpea.',
+  },
+  {
+    q: '¿Qué hago si no tengo seguro o el seguro tarda?',
+    a: `Puedes llamar a una grúa privada. Con nosotros no hace falta seguro: te damos el precio cerrado antes de salir y pagas al terminar, con ${PAGO.formas}. Te damos factura por si quieres reclamarla a tu aseguradora.`,
+  },
+  {
+    q: '¿Puedo remolcar el coche con otro coche y una cuerda?',
+    a: 'No es buena idea. La norma general es que un vehículo averiado lo lleve una grúa, y remolcarlo con otro coche es peligroso, sobre todo en autopista y autovía.',
+  },
+  {
+    q: '¿Cuánto cuesta la grúa si me quedo tirado?',
+    a: 'Desde 100 € en un trayecto corto dentro de la misma ciudad. En carretera depende de la distancia hasta el taller y de la hora: te damos el precio total cerrado al llamar, con el recargo de noche o festivo incluido.',
+  },
+  {
+    q: '¿Y si no hablo castellano?',
+    a: 'Escríbenos por WhatsApp en tu idioma y mándanos tu ubicación. Por teléfono atendemos en castellano.',
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Qué hacer si te quedas tirado en carretera', servicio: 'Grúa urgente 24 h en carretera', precioDesde: 100, faqs });
+---
+
+<Guia
+  title="Qué hacer si te quedas tirado en carretera | Grúas Urgente"
+  description="Te has quedado tirado en la carretera: qué hacer, cómo usar la baliza V-16, dónde esperar y cómo pedir la grúa. Grúa 24 h desde 100 €, sin seguro."
+  path={path}
+  jsonLd={ld}
+  migas="Avería en carretera"
+  h1={'Qué hacer si te quedas <span class="text-ambar">tirado en la carretera</span>'}
+  entradilla="Lo primero es salir de la calzada y ponerte a salvo; el coche va después. Estos son los pasos en orden, lo que tienes que decir al pedir la grúa y lo que no debes hacer."
+  placas={['Paso a paso', 'Baliza V-16', 'Grúa 24 h']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, me he quedado tirado en la carretera y necesito una grúa."
+>
+  <h2>Los 6 pasos, en orden</h2>
+  <ol>
+    <li>
+      <strong>Sal de la calzada si el coche aún se mueve.</strong> Llévalo al arcén, a una salida, a un área de servicio o a un ensanche. Si notas
+      que pierde fuerza, no esperes a que se pare del todo: busca sitio en cuanto puedas. Evita detenerte en curvas, cambios de rasante, puentes o
+      túneles.
+    </li>
+    <li><strong>Enciende las luces de emergencia.</strong> De noche o con poca visibilidad, deja también las luces de posición.</li>
+    <li>
+      <strong>Ponte el chaleco reflectante antes de salir del coche.</strong> Tenlo a mano en el habitáculo, no en el maletero. Que se lo pongan
+      también los acompañantes.
+    </li>
+    <li>
+      <strong>Coloca la baliza V-16 en el techo.</strong> Desde 2026 es la señal obligatoria y se pone sin salir a la calzada. Los triángulos ya no son
+      obligatorios: no camines por la carretera para colocarlos.
+    </li>
+    <li>
+      <strong>Sal por el lado contrario al tráfico y aléjate del coche.</strong> Espera detrás del guardarraíl o fuera de la vía, con los
+      acompañantes. Los niños y las mascotas salen también por ese lado.
+    </li>
+    <li>
+      <strong>Pide ayuda.</strong> Si hay heridos o el coche bloquea un carril, llama primero al <strong>112</strong>. Para la grúa, llama al número de
+      asistencia de tu seguro o a una grúa privada, como nosotros.
+    </li>
+  </ol>
+
+  <h2>Qué decir al pedir la grúa</h2>
+  <p>Con estos datos la grúa llega antes y te damos el precio exacto en la misma llamada:</p>
+  <ul>
+    <li>
+      <strong>Dónde estás:</strong> la carretera, el sentido (hacia qué ciudad vas) y el punto kilométrico, que está en los postes junto al arcén. Si
+      no lo ves, la última salida o el área de servicio que has pasado. Por WhatsApp puedes enviarnos tu ubicación con un toque.
+    </li>
+    <li><strong>Qué vehículo es:</strong> coche, moto, furgoneta, autocaravana o eléctrico, y el modelo si es grande o pesado.</li>
+    <li><strong>Qué le pasa:</strong> no arranca, pinchazo, humo o temperatura alta, ruido extraño, accidente.</li>
+    <li><strong>Adónde lo llevamos:</strong> tu taller, tu casa u otra dirección.</li>
+    <li><strong>Cuántas personas sois</strong>, por si alguien tiene que viajar en la grúa.</li>
+  </ul>
+
+  <h2>Lo que no debes hacer</h2>
+  <ul>
+    <li><strong>Quedarte dentro del coche</strong> en autopista o autovía: si otro vehículo lo golpea, estás dentro.</li>
+    <li><strong>Cruzar la calzada a pie</strong>, ni para colocar señales ni para pedir ayuda.</li>
+    <li><strong>Intentar reparar en el lado del tráfico</strong>, por ejemplo cambiar una rueda que da a la calzada. Espera a la grúa.</li>
+    <li><strong>Remolcarlo con otro coche y una cuerda.</strong> Es peligroso y la norma general es que lo lleve una grúa.</li>
+    <li><strong>Insistir con el arranque</strong> si el motor gira y no arranca, o si ha salido humo: puedes empeorar la avería.</li>
+  </ul>
+
+  <h2>Casos especiales</h2>
+  <h3>En un túnel</h3>
+  <p>
+    Si puedes, sal del túnel antes de parar. Si no, apaga el motor, deja las llaves puestas, usa el poste SOS y sigue las indicaciones del personal
+    del túnel o de los paneles. Cuando te saquen del túnel, llámanos y te recogemos a la salida.
+  </p>
+  <h3>Con niños o mascotas</h3>
+  <p>
+    Sácalos por el lado contrario al tráfico y espera con ellos detrás del guardarraíl. Si hace mucho frío o calor, dínoslo al llamar: te damos un
+    tiempo de llegada realista para que decidas dónde esperar.
+  </p>
+  <h3>En moto</h3>
+  <p>
+    Apártala de la calzada si puedes moverla sin riesgo, ponte el chaleco y espera fuera de la vía. Llevamos la moto en plataforma, sujeta con
+    cinchas y calzo de rueda. Más información en <a href="/grua-moto/">grúa para moto</a>.
+  </p>
+  <h3>Coche eléctrico o híbrido</h3>
+  <p>
+    Si se queda sin batería o da un error, no lo remolques con las ruedas en el suelo: se carga entero en la plataforma, como piden los fabricantes.
+    Dinos el modelo al llamar.
+  </p>
+  <h3>Después de un accidente</h3>
+  <p>
+    Si hay heridos, llama al 112. Si no, haz fotos de los coches y de la vía, rellena con el otro conductor la declaración amistosa de accidente y
+    pide la grúa para llevar el coche al taller.
+  </p>
+  <h3>Si eres turista o el coche es de alquiler</h3>
+  <p>
+    Si el coche es de alquiler, llama primero a la empresa de alquiler, que puede tener su propia asistencia. Si tarda o no contesta, podemos ir
+    nosotros: te damos factura para reclamarla después. Escríbenos por WhatsApp en tu idioma.
+  </p>
+
+  <h2>Si no tienes seguro o tarda demasiado</h2>
+  <p>
+    No hace falta seguro para pedir una grúa. Llámanos o escríbenos: te damos el <strong>precio cerrado antes de salir</strong>, desde 100 € en un
+    trayecto corto dentro de la ciudad, y pagas al terminar. Más detalles en <a href="/grua-sin-seguro/">grúa sin seguro</a> y en <a href="/precio-grua/">precio de la grúa</a>.
+  </p>
+  <p>
+    Atendemos las 24 horas, todos los días. En Cataluña salen nuestras grúas desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes; en el
+    resto de España, una grúa de nuestra red de colaboradores. Tienes todas las ciudades en la <a href="/">portada</a>.
+  </p>
+</Guia>
