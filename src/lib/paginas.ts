@@ -158,6 +158,8 @@ export function jsonLd(opts: {
   areas: string[];
   /** La página es de una comunidad (p. ej. Cataluña), no de un municipio. */
   region?: boolean;
+  /** Las áreas son regiones (isla, comarca), no municipios. */
+  areasRegion?: boolean;
   /** Página intermedia en las migas (p. ej. la comunidad). */
   padre?: { name: string; path: string };
   lang?: Lang;
@@ -170,7 +172,7 @@ export function jsonLd(opts: {
   const esPortada = opts.path === '/';
   const precioConfirmado = opts.pagina.precioConfirmado === true;
 
-  const [web, negocio] = nodosBase(opts.areas.map((a) => ({ '@type': 'City', name: a })));
+  const [web, negocio] = nodosBase(opts.areas.map((a) => ({ '@type': opts.areasRegion ? 'AdministrativeArea' : 'City', name: a })));
 
   const servicio: Record<string, unknown> = {
     '@context': 'https://schema.org',

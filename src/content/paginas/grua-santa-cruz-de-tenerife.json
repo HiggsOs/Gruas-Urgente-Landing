@@ -3,7 +3,7 @@
   "publicada": true,
   "tipo": "ciudad",
   "ciudad": "Santa Cruz de Tenerife",
-  "ciudadCorta": "Santa Cruz",
+  "ciudadCorta": "Santa Cruz de Tenerife",
   "provincia": "Santa Cruz de Tenerife",
   "comunidad": "Canarias",
   "geo": {
@@ -15,6 +15,11 @@
   "precioConfirmado": true,
   "valoresProvisionales": false,
   "intro": "En Santa Cruz salimos a la TF-1, la TF-5 y la subida a La Laguna. Te damos el precio cerrado antes de salir, con o sin seguro.",
+  "detalle": [
+    "Esta página es para Santa Cruz y su área metropolitana, con La Laguna. Si estás en el sur o en el norte de la isla, mira la página de Tenerife. Te atiende una grúa de nuestra red de colaboradores en la isla, con el precio cerrado que te damos nosotros.",
+    "Muchos servicios son en la TF-5 entre Santa Cruz y La Laguna, con mucho tráfico en hora punta, y en la TF-1 hacia el sur. En el puerto y en los polígonos, como El Mayorazgo, hay muchos vehículos de reparto: dinos el modelo y si va cargado.",
+    "Te llevamos el coche al taller que elijas en Santa Cruz o La Laguna, o al otro lado de la isla, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centro",
     "El Toscal",

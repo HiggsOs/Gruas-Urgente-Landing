@@ -21,6 +21,8 @@ const paginas = defineCollection({
     provincia: z.string(),
     comunidad: z.string(),
     geo: z.object({ lat: z.number(), lng: z.number() }),
+    /** La página es de una isla o comarca, no de un municipio (schema: AdministrativeArea). */
+    esRegion: z.boolean().default(false),
 
     /** Valores que define negocio por ciudad */
     minutos: z.number(),

@@ -15,6 +15,11 @@
   "precioConfirmado": true,
   "valoresProvisionales": false,
   "intro": "En Tenerife trabajamos el sur turístico, el norte y las carreteras de montaña. Precio cerrado por teléfono antes de salir.",
+  "detalle": [
+    "Esta página es para toda la isla. Si estás en Santa Cruz o en La Laguna, tienes una página propia de Santa Cruz de Tenerife. En el resto de la isla te atiende una grúa de nuestra red de colaboradores: en el sur, de Adeje y Los Cristianos a Granadilla y el aeropuerto Tenerife Sur por la TF-1; en el norte, del Puerto de la Cruz a Icod de los Vinos por la TF-5 y la TF-82.",
+    "En el sur, muchos servicios son de coches de alquiler y de turistas. Si el coche es de alquiler, llama primero a la empresa de alquiler, que puede tener su propia asistencia. Si tarda, te damos precio cerrado y factura para reclamarlo. Si no hablas castellano, escríbenos por WhatsApp en tu idioma.",
+    "En las carreteras de montaña, como las subidas al Teide, hay curvas, pendientes fuertes y poco arcén. Si el coche se calienta o notas los frenos cansados, para en un mirador o un ensanche y mándanos tu ubicación por WhatsApp: en muchos tramos no se ve el punto kilométrico."
+  ],
   "zonas": [
     "Adeje",
     "Arona",
@@ -47,5 +52,6 @@
       "a": "Llámanos con tu ubicación y te decimos el tiempo y el precio."
     }
   ],
-  "mensajeWhatsApp": "Hola, necesito una grúa en Tenerife."
+  "mensajeWhatsApp": "Hola, necesito una grúa en Tenerife.",
+  "esRegion": true
 }
