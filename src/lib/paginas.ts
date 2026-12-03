@@ -94,10 +94,11 @@ export function seo(
   // Minutos y precio en la descripción solo cuando negocio confirma cada uno.
   const cifras = t.seo.cifras(d.valoresProvisionales === false ? d.minutos : null, d.precioConfirmado ? d.precioDesde : null);
   // Coma y no «y»: algunas vías ya traen «y» dentro («N-II y A-2»).
-  const vias = d.vias?.length ? t.seo.tambienEn(d.vias.slice(0, 2)) : '';
-  const description =
-    d.seo?.description ??
-    recortar(t.seo.description({ servicio, ciudad: d.ciudadCorta, vias, cifras }), 155);
+  // Con dos vías, una o ninguna: la primera que quepa entera; si ninguna cabe, se recorta.
+  const candidatas = [2, 1, 0].map((n) =>
+    t.seo.description({ servicio, ciudad: d.ciudadCorta, vias: n && d.vias?.length ? t.seo.tambienEn(d.vias.slice(0, n)) : '', cifras }),
+  );
+  const description = d.seo?.description ?? candidatas.find((c) => c.length <= 155) ?? recortar(candidatas[0], 155);
   return { title, description };
 }
 
