@@ -266,3 +266,32 @@ export function jsonLdGuia(opts: {
   };
   return [web, negocio, servicio, migas, faq];
 }
+
+/** Datos estructurados de /quienes-somos/: AboutPage sobre el negocio + migas + FAQPage. */
+export function jsonLdQuienes(opts: { path: string; nombre: string; faqs: { q: string; a: string }[] }) {
+  const url = new URL(opts.path, SITE.url).href;
+  const [web, negocio] = nodosBase({ '@type': 'Country', name: 'España' });
+  const pagina = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url,
+    name: opts.nombre,
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': `${SITE.url}/#web` },
+    about: { '@id': `${SITE.url}/#negocio` },
+  };
+  const migas = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Inicio', item: `${SITE.url}/` },
+      { name: opts.nombre, item: url },
+    ].map((m, i) => ({ '@type': 'ListItem', position: i + 1, ...m })),
+  };
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: opts.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+  return [web, negocio, pagina, migas, faq];
+}

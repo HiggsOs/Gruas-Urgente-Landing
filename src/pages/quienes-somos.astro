@@ -1,0 +1,131 @@
+---
+/**
+ * Quiénes somos: empresa, cómo trabajamos, dónde (bases en Cataluña y colaboradores en
+ * el resto de España), servicios reales y datos de la empresa. Solo datos confirmados;
+ * sin año de fundación, flota ni equipo hasta que negocio los facilite.
+ */
+import { Picture } from 'astro:assets';
+import Guia from '../layouts/Guia.astro';
+import { jsonLdQuienes } from '../lib/paginas';
+import { LEGAL, PAGO, PHONE, WHATSAPP, telHref } from '../config/site';
+import resenas from '../data/resenas.json';
+import fotoDeportivo from '../assets/fotos/grua-traslado-deportivo.webp';
+import fotoFurgoCarga from '../assets/fotos/grua-furgoneta-carga.webp';
+import fotoMonovolumen from '../assets/fotos/grua-monovolumen-remolque.webp';
+import fotoAutocaravana from '../assets/fotos/grua-autocaravana.webp';
+
+const path = '/quienes-somos/';
+const faqs = [
+  {
+    q: '¿Las grúas son vuestras?',
+    a: "En Cataluña, sí: salen de nuestras bases en Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. En el resto de España te atiende una grúa de nuestra red de colaboradores.",
+  },
+  {
+    q: 'Si viene un colaborador, ¿a quién pago y qué precio?',
+    a: 'Tú tratas con nosotros: te damos el precio cerrado al llamar y es el que pagas, aunque el servicio lo haga un colaborador.',
+  },
+  {
+    q: '¿En qué idiomas atendéis?',
+    a: 'Por teléfono, en castellano. Por WhatsApp puedes escribirnos en tu idioma.',
+  },
+  {
+    q: '¿Tenéis oficina de atención al público?',
+    a: 'No. Somos un servicio de asistencia: vamos nosotros a donde está el vehículo. Nos contactas por teléfono o WhatsApp las 24 horas.',
+  },
+];
+const ld = jsonLdQuienes({ path, nombre: 'Quiénes somos', faqs });
+const bases = [
+  { nombre: 'Terrassa', path: '/grua-terrassa/' },
+  { nombre: 'Abrera', path: '/grua-abrera/' },
+  { nombre: 'Badalona', path: '/grua-badalona/' },
+  { nombre: "L'Hospitalet de Llobregat", path: '/grua-hospitalet-de-llobregat/' },
+  { nombre: 'Viladecans', path: '/grua-viladecans/' },
+  { nombre: 'Blanes', path: '/grua-blanes/' },
+];
+const fotos = [
+  { foto: fotoDeportivo, alt: 'Deportivo descapotable cargado en grúa de plataforma', pie: 'Traslado de deportivo' },
+  { foto: fotoFurgoCarga, alt: 'Furgoneta pequeña cargada en grúa de plataforma', pie: 'Furgoneta averiada' },
+  { foto: fotoMonovolumen, alt: 'Monovolumen negro cargado en grúa con conos de seguridad', pie: 'Monovolumen al taller' },
+  { foto: fotoAutocaravana, alt: 'Autocaravana sobre grúa de plataforma', pie: 'Autocaravana' },
+];
+---
+
+<Guia
+  title="Quiénes somos: Grúas Urgente, grúa 24 h con precio cerrado"
+  description="Grúas Urgente es una marca de Autofix Mobility S.L.: grúas propias en Cataluña y red de colaboradores en el resto de España. 24 h, con precio cerrado."
+  path={path}
+  jsonLd={ld}
+  migas="Quiénes somos"
+  h1={'Quiénes somos: grúa 24&nbsp;h <span class="text-ambar">con precio cerrado</span>'}
+  entradilla="Grúas Urgente es el servicio de grúa y asistencia en carretera de Autofix Mobility S.L. Atendemos las 24 horas, con o sin seguro, y te decimos el precio total antes de salir."
+  placas={['24 h · 365 días', 'Bases en Cataluña', 'Toda España']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, necesito una grúa."
+>
+  <h2>Cómo trabajamos</h2>
+  <ul>
+    <li><strong>Precio cerrado antes de salir.</strong> Te lo damos por teléfono o WhatsApp y es el que pagas, sin suplementos al llegar.</li>
+    <li><strong>Tiempo de llegada honesto.</strong> Te damos un tiempo orientativo y, al llamar, el real según dónde estés y el tráfico.</li>
+    <li><strong>Con o sin seguro.</strong> No hace falta asistencia en carretera para pedirnos una grúa.</li>
+    <li><strong>Pago al terminar</strong>, con {PAGO.formas}, y factura a tu nombre o al de tu empresa.</li>
+    <li><strong>24 horas, 365 días</strong>, también de noche, en fin de semana y en festivo.</li>
+  </ul>
+
+  <h2>Dónde estamos</h2>
+  <p>Nuestras grúas salen de seis bases en Cataluña:</p>
+  <ul class="!list-none !pl-0 flex flex-wrap gap-x-5 gap-y-1" role="list">
+    {bases.map((b) => <li><a href={b.path} class="font-semibold text-autopista underline underline-offset-2">{b.nombre}</a></li>)}
+  </ul>
+  <p>
+    Cerca de ellas solemos llegar en unos 30–35 minutos. Tienes todas las ciudades de Cataluña en <a href="/grua-cataluna/">grúa en Cataluña</a>.
+  </p>
+  <p>
+    En el resto de España trabajamos con una <strong>red de grúas colaboradoras</strong>. Tú tratas con nosotros: te damos el precio cerrado y es el que
+    pagas, aunque el servicio lo haga un colaborador. El tiempo medio de llegada es de unos 45 minutos. Tienes todas las ciudades en la <a href="/">portada</a>.
+  </p>
+
+  <h2>Qué hacemos</h2>
+  <ul>
+    <li><strong>Remolque y traslado</strong> de coches por avería o accidente, al taller, a casa o adonde digas.</li>
+    <li><a href="/arranque-bateria/" class="font-semibold text-autopista underline underline-offset-2">Arranque de batería</a> y <a href="/cambio-rueda/" class="font-semibold text-autopista underline underline-offset-2">cambio de rueda</a> en el sitio.</li>
+    <li><a href="/grua-moto/" class="font-semibold text-autopista underline underline-offset-2">Grúa para moto</a> y <a href="/grua-furgoneta/" class="font-semibold text-autopista underline underline-offset-2">grúa para furgoneta</a>, cargada o vacía.</li>
+    <li><strong>Coches eléctricos e híbridos</strong>, en plataforma y sin arrastrar las ruedas.</li>
+    <li><strong>Tractores, maquinaria agrícola y maquinaria industrial</strong>: dinos modelo, peso y medidas y te damos el precio.</li>
+  </ul>
+
+  <h2>Algunos servicios realizados</h2>
+  <ul class="!mt-5 !list-none !pl-0 grid grid-cols-2 gap-3" role="list">
+    {
+      fotos.map((f) => (
+        <li class="!mt-0 !pl-0">
+          <figure>
+            <Picture src={f.foto} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[320, 640]} sizes="(min-width: 768px) 360px, 45vw" alt={f.alt} class="aspect-[4/3] w-full rounded-[4px] object-cover" loading="lazy" />
+            <figcaption class="mt-1.5 text-sm font-semibold text-arcen">{f.pie}</figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    resenas.perfilUrl && (
+      <p>
+        Lee lo que dicen nuestros clientes en las <a href={resenas.perfilUrl} rel="noopener" target="_blank">reseñas de Google</a>.
+      </p>
+    )
+  }
+
+  <h2>Cómo contactar</h2>
+  <ul>
+    <li><strong>Teléfono:</strong> <a href={telHref} class="font-semibold text-autopista underline underline-offset-2" data-call data-pos="quienes_texto">{PHONE.display}</a>, las 24 horas. Atendemos en castellano.</li>
+    <li><strong>WhatsApp:</strong> {WHATSAPP.display}. Puedes escribirnos en tu idioma y enviarnos tu ubicación.</li>
+  </ul>
+
+  <h2>Datos de la empresa</h2>
+  <ul>
+    <li><strong>Titular:</strong> {LEGAL.razonSocial}</li>
+    <li><strong>CIF:</strong> {LEGAL.cif}</li>
+    <li><strong>Domicilio social:</strong> {LEGAL.domicilio}</li>
+    <li><strong>Correo:</strong> {LEGAL.email}</li>
+  </ul>
+  <p>Más información en el <a href="/aviso-legal/">aviso legal</a>.</p>
+</Guia>

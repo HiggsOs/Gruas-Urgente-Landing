@@ -13,4 +13,4 @@ export const SERVICIOS_HUB = {
 } as const;
 
 /** Todo lo que va en el pie y en el sitemap. */
-export const PAGINAS_INFO = [...GUIAS, ...Object.values(SERVICIOS_HUB)];
+export const PAGINAS_INFO = [...GUIAS, ...Object.values(SERVICIOS_HUB), { path: '/quienes-somos/', texto: 'Quiénes somos' }];
