@@ -10,10 +10,10 @@
     "lat": 38.8794,
     "lng": -6.9707
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Badajoz salimos a la A-5, la N-432 y la frontera de Caya. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Casco Antiguo",

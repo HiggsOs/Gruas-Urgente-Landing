@@ -10,10 +10,10 @@
     "lat": 43.3183,
     "lng": -1.9812
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Donostia trabajamos la AP-8, la A-15 y las calles estrechas de la Parte Vieja. Te damos el precio cerrado antes de salir.",
   "zonas": [
     "Parte Vieja",

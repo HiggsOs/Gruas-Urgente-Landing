@@ -10,10 +10,10 @@
     "lat": 43.263,
     "lng": -2.935
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Bilbao las averías llegan desde la A-8, la Variante Sur y los túneles de acceso. Te damos el precio cerrado por teléfono y salimos hacia ti.",
   "zonas": [
     "Casco Viejo",

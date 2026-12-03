@@ -49,7 +49,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en L'Hospitalet.",
   "publicada": true
 }

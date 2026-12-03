@@ -13,7 +13,7 @@ export const de: Textos = {
   inicioAria: 'Grúas Urgente, Startseite',
 
   titulares: (m, p, c, ambar) => {
-    const g = (s: string) => (m == null ? `${s} ${ambar('24/7')} in ${c}` : `${s} in ${c} ${ambar(`in ${m} Min.`)}`);
+    const g = (s: string) => (m == null ? `${s} ${ambar('24/7')} in ${c}` : `${s} in ${c} ${ambar(`in ca. ${m} Min.`)}`);
     return {
       remolque: g('Abschleppdienst'),
       moto: g('Motorrad-Abschleppdienst'),
@@ -32,7 +32,7 @@ export const de: Textos = {
   precioCerrado: 'Festpreis',
   subtitulo: {
     fuerte: 'Ohne Versicherung, ohne Warten, Festpreis vor der Abfahrt.',
-    conTiempo: ' Schreiben Sie uns auf WhatsApp auf Deutsch: Wir antworten in Ihrer Sprache.',
+    conTiempo: ' Richtwert: Schreiben Sie uns auf WhatsApp auf Deutsch für genaue Zeit und Preis.',
     sinTiempo: ' Schreiben Sie uns auf WhatsApp auf Deutsch: Preis und Ankunftszeit erfahren Sie in Ihrer Sprache.',
   },
 

@@ -17,7 +17,7 @@ export const fr: Textos = {
   inicioAria: 'Grúas Urgente, accueil',
 
   titulares: (m, p, c, ambar) => {
-    const g = (s: string) => (m == null ? `${s} ${ambar('24h/24')} ${a(c)}` : `${s} ${a(c)} ${ambar(`en ${m} min`)}`);
+    const g = (s: string) => (m == null ? `${s} ${ambar('24h/24')} ${a(c)}` : `${s} ${a(c)} ${ambar(`en ${m} min environ`)}`);
     return {
       remolque: g('Dépanneuse'),
       moto: g('Dépannage moto'),
@@ -36,7 +36,7 @@ export const fr: Textos = {
   precioCerrado: 'Prix fixe',
   subtitulo: {
     fuerte: "Sans assurance, sans attente, un prix fixe avant le départ.",
-    conTiempo: ' Écrivez-nous sur WhatsApp en français : nous répondons dans votre langue.',
+    conTiempo: " Délai indicatif : écrivez-nous sur WhatsApp en français pour l'heure exacte et le prix.",
     sinTiempo: " Écrivez-nous sur WhatsApp en français : nous vous donnons le prix et l'heure d'arrivée dans votre langue.",
   },
 

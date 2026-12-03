@@ -42,7 +42,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en El Prat.",
   "publicada": true
 }

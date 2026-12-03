@@ -10,10 +10,10 @@
     "lat": 42.3358,
     "lng": -7.8639
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Ourense salimos a la A-52, la AG-53 y los polígonos de San Cibrao y Barreiros. Te damos el precio cerrado antes de salir.",
   "zonas": [
     "Centro",

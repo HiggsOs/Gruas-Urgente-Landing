@@ -10,10 +10,10 @@
     "lat": 43.4623,
     "lng": -3.81
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Santander salimos a la S-10, la S-20, la A-67 y la zona del ferry. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centro",

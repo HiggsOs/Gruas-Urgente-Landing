@@ -134,7 +134,7 @@ const es: Textos = {
   inicioAria: 'Grúas Urgente, inicio',
 
   titulares: (m, p, c, ambar) => {
-    const en = (s: string) => (m == null ? `${s} urgente ${ambar('24 h')} en ${c}` : `${s} en ${ambar(`${m} min`)} en ${c}`);
+    const en = (s: string) => (m == null ? `${s} urgente ${ambar('24 h')} en ${c}` : `${s} en ${c} en ${ambar(`unos ${m} min`)}`);
     return {
       remolque: en('Grúa'),
       moto: en('Grúa para moto'),
@@ -153,7 +153,7 @@ const es: Textos = {
   precioCerrado: 'Precio cerrado',
   subtitulo: {
     fuerte: 'Sin seguro, sin esperas, precio cerrado antes de salir.',
-    conTiempo: ' Te decimos cuánto cuesta por teléfono y no cambia.',
+    conTiempo: ' Tiempo orientativo: al llamar te damos el real y el precio cerrado, que no cambia.',
     sinTiempo: ' Te decimos el tiempo exacto al llamar, y el precio, que no cambia.',
   },
 
@@ -356,7 +356,7 @@ const ca: Textos = {
 
   titulares: (m, p, c, ambar) => {
     const ac = a(c);
-    const g = (s: string) => (m == null ? `${s} urgent ${ambar('24 h')} ${ac}` : `${s} en ${ambar(`${m} min`)} ${ac}`);
+    const g = (s: string) => (m == null ? `${s} urgent ${ambar('24 h')} ${ac}` : `${s} ${ac} en ${ambar(`uns ${m} min`)}`);
     return {
       remolque: g('Grua'),
       moto: g('Grua per a moto'),
@@ -375,7 +375,7 @@ const ca: Textos = {
   precioCerrado: 'Preu tancat',
   subtitulo: {
     fuerte: 'Sense assegurança, sense esperes, preu tancat abans de sortir.',
-    conTiempo: ' Et diem quant costa per telèfon i no canvia.',
+    conTiempo: ' Temps orientatiu: quan truques et donem el real i el preu tancat, que no canvia.',
     sinTiempo: " Et diem el temps exacte quan truques, i el preu, que no canvia.",
   },
 

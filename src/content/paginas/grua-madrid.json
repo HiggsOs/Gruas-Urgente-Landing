@@ -8,7 +8,7 @@
     "lat": 40.4168,
     "lng": -3.7038
   },
-  "minutos": 30,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "En Madrid la mayoría de las averías pasan en la M-30, la M-40 o en los accesos de las autovías radiales. Te decimos el precio cerrado por teléfono y salimos hacia ti.",
@@ -51,7 +51,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en Madrid.",
   "publicada": true
 }

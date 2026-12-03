@@ -10,10 +10,10 @@
     "lat": 36.5101,
     "lng": -4.8825
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Marbella trabajamos la A-7, la AP-7 y las urbanizaciones de la Milla de Oro y Nueva Andalucía. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centro",

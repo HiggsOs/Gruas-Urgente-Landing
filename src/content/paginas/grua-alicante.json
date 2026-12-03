@@ -8,7 +8,7 @@
     "lat": 38.3452,
     "lng": -0.481
   },
-  "minutos": 35,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Alicante reparte el tráfico entre la A-7, la A-70 y la N-332 de la costa. Recogemos tu coche en la ciudad, la playa o el polígono con precio cerrado.",
@@ -45,7 +45,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en Alicante.",
   "publicada": true
 }

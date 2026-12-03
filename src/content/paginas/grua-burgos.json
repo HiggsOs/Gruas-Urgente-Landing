@@ -10,10 +10,10 @@
     "lat": 42.3439,
     "lng": -3.6969
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Burgos trabajamos la A-1, la AP-1, la A-62 y el polígono de Villalonquéjar. Te damos el precio cerrado antes de salir.",
   "zonas": [
     "Centro",

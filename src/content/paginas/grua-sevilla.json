@@ -8,7 +8,7 @@
     "lat": 37.3891,
     "lng": -5.9845
   },
-  "minutos": 30,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "En Sevilla el calor del verano castiga baterías y motores, y la SE-30 concentra muchas averías. Te damos precio cerrado por teléfono y salimos hacia ti.",
@@ -47,7 +47,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en Sevilla.",
   "publicada": true
 }

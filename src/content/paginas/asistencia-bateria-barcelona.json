@@ -49,6 +49,6 @@
       "a": "Dinos el modelo: en muchos híbridos se puede arrancar la batería de 12 V; si no, lo trasladamos en plataforma."
     }
   ],
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "publicada": true
 }

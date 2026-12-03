@@ -10,10 +10,10 @@
     "lat": 39.9864,
     "lng": -0.0513
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Castellón salimos a la AP-7, la N-340, la CV-10 y el Grao. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centro",

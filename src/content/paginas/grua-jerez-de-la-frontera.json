@@ -10,10 +10,10 @@
     "lat": 36.6866,
     "lng": -6.1371
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Jerez salimos a la AP-4, la A-4 y los polígonos del Portal y el Parque Empresarial. Precio cerrado antes de salir.",
   "zonas": [
     "Centro",

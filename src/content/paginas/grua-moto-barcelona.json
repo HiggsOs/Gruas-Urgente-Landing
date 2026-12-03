@@ -50,6 +50,6 @@
       "a": "Te damos el precio cerrado al llamar, según dónde está la moto y adónde va."
     }
   ],
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "publicada": true
 }

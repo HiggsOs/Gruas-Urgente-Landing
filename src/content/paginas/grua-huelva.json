@@ -10,10 +10,10 @@
     "lat": 37.2614,
     "lng": -6.9447
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Huelva salimos a la A-49, la H-30 y las carreteras de playa. Te damos el precio cerrado antes de salir, con o sin seguro.",
   "zonas": [
     "Centro",

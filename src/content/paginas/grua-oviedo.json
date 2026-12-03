@@ -10,10 +10,10 @@
     "lat": 43.3614,
     "lng": -5.8494
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Oviedo salimos a la A-66, la A-63, la autopista Y y los barrios altos. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centro",

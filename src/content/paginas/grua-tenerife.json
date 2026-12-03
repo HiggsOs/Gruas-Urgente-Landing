@@ -10,10 +10,10 @@
     "lat": 28.2916,
     "lng": -16.6291
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Tenerife trabajamos el sur turístico, el norte y las carreteras de montaña. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Adeje",

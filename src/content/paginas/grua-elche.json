@@ -10,10 +10,10 @@
     "lat": 38.2669,
     "lng": -0.6983
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Elche trabajamos la A-7, la A-70, la N-340 y el Parque Empresarial. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centro",

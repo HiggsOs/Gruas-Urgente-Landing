@@ -10,10 +10,10 @@
     "lat": 37.8882,
     "lng": -4.7794
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Córdoba salimos a la A-4, la A-45 y los polígonos de Las Quemadas y Chinales. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centro",

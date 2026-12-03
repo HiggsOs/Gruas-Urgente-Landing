@@ -10,10 +10,10 @@
     "lat": 36.834,
     "lng": -2.4637
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Almería trabajamos la A-7, la A-92 y los caminos de invernaderos del Poniente. Te damos el precio cerrado por teléfono.",
   "zonas": [
     "Centro",

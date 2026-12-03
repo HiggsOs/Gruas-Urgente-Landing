@@ -10,10 +10,10 @@
     "lat": 40.9701,
     "lng": -5.6635
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Salamanca salimos a la A-62, la A-66, la A-50 y el centro histórico. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centro",

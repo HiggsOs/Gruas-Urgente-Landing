@@ -10,10 +10,10 @@
     "lat": 42.4627,
     "lng": -2.445
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Logroño trabajamos la AP-68, la LO-20 y los caminos de viñedo. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Casco Antiguo",

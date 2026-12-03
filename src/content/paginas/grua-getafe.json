@@ -8,7 +8,7 @@
     "lat": 40.3057,
     "lng": -3.7329
   },
-  "minutos": 30,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Getafe está rodeada por la A-4, la A-42, la M-45 y la M-50. Si te quedas parado en cualquiera de ellas o en un polígono, te damos el precio por teléfono y salimos.",
@@ -45,7 +45,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en Getafe.",
   "publicada": true
 }

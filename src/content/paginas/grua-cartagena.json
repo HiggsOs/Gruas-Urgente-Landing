@@ -10,10 +10,10 @@
     "lat": 37.6257,
     "lng": -0.9966
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Cartagena salimos al casco, al puerto y a la RM-12 hacia La Manga, donde el verano dispara las averías. Te damos el precio cerrado antes de salir.",
   "zonas": [
     "Casco Antiguo",

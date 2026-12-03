@@ -10,10 +10,10 @@
     "lat": 28.1235,
     "lng": -15.4363
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Las Palmas trabajamos la GC-1, la circunvalación y las cuestas de los barrios altos. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Vegueta",

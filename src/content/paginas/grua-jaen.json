@@ -10,10 +10,10 @@
     "lat": 37.7796,
     "lng": -3.7849
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Jaén salimos a la A-44, la A-316 y los caminos de olivar. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centro",

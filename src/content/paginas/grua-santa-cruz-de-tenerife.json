@@ -10,10 +10,10 @@
     "lat": 28.4636,
     "lng": -16.2518
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Santa Cruz salimos a la TF-1, la TF-5 y la subida a La Laguna. Te damos el precio cerrado antes de salir, con o sin seguro.",
   "zonas": [
     "Centro",

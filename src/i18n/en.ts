@@ -13,7 +13,7 @@ export const en: Textos = {
   inicioAria: 'Grúas Urgente, home',
 
   titulares: (m, p, c, ambar) => {
-    const g = (s: string) => (m == null ? `${s} ${ambar('24/7')} in ${c}` : `${s} in ${c} ${ambar(`in ${m} min`)}`);
+    const g = (s: string) => (m == null ? `${s} ${ambar('24/7')} in ${c}` : `${s} in ${c} ${ambar(`in about ${m} min`)}`);
     return {
       remolque: g('Emergency tow truck'),
       moto: g('Motorbike towing'),
@@ -32,7 +32,7 @@ export const en: Textos = {
   precioCerrado: 'Fixed price',
   subtitulo: {
     fuerte: 'No insurance needed, no waiting, a fixed price before we set off.',
-    conTiempo: ' Message us on WhatsApp in English: we reply in your language.',
+    conTiempo: ' Typical arrival time: message us on WhatsApp in English for the exact time and price.',
     sinTiempo: ' Message us on WhatsApp in English: we tell you the price and arrival time in your language.',
   },
 

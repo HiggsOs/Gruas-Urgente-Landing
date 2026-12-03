@@ -10,10 +10,10 @@
     "lat": 42.5987,
     "lng": -5.5671
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En León trabajamos la A-66, la AP-71 y las rondas LE-20 y LE-30. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centro",

@@ -8,7 +8,7 @@
     "lat": 40.4818,
     "lng": -3.364
   },
-  "minutos": 35,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Alcalá vive pegada a la A-2, el corredor del Henares con más tráfico de furgonetas y camiones. Recogemos coches y furgonetas con precio cerrado antes de salir.",
@@ -44,7 +44,7 @@
     }
   ],
   "tipo": "ciudad",
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "mensajeWhatsApp": "Hola, necesito una grúa en Alcalá.",
   "publicada": true
 }

@@ -10,10 +10,10 @@
     "lat": 39.5696,
     "lng": 2.6502
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Palma las averías llegan desde la Vía de Cintura, la autopista del aeropuerto y la Platja de Palma. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [
     "Centre",

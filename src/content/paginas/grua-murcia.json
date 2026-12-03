@@ -10,10 +10,10 @@
     "lat": 37.9922,
     "lng": -1.1307
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Murcia trabajamos la A-7, la A-30 y la huerta, donde los caminos estrechos complican la carga. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centro",

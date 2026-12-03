@@ -10,10 +10,10 @@
     "lat": 42.8125,
     "lng": -1.6458
   },
-  "minutos": 40,
+  "minutos": 45,
   "precioDesde": 100,
   "precioConfirmado": true,
-  "valoresProvisionales": true,
+  "valoresProvisionales": false,
   "intro": "En Pamplona trabajamos la Ronda (PA-30), la A-15, la AP-15 y el polígono de Landaben. Precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Casco Antiguo",
