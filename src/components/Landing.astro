@@ -18,7 +18,7 @@ import { TEXTOS, rutaEn, type Lang } from '../i18n/textos';
 import resenas from '../data/resenas.json';
 
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
-import { FOTO_HERO_ANCHOS, FOTOS_HERO_SERVICIO, fotoHeroDe } from '../config/fotoHero';
+import { anchosHero, FOTOS_HERO_SERVICIO, fotoHeroDe } from '../config/fotoHero';
 import fotoDeportivo from '../assets/fotos/grua-traslado-deportivo.webp';
 import fotoFurgoneta from '../assets/fotos/grua-furgoneta-plataforma-calle.jpg';
 import fotoFurgonetaAlterna from '../assets/fotos/grua-furgoneta-carretera.webp';
@@ -404,7 +404,7 @@ const anio = new Date().getFullYear();
           src={fotoHero}
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
-          widths={FOTO_HERO_ANCHOS}
+          widths={anchosHero(fotoHero)}
           sizes="100vw"
           alt={altHero}
           class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-(--encuadre)"

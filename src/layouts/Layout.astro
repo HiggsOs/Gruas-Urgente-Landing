@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { SITE, TRACKING } from '../config/site';
-import { FOTO_HERO_ANCHOS, fotoHeroDe } from '../config/fotoHero';
+import type { ImageMetadata } from 'astro';
+import { anchosHero, fotoHeroDe } from '../config/fotoHero';
 import { TEXTOS, type Lang } from '../i18n/textos';
 
 interface Props {
@@ -19,6 +20,8 @@ interface Props {
   precargarFotoHero?: boolean;
   /** Servicio de la landing: precarga su foto (moto, furgoneta…) en vez de la general. */
   servicioHero?: string;
+  /** Foto concreta que precargar (páginas de servicio nacionales). */
+  fotoHero?: ImageMetadata;
   /** Idioma de la página. */
   lang?: Lang;
   /**
@@ -28,12 +31,13 @@ interface Props {
   alternates?: { lang: Lang; path: string }[];
 }
 
-const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica', precargarFotoHero = false, servicioHero, lang = 'es', alternates = [] } = Astro.props;
+const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica', precargarFotoHero = false, servicioHero, fotoHero: fotoPrecarga, lang = 'es', alternates = [] } = Astro.props;
 const t = TEXTOS[lang];
 const xDefault = alternates.find((a) => a.lang === 'es');
 // Mismas variantes AVIF que el <Picture> del bloque principal (mismas URL): el navegador
 // empieza a bajarla con la primera línea del HTML, sin esperar a llegar al <img>.
-const fotoHero = precargarFotoHero ? await getImage({ src: fotoHeroDe(servicioHero), format: 'avif', widths: FOTO_HERO_ANCHOS }) : null;
+const fotoAPrecargar = fotoPrecarga ?? (precargarFotoHero ? fotoHeroDe(servicioHero) : null);
+const fotoHero = fotoAPrecargar ? await getImage({ src: fotoAPrecargar, format: 'avif', widths: anchosHero(fotoAPrecargar) }) : null;
 const canonical = new URL(path, SITE.url).href;
 const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 const gtmSrc = TRACKING.gtmId

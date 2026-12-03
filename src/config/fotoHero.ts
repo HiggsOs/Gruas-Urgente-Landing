@@ -25,3 +25,8 @@ export const FOTOS_HERO_SERVICIO: Record<string, { foto: ImageMetadata; encuadre
 export function fotoHeroDe(servicio?: string): ImageMetadata {
   return (servicio && FOTOS_HERO_SERVICIO[servicio]?.foto) || FOTO_HERO;
 }
+
+/** Anchos del srcset de una foto de bloque principal: nunca más que su original (sin ampliar). */
+export function anchosHero(foto: ImageMetadata): number[] {
+  return [...new Set([...FOTO_HERO_ANCHOS.filter((w) => w < foto.width), Math.min(foto.width, FOTO_HERO_ANCHOS.at(-1)!)])];
+}

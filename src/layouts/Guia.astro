@@ -15,6 +15,8 @@ import Icon from '../components/Icon.astro';
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
 import { PHONE, LEGAL, SITE, telHref } from '../config/site';
 import { PAGINAS_INFO } from '../data/guias';
+import GruaAnimada from '../components/GruaAnimada.astro';
+import { anchosHero } from '../config/fotoHero';
 
 interface Props {
   title: string;
@@ -32,14 +34,14 @@ interface Props {
   /** Páginas de ciudad a las que enlazar (servicios para toda España). */
   ciudades?: { titulo: string; texto?: string; grupos: { nombre: string; items: { path: string; nombre: string }[] }[] };
   /** Foto real del servicio junto al titular (moto en la grúa, furgoneta cargada…). */
-  foto?: { src: ImageMetadata; alt: string; pie: string; encuadre?: string };
+  foto?: { src: ImageMetadata; alt: string; encuadre?: string };
 }
 const { title, description, path, jsonLd, migas, h1, entradilla, placas, faqs, mensajeWhatsApp, ciudades, foto } = Astro.props;
 const anio = new Date().getFullYear();
 const otras = PAGINAS_INFO.filter((g) => g.path !== path);
 ---
 
-<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={jsonLd}>
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={jsonLd} fotoHero={foto?.src}>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-linea focus:p-3">Saltar al contenido</a>
 
   <header class="cabecera sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
@@ -57,18 +59,115 @@ const otras = PAGINAS_INFO.filter((g) => g.path !== path);
   </header>
 
   <main id="contenido">
-    <!-- Titular -->
-    <section class="sobre-asfalto bg-asfalto text-linea">
-      <div class="mx-auto max-w-6xl px-4 pt-6 pb-10 md:px-6 md:pt-8 md:pb-14">
-        <nav aria-label="Migas" class="text-sm text-niebla-osc">
-          <ol class="flex flex-wrap items-center gap-1.5">
-            <li><a href="/" class="text-niebla-osc underline-offset-2 hover:text-linea">Inicio</a></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page" class="text-linea">{migas}</li>
-          </ol>
-        </nav>
-        <div class:list={[foto && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-12']}>
-          <div>
+    <!--
+      Páginas de servicio (con foto): misma distribución que el bloque principal de la portada
+      (Landing.astro), con la foto del servicio de fondo. Móvil: cartel, texto, botones y foto
+      apilados. Escritorio: foto a sangre con velo, titular gigante y consola.
+    -->
+    {
+      foto ? (
+        <section class="bloque-principal sobre-asfalto relative bg-asfalto text-linea" aria-labelledby="titular">
+          <div class="mx-auto grid max-w-6xl px-4 pt-6 pb-0 md:px-6 md:pt-10 md:pb-0 lg:flex lg:min-h-[min(calc(100svh-4.5rem),54rem)] lg:flex-col lg:justify-end lg:pt-16 lg:pb-48">
+            <nav aria-label="Migas" class="mb-4 text-sm text-niebla-osc lg:relative lg:z-10 lg:mb-auto">
+              <ol class="flex flex-wrap items-center gap-1.5">
+                <li><a href="/" class="text-niebla-osc underline-offset-2 hover:text-linea">Inicio</a></li>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page" class="text-linea">{migas}</li>
+              </ol>
+            </nav>
+            <div class="lg:relative lg:z-10 lg:flex lg:flex-col">
+              <div class="rounded-[10px] bg-asfalto-2 p-1.5 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] lg:contents">
+                <div class="rounded-[6px] border-2 border-linea px-4 pt-4 pb-0 md:px-6 md:pt-6 lg:contents">
+                  <h1
+                    id="titular"
+                    class="h-titular text-balance text-[2.5rem] leading-[2.75rem] font-extrabold uppercase md:text-[3.5rem] md:leading-[3.75rem] lg:max-w-[16ch] lg:text-[6rem] lg:leading-[0.92] lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]"
+                    set:html={h1}
+                  />
+                  <ul
+                    style="--i:1"
+                    class="h-entra -mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-base leading-5 font-bold uppercase min-[400px]:text-lg md:-mx-6 md:mt-6 md:grid-cols-3 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl"
+                    aria-label="Condiciones"
+                  >
+                    {placas.map((p, i) => (
+                      <li
+                        class:list={[
+                          // Mismas juntas que las condiciones de la portada: 2 arriba y 1 abajo en móvil, 3 en fila en tablet, placas sueltas en escritorio.
+                          'flex items-center justify-center border-linea px-2 py-3 lg:rounded-[4px] lg:border-2 lg:bg-asfalto lg:px-3.5 lg:py-2',
+                          i === 0 ? 'text-ambar lg:border-ambar' : 'lg:border-linea/60',
+                          i === 0 && 'border-r-2 md:border-r-0 lg:border-r-2',
+                          i === 1 && 'md:border-x-2 lg:border-x-2',
+                          i === 2 && 'col-span-2 border-t-2 md:col-span-1 md:border-t-0 lg:border-t-2',
+                        ]}
+                      >
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 lg:relative lg:z-10 lg:mt-5">
+              <p style="--i:2" class="h-entra max-w-[44ch] text-lg leading-7 text-niebla-osc lg:text-xl lg:leading-8">{entradilla}</p>
+
+              <div style="--i:3" class="h-entra mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
+                <BotonLlamar posicion="guia_titular" class="baliza w-full !min-h-16 !text-2xl lg:relative lg:!min-h-20 lg:rounded-none lg:rounded-l-[6px] lg:!text-[1.75rem] lg:focus-visible:z-10" />
+                <BotonWhatsApp posicion="guia_titular" mensaje={mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14 lg:relative lg:!min-h-20 lg:rounded-none lg:focus-visible:z-10" />
+                <button
+                  type="button"
+                  class="flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#3a3e47] px-4 text-base font-semibold text-linea hover:border-niebla-osc disabled:opacity-60 lg:relative lg:min-h-20 lg:rounded-none lg:rounded-r-[6px] lg:border-2 lg:border-l-0 lg:border-[#3a3e47] lg:bg-asfalto lg:text-lg lg:hover:border-niebla-osc lg:focus-visible:z-10"
+                  data-ubicacion
+                  data-pos="guia_titular"
+                  data-msg={mensajeWhatsApp}
+                >
+                  <Icon name="pin" size={20} class="text-ambar" />
+                  <span data-ubicacion-txt>Enviar mi ubicación</span>
+                </button>
+                <p class="sr-only" role="status" aria-live="polite" data-ubicacion-estado></p>
+              </div>
+            </div>
+
+            <div class="-mx-4 mt-8 flex flex-col md:-mx-6 lg:absolute lg:inset-0 lg:mx-0 lg:mt-0">
+              <div class="h-2 w-full shrink-0 bg-ambar lg:hidden" aria-hidden="true"></div>
+              <div class="relative overflow-hidden lg:h-full">
+                <Picture
+                  src={foto.src}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={anchosHero(foto.src)}
+                  sizes="100vw"
+                  alt={foto.alt}
+                  class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full"
+                  style={`object-position: ${foto.encuadre ?? '50% 50%'}`}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 lg:hidden"
+                  style="background: linear-gradient(0deg, rgb(22 24 29 / 0.9) 0%, rgb(22 24 29 / 0.55) 22%, rgb(22 24 29 / 0) 50%);"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute inset-0 hidden lg:block"
+                  style="background: linear-gradient(90deg, rgb(22 24 29 / 0.96) 0%, rgb(22 24 29 / 0.82) 38%, rgb(22 24 29 / 0.25) 70%, rgb(22 24 29 / 0.1) 100%), linear-gradient(0deg, rgb(22 24 29 / 0.95) 0%, rgb(22 24 29 / 0) 45%);"
+                  aria-hidden="true"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <GruaAnimada />
+          <div class="linea-vial relative z-10" aria-hidden="true"></div>
+        </section>
+      ) : (
+        <section class="sobre-asfalto bg-asfalto text-linea">
+          <div class="mx-auto max-w-6xl px-4 pt-6 pb-10 md:px-6 md:pt-8 md:pb-14">
+            <nav aria-label="Migas" class="text-sm text-niebla-osc">
+              <ol class="flex flex-wrap items-center gap-1.5">
+                <li><a href="/" class="text-niebla-osc underline-offset-2 hover:text-linea">Inicio</a></li>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page" class="text-linea">{migas}</li>
+              </ol>
+            </nav>
             <h1 class="mt-5 max-w-3xl text-[2.5rem] leading-[2.625rem] font-extrabold uppercase md:text-6xl md:leading-[3.75rem]" set:html={h1} />
             <ul class="mt-5 flex flex-wrap gap-2" role="list">
               {placas.map((p, i) => <li class:list={['placa', i === 0 ? 'text-ambar' : 'text-linea']}>{p}</li>)}
@@ -79,30 +178,9 @@ const otras = PAGINAS_INFO.filter((g) => g.path !== path);
               <BotonWhatsApp posicion="guia_titular" mensaje={mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-16" />
             </div>
           </div>
-          {
-            foto && (
-              <figure class="mt-8 lg:mt-5">
-                <div class="overflow-hidden rounded-[6px]">
-                  <Picture
-                    src={foto.src}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="jpg"
-                    widths={[400, 560, 760, 900].filter((w) => w <= foto.src.width)}
-                    sizes="(min-width: 1024px) 448px, (min-width: 768px) 720px, calc(100vw - 2rem)"
-                    alt={foto.alt}
-                    class="aspect-[4/3] w-full bg-asfalto-2 object-cover"
-                    style={`object-position: ${foto.encuadre ?? '50% 50%'}`}
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="mt-2 text-sm font-semibold text-niebla-osc">{foto.pie}</figcaption>
-              </figure>
-            )
-          }
-        </div>
-      </div>
-    </section>
+        </section>
+      )
+    }
 
     <!-- Cuerpo -->
     <article
