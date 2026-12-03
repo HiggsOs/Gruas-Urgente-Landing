@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "En Girona y su entorno trabajamos la AP-7, la N-II y el Eix Transversal, además del casco urbano. Te damos el precio cerrado antes de salir, también si no tienes seguro.",
+  "detalle": [
+    "En Girona la mayoría de servicios están en tres sitios: el casco urbano, con el Barri Vell y sus calles de acceso restringido; los polígonos de Mas Xirgu y Domeny; y los grandes ejes, la AP-7 y la N-II hacia el norte y el sur, y la C-66 hacia Banyoles y la Costa Brava.",
+    "El aeropuerto de Girona tiene mucho movimiento de vuelos de bajo coste. Si el coche se te para camino del aeropuerto, dinos la hora del vuelo: te damos el precio para llevarlo a un taller y que puedas tomar el avión.",
+    "Llevamos coches desde Girona a cualquier taller de la provincia o a Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Barri Vell",
     "Eixample",

@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tenemos grúa en Terrassa. En Terrassa muchas averías pasan en la C-58, en la B-40 o en los polígonos industriales de las afueras. Atendemos coches, motos y furgonetas de reparto con precio cerrado antes de salir.",
+  "detalle": [
+    "Terrassa es una de nuestras bases. Desde aquí salimos a toda la ciudad, de Ca n'Aurell y Can Palet a Sant Pere, Les Fonts y Torre-sana, y al resto del Vallès Occidental: Sabadell, Rubí, Sant Cugat, Matadepera y Viladecavalls.",
+    "Muchos servicios son en la C-58 hacia Sabadell y Barcelona, en la C-16 hacia Manresa y en la B-40. En los polígonos de las afueras trabajamos con furgonetas de reparto y vehículos de empresa: dinos el modelo y si va cargada.",
+    "Te llevamos el coche al taller que elijas en el Vallès o en Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Ca n'Aurell",

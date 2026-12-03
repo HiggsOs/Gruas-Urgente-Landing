@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Santa Coloma tiene calles estrechas y en pendiente, y la Ronda de Dalt pasa justo al lado. Venimos con la grúa adecuada a la calle donde estés y con el precio cerrado.",
+  "detalle": [
+    "Santa Coloma está pegada a nuestra base de Badalona. Llegamos al centro y a barrios en cuesta como Singuerlín, Can Franquesa o el Fondo, y a los accesos de la Ronda de Dalt junto al río Besòs.",
+    "Muchas calles son estrechas y empinadas, con coches aparcados a los dos lados. Antes de llamar, mira si la calle tiene pendiente y si cabe un camión: así traemos la grúa adecuada y no perdemos tiempo.",
+    "Te llevamos el coche al taller que elijas en Santa Coloma, Badalona o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Fondo",

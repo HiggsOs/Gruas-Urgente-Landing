@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tenemos grúa en Blanes. En Blanes, Lloret y Tossa el verano multiplica las averías: calor, atascos y aparcamientos llenos. Llegamos a la costa con precio cerrado y te sacamos de la carretera.",
+  "detalle": [
+    "Nuestra base de Blanes está en la puerta de la Costa Brava, entre la desembocadura de la Tordera y Lloret. Desde aquí llegamos a Lloret de Mar y Tossa por la GI-682, a Malgrat, Palafolls y Pineda por la N-II, y a la C-32 y la AP-7 hacia el interior.",
+    "En verano la costa se llena y muchas averías son de coches cargados para las vacaciones: sobrecalentamiento en los atascos, baterías que no arrancan después de días al sol, pinchazos en los aparcamientos de playa. Si estás de vacaciones y el coche no es de aquí, te lo llevamos a un taller de la zona o a tu ciudad, con el precio de las dos opciones antes de salir.",
+    "Si no hablas castellano, escríbenos por WhatsApp en tu idioma: te respondemos y te mandamos la grúa igual."
+  ],
   "zonas": [
     "Blanes",
     "Lloret de Mar",

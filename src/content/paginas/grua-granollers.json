@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Granollers es el nudo del Vallès Oriental: AP-7, C-17 y C-60 se cruzan a pocos minutos. Si tu coche se para, te damos el precio por teléfono y salimos.",
+  "detalle": [
+    "Granollers es el centro del Vallès Oriental. Muchos servicios son en la AP-7, la C-17 y la C-60, y en los polígonos del Congost y de los alrededores, con mucho tráfico de furgonetas de reparto y camiones.",
+    "Con carreras en el Circuit de Barcelona-Catalunya, en Montmeló, los accesos se colapsan. Si te quedas parado esos días, dinos la carretera, el sentido y el punto kilométrico, y te damos un tiempo de llegada realista.",
+    "Te llevamos el coche al taller que elijas en Granollers, Les Franqueses, Canovelles, La Garriga o Mollet, o a Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Congost",

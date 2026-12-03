@@ -45,6 +45,7 @@ export interface PaginaData {
   minutosConfirmados?: boolean;
   precioDesde: number;
   intro: string;
+  detalle?: string[];
   zonas: string[];
   vias: string[];
   consejo: { titulo: string; texto: string };
@@ -588,6 +589,7 @@ const verTodas = enlacesDirectorio !== enlaces ? `${lang === 'es' ? '/' : rutaEn
             {esPortada ? `Dónde trabajamos: zonas y vías` : pagina.tipo === 'servicio' ? t.cobertura.tituloServicio : t.cobertura.tituloCiudad(pagina.ciudad)}
           </h2>
           <p class="mt-4 max-w-[60ch]">{pagina.intro}</p>
+          {pagina.detalle?.map((p) => <p class="mt-3 max-w-[60ch]">{p}</p>)}
         </div>
 
         <aside style="--i:1" class="revela rounded-[6px] border-2 border-ambar bg-[#fff8e6] p-5" aria-labelledby="consejo">

@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tarragona combina casco urbano, polígono químico y grandes ejes como la AP-7 y la A-7. Recogemos coches, motos y furgonetas con precio cerrado, también sin seguro.",
+  "detalle": [
+    "En Tarragona trabajamos el casco urbano, de la Part Alta al Serrallo, los polígonos industriales del entorno del puerto y del Francolí, y los grandes ejes: la AP-7, la A-7 y la N-340 por la costa, y la A-27 hacia Valls y Montblanc.",
+    "En verano, mucho tráfico va hacia Salou, Cambrils y la Costa Daurada. Si estás de vacaciones y el coche se para, te damos dos precios cerrados: llevarlo a un taller de la zona o llevarlo a tu ciudad.",
+    "Si no hablas castellano, escríbenos por WhatsApp en tu idioma: te respondemos y te mandamos la grúa igual."
+  ],
   "zonas": [
     "Part Alta",
     "Eixample",

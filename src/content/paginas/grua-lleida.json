@@ -15,6 +15,11 @@
   "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Lleida trabajamos la A-2, la AP-2, la A-22 y los caminos de fruta del Segrià. Precio cerrado por teléfono, con o sin seguro.",
+  "detalle": [
+    "En Lleida trabajamos el casco urbano y los grandes ejes que pasan por la ciudad: la A-2 hacia Barcelona y Zaragoza, la AP-2, la A-22 hacia Huesca y la C-13 hacia el Pirineo. En el Segrià hay muchos caminos agrícolas entre fincas de fruta.",
+    "En las fincas y los caminos rurales, dinos el camino y un punto de referencia, o comparte tu ubicación por WhatsApp: muchas fincas no tienen dirección. Si es un tractor o maquinaria agrícola, dinos el modelo y el peso para traer la grúa adecuada y darte el precio cerrado.",
+    "En invierno, con la boira, la visibilidad puede bajar a pocos metros en la A-2 y en la N-240. Si te paras, sal del coche, ponte detrás del guardarraíl y llámanos desde ahí."
+  ],
   "zonas": [
     "Centre Històric",
     "Cappont",

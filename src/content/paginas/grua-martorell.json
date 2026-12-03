@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Martorell es el cruce de la A-2, la AP-7 y la B-40, con mucho camión y tráfico de polígono. Tenemos grúa en Abrera, a pocos kilómetros: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "detalle": [
+    "Martorell está a pocos kilómetros de nuestra base de Abrera. Es uno de los nudos con más tráfico pesado de Cataluña: allí se cruzan la A-2, la AP-7 y la B-40, y hay grandes polígonos industriales con mucho camión y furgoneta.",
+    "En los polígonos, muchas naves se parecen. Dinos el nombre del polígono, la calle y el número, o comparte tu ubicación por WhatsApp. Si es un vehículo de empresa, te damos factura con los datos de la empresa.",
+    "Te llevamos el coche al taller que elijas en Martorell, Sant Andreu de la Barca, Castellbisbal o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Martorell",
     "Sant Andreu de la Barca",

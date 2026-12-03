@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tenemos grúa en Viladecans. Cubrimos la ciudad, la C-245 y la C-32 hasta El Prat y Castelldefels, con el precio cerrado por teléfono antes de salir.",
+  "detalle": [
+    "Viladecans es una de nuestras bases. Desde aquí salimos a toda la ciudad y a Gavà, Castelldefels, Sant Boi y El Prat, por la C-245 y la C-32. Es la grúa más cercana si te paras en el delta del Llobregat o camino de las playas.",
+    "Muchos coches los recogemos en parkings comunitarios y de centros comerciales. Antes de llamar, mira la planta y la altura libre de la entrada: con eso te decimos cómo lo sacamos y el precio.",
+    "Te llevamos el coche al taller que elijas en el Baix Llobregat o en Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Barri Antic",

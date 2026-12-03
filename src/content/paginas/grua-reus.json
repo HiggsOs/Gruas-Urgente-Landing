@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Reus mueve tráfico hacia el aeropuerto, la costa y el interior por la T-11, la C-14 y la N-420. Si tu coche se para, te damos precio y hora de llegada en la misma llamada.",
+  "detalle": [
+    "Reus es la capital del Baix Camp. Trabajamos el casco urbano y los polígonos de la ciudad, y los ejes que salen hacia la costa y el interior: la T-11 hacia Tarragona, la C-14 hacia Montblanc y la N-420 hacia Falset.",
+    "En verano, mucho tráfico va hacia Salou y Cambrils. Si el coche se te para camino del aeropuerto de Reus, dinos la hora de tu vuelo y te damos el precio para llevarlo a un taller o dejarlo en un aparcamiento.",
+    "Llevamos coches desde Reus a cualquier taller del Camp de Tarragona o a Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Mas Pellicer",

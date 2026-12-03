@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "De Gavà Mar al centro, las averías suelen llegar en la C-32 y en los accesos a la playa. Salimos desde el Baix Llobregat con el precio cerrado antes de salir.",
+  "detalle": [
+    "Gavà está al lado de nuestra base de Viladecans. Llegamos en poco tiempo al centro, a Gavà Mar y a los barrios de montaña, y a la C-32 y la C-245, las dos vías por las que entra y sale casi todo el tráfico de la ciudad.",
+    "En Gavà Mar, en verano, los aparcamientos de playa se llenan. Si el coche no arranca allí, comparte tu ubicación por WhatsApp y dinos en qué fila o junto a qué chiringuito está: te encontramos a la primera.",
+    "Te llevamos el coche al taller que elijas, en Gavà, Viladecans, Castelldefels o Barcelona, o a tu casa, con el precio cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Gavà Mar",

@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Figueres es la última gran parada antes de la frontera: mucho tráfico de paso por la AP-7 y la N-II. Recogemos coches de viaje, con matrícula española o extranjera, con precio cerrado.",
+  "detalle": [
+    "Figueres es la capital del Alt Empordà y la última ciudad grande antes de la frontera. Por la AP-7 y la N-II pasa mucho coche de viaje, de España y del resto de Europa, y la C-260 lleva a Roses, Empuriabrava y Cadaqués, con mucho tráfico en verano.",
+    "Si viajas y se te para el coche, te damos dos precios cerrados: llevarlo a un taller de la zona o llevarlo hasta tu ciudad. Así eliges con todos los números delante. Si el coche es de alquiler, llama antes a la empresa de alquiler por si tiene su propia asistencia.",
+    "Si no hablas castellano, escríbenos por WhatsApp en tu idioma: te respondemos y te mandamos la grúa igual."
+  ],
   "zonas": [
     "Centre",
     "Culubret",

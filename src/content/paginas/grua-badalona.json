@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tenemos grúa en Badalona. Badalona tiene dos caras para una grúa: el frente litoral con la C-31 y las cuestas de Llefià, La Salut y Montigalà. Llegamos a las dos y te damos el precio cerrado antes de salir.",
+  "detalle": [
+    "Nuestra base de Badalona nos deja cerca de todo el Barcelonès Nord: Santa Coloma de Gramenet, Sant Adrià de Besòs y Montgat, y la entrada al Maresme por la C-31 y la C-32. Es la grúa que sale cuando te paras en la Ronda de Dalt en sentido Besòs.",
+    "En la parte baja, junto al mar, las averías suelen pasar en la C-31 y en los accesos al puerto deportivo. En la parte alta, en Llefià, La Salut, Montigalà o Bufalà, las calles son empinadas y estrechas: si nos dices la pendiente y si hay coches aparcados a los dos lados, traemos la grúa que cabe.",
+    "En los polígonos de Les Guixeres y del entorno de la C-31 hay mucha furgoneta de reparto. Si es la tuya, dinos el modelo y si va cargada y te damos el precio cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Llefià",

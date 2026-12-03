@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Entre la C-32 y la N-II, Mataró es el centro del Maresme y el punto donde más coches se quedan parados camino de la costa. Te recogemos en la ciudad o en la autopista con precio cerrado.",
+  "detalle": [
+    "Mataró es la capital del Maresme. Desde aquí cubrimos la costa, de Premià y Vilassar a Arenys, Canet, Calella y Pineda, y el interior por la C-60 hacia Granollers. Muchos servicios son en la C-32 y en la N-II, que va pegada al mar.",
+    "En verano, la N-II y los accesos a las playas se llenan. Si te paras en la N-II, sal del coche por el lado contrario al tráfico y espera fuera de la calzada. En la C-32, dinos el sentido y la última salida que has pasado.",
+    "Te llevamos el coche al taller que elijas en el Maresme o en Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Cerdanyola",

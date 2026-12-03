@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Cornellà es cruce de la A-2, la B-23 y la Ronda de Dalt: si te quedas parado ahí, el tráfico no espera. Salimos con el precio cerrado y te sacamos de la vía.",
+  "detalle": [
+    "Cornellà está a muy poca distancia de nuestra base de L'Hospitalet. Por eso salimos rápido tanto al centro y a Almeda como a los accesos de la B-23 y de la A-2, donde se juntan el tráfico de entrada a Barcelona y el de los polígonos del Baix Llobregat.",
+    "En la Ronda de Dalt y en la B-23 hay poco sitio para parar: si te quedas sin motor, sigue con la inercia hasta el arcén o la salida más próxima, enciende las luces de emergencia y espera detrás de la barrera. Al llamarnos, dinos el sentido y la última salida.",
+    "Si tu taller está en Sant Joan Despí, Esplugues, Sant Boi o Barcelona, te llevamos el coche directamente, con el precio cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Almeda",

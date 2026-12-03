@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Rubí está entre la AP-7 y la B-30, a pocos minutos de Terrassa, donde tenemos grúa. Te damos el precio cerrado al llamar y salimos hacia ti.",
+  "detalle": [
+    "Rubí está a pocos minutos de nuestra base de Terrassa. Llegamos al centro y a los barrios, a las urbanizaciones de Can Rosés, Les Torres y El Pinar, y a los polígonos de la ciudad, con mucho movimiento de furgonetas y camiones.",
+    "En las urbanizaciones muchas calles tienen nombres parecidos y pocas referencias. Comparte tu ubicación por WhatsApp con el botón de esta página y te encontramos a la primera. Si el coche está en una cuesta, dínoslo al llamar.",
+    "Te llevamos el coche al taller que elijas en Rubí, Terrassa, Sabadell o Sant Cugat, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Ca n'Oriol",

@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Castelldefels vive entre la playa y la C-32: en verano el tráfico hacia la costa se dispara, y en la C-31 del Garraf las curvas no perdonan. Te damos el precio cerrado al llamar y salimos hacia ti.",
+  "detalle": [
+    "Castelldefels queda a pocos minutos de nuestra base de Viladecans por la C-32 y la autovía de Castelldefels. Desde ahí llegamos a la zona de playa, a Bellamar y Montmar, en la montaña, y a la salida hacia Sitges por la C-31 de las costas del Garraf.",
+    "En la parte de la montaña, en Bellamar y Montmar, hay calles empinadas y con curvas. Dinos si el coche está en cuesta y si la calle es estrecha, para traer la grúa adecuada. En la zona de playa, en verano, el aparcamiento está lleno: comparte tu ubicación por WhatsApp y te encontramos a la primera.",
+    "Te llevamos el coche al taller que prefieras, en Castelldefels, Gavà, Viladecans o Barcelona, o a tu casa, con el precio cerrado del trayecto completo."
+  ],
   "zonas": [
     "Centre",
     "Platja",

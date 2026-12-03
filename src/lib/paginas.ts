@@ -55,7 +55,7 @@ export async function idiomasPorSlug(): Promise<Map<string, Lang[]>> {
 
 /** Datos de la plantilla en otro idioma: textos de la traducción, cifras de la castellana. */
 export function datosTraducidos(p: Pagina, tr: Traduccion): PaginaData & { valoresProvisionales: boolean; precioConfirmado: boolean } {
-  return { ...datosLanding(p), ...tr, valoresProvisionales: p.data.valoresProvisionales, precioConfirmado: p.data.precioConfirmado };
+  return { ...datosLanding(p), ...tr, detalle: tr.detalle, valoresProvisionales: p.data.valoresProvisionales, precioConfirmado: p.data.precioConfirmado };
 }
 
 export function enlaces(paginas: Pagina[]): CiudadEnlace[] {

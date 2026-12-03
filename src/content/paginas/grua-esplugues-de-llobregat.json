@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Esplugues está pegada a la Ronda de Dalt y a la B-23, al final de la Diagonal. Tenemos grúa en L'Hospitalet, al lado: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "detalle": [
+    "Esplugues está pegada a nuestra base de L'Hospitalet. Llegamos al centro, a Can Vidalet, La Plana y Finestrelles, y a los accesos de la Ronda de Dalt y la B-23, donde se para mucho coche en las horas de entrada y salida de Barcelona.",
+    "En el entorno de la Diagonal y de los hospitales de la zona hay mucho tráfico y poco sitio para cargar. Dinos la calle y el número más cercano, o comparte tu ubicación por WhatsApp, y buscamos contigo un punto de carga que no corte el paso.",
+    "Te llevamos el coche al taller que elijas, en Esplugues, Cornellà, L'Hospitalet o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Can Vidalet",

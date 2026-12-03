@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Entre la AP-7, la C-16 y los Túneles de Vallvidrera, Sant Cugat recibe mucho tráfico de entrada y salida a Barcelona. Llegamos a urbanizaciones y polígonos con precio cerrado.",
+  "detalle": [
+    "Sant Cugat está a pocos minutos de nuestra base de Terrassa. Llegamos al centro, a Mira-sol, Valldoreix, La Floresta y Les Planes, y a los polígonos de la ciudad. Muchos servicios son en la AP-7 y en la C-16, la entrada y salida de Barcelona por los Túneles de Vallvidrera.",
+    "En las urbanizaciones del parque de Collserola, muchas calles son estrechas y con cuesta. Dinos la calle exacta o comparte tu ubicación por WhatsApp, y si el coche está en pendiente.",
+    "Te llevamos el coche al taller que elijas en Sant Cugat, Rubí, Terrassa o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Mira-sol",

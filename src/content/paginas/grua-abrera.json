@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Tenemos grúa en Abrera. Desde aquí cubrimos Esparreguera, Olesa y la subida a Montserrat por la C-55, con el precio cerrado por teléfono antes de salir.",
+  "detalle": [
+    "Nuestra base de Abrera está junto a la A-2, a pocos minutos de Esparreguera, Olesa de Montserrat, Martorell y Sant Esteve Sesrovires. Desde aquí cubrimos también la A-2 hacia El Bruc y Igualada, una subida larga en la que, en verano, conviene vigilar la temperatura del motor.",
+    "Montserrat recibe muchos visitantes los fines de semana. Si el coche se te para en las carreteras de subida o en los aparcamientos de la montaña, dinos dónde estás exactamente: en las curvas buscamos contigo un punto seguro para cargarlo sin cortar el paso.",
+    "Te lo llevamos al taller que elijas en Abrera, Esparreguera o Martorell, a tu casa en Barcelona o a otra provincia. Siempre con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Abrera",
     "Esparreguera",

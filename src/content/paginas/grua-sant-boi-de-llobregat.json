@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Sant Boi queda entre la C-32, la C-245 y la entrada a la Ronda Litoral, con mucho tráfico de polígono a primera hora. Te damos el precio cerrado por teléfono y salimos desde el Baix Llobregat.",
+  "detalle": [
+    "Sant Boi está a pocos minutos de nuestras bases de Viladecans y L'Hospitalet. Llegamos al centro, a Marianao, Casablanca y Ciutat Cooperativa, y a los polígonos, con mucho tráfico de furgonetas de reparto a primera hora.",
+    "La C-32 y la C-245 tienen mucho tráfico y poco sitio para parar. Si se te para el coche, intenta llegar a una calle lateral o a una gasolinera. Si no puedes, luces de emergencia, chaleco y espera fuera del coche.",
+    "Te llevamos el coche al taller que elijas en Sant Boi, Cornellà, El Prat o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "Marianao",

@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "En El Prat las averías se concentran en los accesos al aeropuerto, la C-31 y la C-32. Tenemos grúa en el Baix Llobregat: te damos el precio cerrado al llamar y salimos hacia ti.",
+  "detalle": [
+    "El Prat está entre nuestras bases de L'Hospitalet y Viladecans, así que llegamos por la Ronda Litoral o por la C-31 y la C-32. Recogemos coches en el casco urbano, en los polígonos junto a la Zona Franca, en la playa y en el entorno del aeropuerto.",
+    "En el aeropuerto, las terminales T1 y T2 tienen accesos y aparcamientos distintos. Antes de llamar, mira la terminal, el aparcamiento y la planta. Si tienes un vuelo, dínoslo: te ayudamos a decidir si dejamos el coche en un taller o en tu casa para que no pierdas el avión.",
+    "Si alquilaste el coche, llama antes a la empresa de alquiler: puede que tenga su propia asistencia. Si tarda o no te contesta, te damos precio cerrado y factura para reclamarlo después."
+  ],
   "zonas": [
     "Centre",
     "Sant Cosme",

@@ -40,6 +40,8 @@ const paginas = defineCollection({
 
     /** Texto único de la página (no clonar entre ciudades) */
     intro: z.string(),
+    /** Párrafos propios de la ciudad (contenido local, no plantilla). */
+    detalle: z.array(z.string()).optional(),
     zonas: z.array(z.string()).min(4),
     vias: z.array(z.string()).min(2),
     consejo: z.object({ titulo: z.string(), texto: z.string() }),
@@ -59,6 +61,8 @@ const traducciones = defineCollection({
     ciudad: z.string(),
     ciudadCorta: z.string(),
     intro: z.string(),
+    /** Párrafos propios de la ciudad (contenido local, no plantilla). */
+    detalle: z.array(z.string()).optional(),
     zonas: z.array(z.string()).min(4),
     vias: z.array(z.string()).min(2),
     consejo: z.object({ titulo: z.string(), texto: z.string() }),

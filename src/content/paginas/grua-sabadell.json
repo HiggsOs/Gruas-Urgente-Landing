@@ -12,6 +12,11 @@
   "precioDesde": 100,
   "precioConfirmado": true,
   "intro": "Sabadell concentra mucho tráfico en la Ronda Oest, la C-58 y los polígonos del sur. Si te quedas parado, te decimos por teléfono cuánto cuesta y cuándo llegamos.",
+  "detalle": [
+    "Sabadell está a pocos minutos de nuestra base de Terrassa por la C-58. Llegamos al centro, a barrios como La Creu Alta, Gràcia, Can Rull o Torre-romeu, y a los polígonos del sur y del oeste, con mucho tráfico de empresas.",
+    "La C-58 entre Sabadell y Barcelona tiene mucho tráfico en las horas punta y poco arcén en algunos tramos. Si te paras, sal por la derecha y espera detrás de la barrera. Dinos el sentido y la última salida que has pasado.",
+    "Te llevamos el coche al taller que elijas en Sabadell, Terrassa, Barberà o Barcelona, con el precio del trayecto completo cerrado antes de salir."
+  ],
   "zonas": [
     "Centre",
     "La Creu Alta",
