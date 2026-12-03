@@ -9,6 +9,9 @@ import Guia from '../layouts/Guia.astro';
 import { jsonLdGuia } from '../lib/paginas';
 import { ciudadesHub } from '../lib/hubServicio';
 import { PAGO } from '../config/site';
+import FotoGuia from '../components/FotoGuia.astro';
+import fotoGato from '../assets/fotos/cambio-rueda-pinchazo.jpg';
+import fotoCambioArcen from '../assets/fotos/cambio-rueda-carretera-lluvia.webp';
 
 const path = '/cambio-rueda/';
 const faqs = [
@@ -49,6 +52,7 @@ const grupos = await ciudadesHub('rueda');
   faqs={faqs}
   mensajeWhatsApp="Hola, tengo un pinchazo y necesito cambiar la rueda."
   ciudades={{ titulo: 'Cambio de rueda en tu ciudad', texto: 'También vamos a cambiar ruedas en todas estas ciudades:', grupos }}
+  foto={{ src: fotoGato, alt: 'Coche levantado con un gato en la carretera para cambiar una rueda pinchada', pie: 'Cambio en el sitio, con tu rueda de repuesto.', encuadre: '55% 60%' }}
 >
   <h2>Si pinchas en la carretera</h2>
   <ol>
@@ -57,6 +61,8 @@ const grupos = await ciudadesHub('rueda');
     <li><strong>Sal por el lado contrario al tráfico</strong> y espera fuera de la calzada, detrás del guardarraíl si lo hay.</li>
     <li><strong>Llámanos o escríbenos por WhatsApp</strong> con tu ubicación. En autopista, dinos el punto kilométrico y el sentido.</li>
   </ol>
+
+  <FotoGuia src={fotoCambioArcen} alt="Operario con chaleco reflectante cambiando la rueda de un coche en una carretera mojada" pie="Cambio de rueda en el sitio, también con lluvia." encuadre="50% 50%" />
 
   <h2>Qué hacemos</h2>
   <ul>

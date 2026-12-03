@@ -8,6 +8,9 @@ import Guia from '../layouts/Guia.astro';
 import { jsonLdGuia } from '../lib/paginas';
 import { ciudadesHub } from '../lib/hubServicio';
 import { PAGO } from '../config/site';
+import FotoGuia from '../components/FotoGuia.astro';
+import fotoFurgoGrande from '../assets/fotos/grua-furgoneta-plataforma-calle.jpg';
+import fotoFurgoPequena from '../assets/fotos/grua-furgoneta-carga.webp';
 
 const path = '/grua-furgoneta/';
 const faqs = [
@@ -48,6 +51,7 @@ const grupos = await ciudadesHub('furgoneta');
   faqs={faqs}
   mensajeWhatsApp="Hola, necesito una grúa para furgoneta."
   ciudades={{ titulo: 'Grúa para furgoneta en tu ciudad', texto: 'También recogemos furgonetas en todas estas ciudades:', grupos }}
+  foto={{ src: fotoFurgoGrande, alt: 'Furgoneta blanca de techo alto cargada en una grúa de plataforma, en una calle', pie: 'Furgoneta grande de techo alto, en plataforma.', encuadre: '50% 62%' }}
 >
   <h2>Qué furgonetas recogemos</h2>
   <ul>
@@ -61,6 +65,8 @@ const grupos = await ciudadesHub('furgoneta');
     <li>si va <strong>cargada</strong> y con cuánto peso aproximado;</li>
     <li>si tiene <strong>techo elevado</strong> o va en un parking con altura limitada.</li>
   </ul>
+
+  <FotoGuia src={fotoFurgoPequena} alt="Furgoneta pequeña blanca sujeta en la plataforma de una grúa" pie="Furgoneta pequeña, sujeta por las ruedas para el traslado." encuadre="50% 45%" />
 
   <h2>Cuánto cuesta</h2>
   <p>

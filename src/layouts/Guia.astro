@@ -5,7 +5,8 @@
  * que las landings. El cuerpo va en el slot; las FAQ se pasan para pintarlas y para
  * el schema.
  */
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Layout from './Layout.astro';
 import BotonLlamar from '../components/BotonLlamar.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
@@ -30,8 +31,10 @@ interface Props {
   mensajeWhatsApp: string;
   /** Páginas de ciudad a las que enlazar (servicios para toda España). */
   ciudades?: { titulo: string; texto?: string; grupos: { nombre: string; items: { path: string; nombre: string }[] }[] };
+  /** Foto real del servicio junto al titular (moto en la grúa, furgoneta cargada…). */
+  foto?: { src: ImageMetadata; alt: string; pie: string; encuadre?: string };
 }
-const { title, description, path, jsonLd, migas, h1, entradilla, placas, faqs, mensajeWhatsApp, ciudades } = Astro.props;
+const { title, description, path, jsonLd, migas, h1, entradilla, placas, faqs, mensajeWhatsApp, ciudades, foto } = Astro.props;
 const anio = new Date().getFullYear();
 const otras = PAGINAS_INFO.filter((g) => g.path !== path);
 ---
@@ -64,14 +67,39 @@ const otras = PAGINAS_INFO.filter((g) => g.path !== path);
             <li aria-current="page" class="text-linea">{migas}</li>
           </ol>
         </nav>
-        <h1 class="mt-5 max-w-3xl text-[2.5rem] leading-[2.625rem] font-extrabold uppercase md:text-6xl md:leading-[3.75rem]" set:html={h1} />
-        <ul class="mt-5 flex flex-wrap gap-2" role="list">
-          {placas.map((p, i) => <li class:list={['placa', i === 0 ? 'text-ambar' : 'text-linea']}>{p}</li>)}
-        </ul>
-        <p class="mt-5 max-w-[60ch] text-lg leading-7 text-niebla-osc md:text-xl md:leading-8">{entradilla}</p>
-        <div class="mt-7 grid gap-3 sm:max-w-md md:max-w-2xl md:grid-cols-2">
-          <BotonLlamar posicion="guia_titular" class="baliza w-full !min-h-16 !text-2xl" />
-          <BotonWhatsApp posicion="guia_titular" mensaje={mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-16" />
+        <div class:list={[foto && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-12']}>
+          <div>
+            <h1 class="mt-5 max-w-3xl text-[2.5rem] leading-[2.625rem] font-extrabold uppercase md:text-6xl md:leading-[3.75rem]" set:html={h1} />
+            <ul class="mt-5 flex flex-wrap gap-2" role="list">
+              {placas.map((p, i) => <li class:list={['placa', i === 0 ? 'text-ambar' : 'text-linea']}>{p}</li>)}
+            </ul>
+            <p class="mt-5 max-w-[60ch] text-lg leading-7 text-niebla-osc md:text-xl md:leading-8">{entradilla}</p>
+            <div class="mt-7 grid gap-3 sm:max-w-md md:max-w-2xl md:grid-cols-2">
+              <BotonLlamar posicion="guia_titular" class="baliza w-full !min-h-16 !text-2xl" />
+              <BotonWhatsApp posicion="guia_titular" mensaje={mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-16" />
+            </div>
+          </div>
+          {
+            foto && (
+              <figure class="mt-8 lg:mt-5">
+                <div class="overflow-hidden rounded-[6px]">
+                  <Picture
+                    src={foto.src}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="jpg"
+                    widths={[400, 560, 760, 900].filter((w) => w <= foto.src.width)}
+                    sizes="(min-width: 1024px) 448px, (min-width: 768px) 720px, calc(100vw - 2rem)"
+                    alt={foto.alt}
+                    class="aspect-[4/3] w-full bg-asfalto-2 object-cover"
+                    style={`object-position: ${foto.encuadre ?? '50% 50%'}`}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="mt-2 text-sm font-semibold text-niebla-osc">{foto.pie}</figcaption>
+              </figure>
+            )
+          }
         </div>
       </div>
     </section>

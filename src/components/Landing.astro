@@ -4,6 +4,7 @@
  * páginas /grua-[ciudad]/ y /grua-[servicio]-[ciudad]/.
  */
 import { Picture, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import { PAGINAS_INFO, SERVICIOS_HUB } from '../data/guias';
 import BotonLlamar from './BotonLlamar.astro';
@@ -17,15 +18,17 @@ import { TEXTOS, rutaEn, type Lang } from '../i18n/textos';
 import resenas from '../data/resenas.json';
 
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
-import { FOTO_HERO as fotoHero, FOTO_HERO_ANCHOS } from '../config/fotoHero';
+import { FOTO_HERO_ANCHOS, FOTOS_HERO_SERVICIO, fotoHeroDe } from '../config/fotoHero';
 import fotoDeportivo from '../assets/fotos/grua-traslado-deportivo.webp';
-import fotoFurgoneta from '../assets/fotos/grua-furgoneta-averiada.webp';
+import fotoFurgoneta from '../assets/fotos/grua-furgoneta-plataforma-calle.jpg';
+import fotoFurgonetaAlterna from '../assets/fotos/grua-furgoneta-carretera.webp';
 import fotoMonovolumen from '../assets/fotos/grua-monovolumen-remolque.webp';
 import fotoAutocaravana from '../assets/fotos/grua-autocaravana.webp';
 import fotoFurgoCarga from '../assets/fotos/grua-furgoneta-carga.webp';
 import fotoPlataforma from '../assets/fotos/grua-plataforma-calle.webp';
 import fotoPequeno from '../assets/fotos/grua-coche-pequeno.webp';
-import fotoMoto from '../assets/fotos/grua-moto-averiada.webp';
+import fotoMoto from '../assets/fotos/grua-moto-plataforma-cinchas.webp';
+import fotoMotoAlterna from '../assets/fotos/grua-moto-averiada.webp';
 import fotoBateria from '../assets/fotos/arranque-bateria-pinzas.jpg';
 import fotoRueda from '../assets/fotos/cambio-rueda-pinchazo.jpg';
 import fotoAgricola from '../assets/sitio/maquinaria.webp';
@@ -142,16 +145,32 @@ const FOTOS_SERVICIO = {
   remolque: { foto: fotoPlataforma, icon: 'tow' as const },
   bateria: { foto: fotoBateria, icon: 'battery' as const },
   rueda: { foto: fotoRueda, icon: 'wheel' as const },
-  moto: { foto: fotoMoto, icon: 'moto' as const },
-  furgoneta: { foto: fotoFurgoneta, icon: 'van' as const },
+  moto: { foto: fotoMoto, fotoAlterna: fotoMotoAlterna, icon: 'moto' as const },
+  furgoneta: { foto: fotoFurgoneta, fotoAlterna: fotoFurgonetaAlterna, icon: 'van' as const },
   electrico: { foto: fotoElectrico, icon: 'bolt' as const },
   tractor: { foto: fotoAgricola, icon: 'tractor' as const },
   maquinaria: { foto: fotoIndustrial, icon: 'forklift' as const },
 };
 const servicios = (Object.keys(FOTOS_SERVICIO) as (keyof typeof FOTOS_SERVICIO)[]).map((id) => {
   const s = t.servicios[id];
-  return { id, ...FOTOS_SERVICIO[id], titulo: s.titulo, texto: s.texto, alt: s.alt, msg: s.msg(enCiudad) };
+  const f: { foto: ImageMetadata; fotoAlterna?: ImageMetadata; icon: (typeof FOTOS_SERVICIO)[typeof id]['icon'] } = FOTOS_SERVICIO[id];
+  // En la página de este servicio su foto principal ya va arriba: la fila enseña la otra.
+  const alterna = id === pagina.servicio && f.fotoAlterna && s.altAlterna;
+  return {
+    id,
+    icon: f.icon,
+    foto: alterna ? f.fotoAlterna! : f.foto,
+    titulo: s.titulo,
+    texto: s.texto,
+    alt: alterna ? s.altAlterna! : s.alt,
+    msg: s.msg(enCiudad),
+  };
 });
+
+/* ---------- Foto del bloque principal: la del servicio de la página ---------- */
+const heroServicio = pagina.servicio ? FOTOS_HERO_SERVICIO[pagina.servicio] : undefined;
+const fotoHero = fotoHeroDe(pagina.servicio);
+const altHero = heroServicio && pagina.servicio && pagina.servicio in t.servicios ? t.servicios[pagina.servicio as keyof typeof t.servicios].alt : t.altFotoHero;
 // En páginas de servicio, ese servicio va primero.
 if (pagina.servicio) {
   servicios.sort((a, b) => (a.id === pagina.servicio ? -1 : b.id === pagina.servicio ? 1 : 0));
@@ -387,8 +406,9 @@ const anio = new Date().getFullYear();
           fallbackFormat="jpg"
           widths={FOTO_HERO_ANCHOS}
           sizes="100vw"
-          alt={t.altFotoHero}
-          class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-[70%_30%]"
+          alt={altHero}
+          class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-(--encuadre)"
+          style={`--encuadre: ${heroServicio?.encuadre ?? '70% 30%'}`}
           loading="eager"
           fetchpriority="high"
         />

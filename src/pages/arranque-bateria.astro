@@ -8,6 +8,9 @@ import Guia from '../layouts/Guia.astro';
 import { jsonLdGuia } from '../lib/paginas';
 import { ciudadesHub } from '../lib/hubServicio';
 import { PAGO } from '../config/site';
+import FotoGuia from '../components/FotoGuia.astro';
+import fotoPinzas from '../assets/fotos/arranque-bateria-pinzas.jpg';
+import fotoAlTaller from '../assets/fotos/grua-plataforma-calle.webp';
 
 const path = '/arranque-bateria/';
 const faqs = [
@@ -48,6 +51,7 @@ const grupos = await ciudadesHub('bateria');
   faqs={faqs}
   mensajeWhatsApp="Hola, mi coche no arranca (batería)."
   ciudades={{ titulo: 'Arranque de batería en tu ciudad', texto: 'También vamos a arrancar coches en todas estas ciudades:', grupos }}
+  foto={{ src: fotoPinzas, alt: 'Técnico conectando las pinzas de arranque a la batería de un coche', pie: 'Arranque con pinzas, en el sitio.', encuadre: '50% 50%' }}
 >
   <h2>Cómo saber si es la batería</h2>
   <p>Es muy probable que sea la batería si, al girar la llave o pulsar el botón de arranque:</p>
@@ -66,6 +70,8 @@ const grupos = await ciudadesHub('bateria');
     <li><strong>Lo intentamos arrancar en el sitio.</strong></li>
     <li><strong>Si no arranca</strong>, no es la batería o hay otra avería: lo cargamos en la grúa y lo llevamos a tu taller con el precio cerrado que te dimos al llamar.</li>
   </ol>
+
+  <FotoGuia src={fotoAlTaller} alt="Grúa de plataforma con un coche cargado en la calle" pie="Si no arranca, va en la grúa a tu taller." />
 
   <h2>Cuánto cuesta</h2>
   <p>

@@ -8,6 +8,9 @@ import Guia from '../layouts/Guia.astro';
 import { jsonLdGuia } from '../lib/paginas';
 import { ciudadesHub } from '../lib/hubServicio';
 import { PAGO } from '../config/site';
+import FotoGuia from '../components/FotoGuia.astro';
+import fotoMotoGrua from '../assets/fotos/grua-moto-plataforma-cinchas.webp';
+import fotoMotoArcen from '../assets/fotos/grua-moto-averiada.webp';
 
 const path = '/grua-moto/';
 const faqs = [
@@ -48,6 +51,7 @@ const grupos = await ciudadesHub('moto');
   faqs={faqs}
   mensajeWhatsApp="Hola, necesito una grúa para moto."
   ciudades={{ titulo: 'Grúa para moto en tu ciudad', texto: 'También recogemos motos en todas estas ciudades:', grupos }}
+  foto={{ src: fotoMotoGrua, alt: 'Moto deportiva negra sujeta con cinchas sobre la plataforma de una grúa', pie: 'Sobre plataforma y sujeta con cinchas, no arrastrada.', encuadre: '50% 60%' }}
 >
   <h2>Qué motos recogemos</h2>
   <ul>
@@ -69,6 +73,8 @@ const grupos = await ciudadesHub('moto');
     En todos los casos es un <strong>precio cerrado</strong>: lo que te decimos antes de salir es lo que pagas. Sube con la distancia hasta el destino
     y de noche, en fin de semana o festivo, y ya va incluido en el precio que te damos. Más detalles en <a href="/precio-grua/">precio de la grúa</a>.
   </p>
+
+  <FotoGuia src={fotoMotoArcen} alt="Motorista llamando por teléfono junto a su moto averiada en el arcén" pie="Moto parada en el arcén: la recogemos donde esté." encuadre="50% 55%" />
 
   <h2>Antes de que llegue la grúa</h2>
   <ul>

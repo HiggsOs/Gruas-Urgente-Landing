@@ -23,7 +23,7 @@ const ld = jsonLd({ path, pagina: d, faqs, areas: [d.ciudad], region: pagina.dat
 const versiones = otros.length ? [{ lang: 'es' as Lang, path }, ...IDIOMAS.filter((l) => otros.includes(l)).map((l) => ({ lang: l, path: rutaEn(l, path) }))] : [];
 ---
 
-<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero alternates={versiones}>
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero servicioHero={d.servicio} alternates={versiones}>
   <Landing
     pagina={d}
     slugActual={pagina.id}

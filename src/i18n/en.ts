@@ -90,7 +90,7 @@ export const en: Textos = {
     moto: {
       titulo: 'Motorbike towing',
       texto: 'Scooters, trail and big bikes, secured with straps and a wheel chock.',
-      alt: 'Rider on the phone next to a broken-down motorbike on the road',
+      alt: 'Black sports motorbike strapped down on the bed of a flatbed tow truck',
       msg: (en) => `Hello, I need a tow truck for a motorbike${en}.`,
     },
     furgoneta: {

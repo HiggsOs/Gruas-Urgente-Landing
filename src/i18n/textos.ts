@@ -74,7 +74,8 @@ export interface Textos {
   serviciosTitulo: (ciudad: string) => string;
   /** " en Barcelona" (o vacío) para los mensajes de WhatsApp */
   enCiudad: (ciudad: string) => string;
-  servicios: Record<Exclude<ServicioId, 'sinseguro'>, { titulo: string; texto: string; alt: string; msg: (enCiudad: string) => string }>;
+  /** `altAlterna`: texto de la segunda foto, la que se pinta en la fila del servicio de su propia página (la principal ya va arriba). */
+  servicios: Record<Exclude<ServicioId, 'sinseguro'>, { titulo: string; texto: string; alt: string; altAlterna?: string; msg: (enCiudad: string) => string }>;
 
   comoFunciona: { titulo: string; pasos: { t: string; d: string }[] };
 
@@ -211,13 +212,15 @@ const es: Textos = {
     moto: {
       titulo: 'Grúa para motos',
       texto: 'Scooters, trail y motos grandes, sujetas con cinchas y calzo de rueda.',
-      alt: 'Motorista llamando por teléfono junto a su moto averiada en la carretera',
+      alt: 'Moto deportiva negra sujeta con cinchas sobre la plataforma de una grúa',
+      altAlterna: 'Motorista llamando por teléfono junto a su moto averiada en la carretera',
       msg: (en) => `Hola, necesito una grúa para moto${en}.`,
     },
     furgoneta: {
       titulo: 'Grúa para furgonetas',
       texto: 'Furgonetas de reparto y camperizadas. Dinos modelo y carga y te damos el precio.',
       alt: 'Furgoneta blanca averiada cargada en una grúa de plataforma',
+      altAlterna: 'Furgoneta blanca cargada en una grúa amarilla, en carretera',
       msg: (en) => `Hola, necesito una grúa para furgoneta${en}.`,
     },
     electrico: {
@@ -436,13 +439,15 @@ const ca: Textos = {
     moto: {
       titulo: 'Grua per a motos',
       texto: 'Escúters, trail i motos grans, subjectes amb cintes i falca de roda.',
-      alt: 'Motorista trucant per telèfon al costat de la seva moto avariada a la carretera',
+      alt: "Moto esportiva negra subjectada amb cingles sobre la plataforma d'una grua",
+      altAlterna: 'Motorista trucant per telèfon al costat de la seva moto avariada a la carretera',
       msg: (en) => `Hola, necessito una grua per a moto${en}.`,
     },
     furgoneta: {
       titulo: 'Grua per a furgonetes',
       texto: 'Furgonetes de repartiment i camperitzades. Digues-nos model i càrrega i et donem el preu.',
       alt: 'Furgoneta blanca avariada carregada en una grua de plataforma',
+      altAlterna: 'Furgoneta blanca carregada en una grua groga, a la carretera',
       msg: (en) => `Hola, necessito una grua per a furgoneta${en}.`,
     },
     electrico: {

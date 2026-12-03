@@ -94,7 +94,7 @@ export const fr: Textos = {
     moto: {
       titulo: 'Dépannage moto',
       texto: 'Scooters, trails et grosses cylindrées, sanglés avec cale de roue.',
-      alt: 'Motard au téléphone à côté de sa moto en panne sur la route',
+      alt: "Moto sportive noire sanglée sur le plateau d'une dépanneuse",
       msg: (en) => `Bonjour, j'ai besoin d'une dépanneuse pour une moto${en}.`,
     },
     furgoneta: {

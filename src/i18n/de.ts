@@ -90,7 +90,7 @@ export const de: Textos = {
     moto: {
       titulo: 'Motorrad-Abschleppdienst',
       texto: 'Roller, Enduros und große Maschinen, gesichert mit Gurten und Radkeil.',
-      alt: 'Motorradfahrer telefoniert neben seinem liegengebliebenen Motorrad',
+      alt: 'Schwarzes Sportmotorrad, mit Spanngurten auf der Plattform eines Abschleppwagens gesichert',
       msg: (en) => `Hallo, ich brauche einen Abschleppdienst für ein Motorrad${en}.`,
     },
     furgoneta: {
