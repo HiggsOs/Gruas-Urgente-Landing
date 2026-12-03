@@ -122,6 +122,33 @@ function enviarArchivo(req, res, archivo, ruta, status = 200) {
   res.end(req.method === 'HEAD' ? undefined : body);
 }
 
+/**
+ * Páginas de ciudad retiradas (2026-12-03): provincias sin colaboradores. Sus URLs
+ * pueden estar indexadas o en campañas: 301 a la portada en vez de 404.
+ * El JSON sigue en src/content/paginas/ con "publicada": false.
+ */
+const RETIRADAS = new Set([
+  'grua-albacete',
+  'grua-badajoz',
+  'grua-burgos',
+  'grua-cordoba',
+  'grua-donostia',
+  'grua-gijon',
+  'grua-huelva',
+  'grua-jaen',
+  'grua-las-palmas-de-gran-canaria',
+  'grua-leon',
+  'grua-logrono',
+  'grua-ourense',
+  'grua-oviedo',
+  'grua-salamanca',
+  'grua-santa-cruz-de-tenerife',
+  'grua-santander',
+  'grua-tenerife',
+  'grua-valladolid',
+]);
+const RE_RETIRADA = /^\/(?:a\/)?([a-z0-9-]+)\/?$/;
+
 function servirEstatico(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -135,6 +162,11 @@ function servirEstatico(req, res, pathname) {
   if (archivos.has(pathname + '/index.html')) {
     const q = req.url.indexOf('?');
     res.writeHead(301, { Location: pathname + '/' + (q >= 0 ? req.url.slice(q) : '') }).end();
+    return;
+  }
+  const retirada = RE_RETIRADA.exec(pathname);
+  if (retirada && RETIRADAS.has(retirada[1])) {
+    res.writeHead(301, { Location: '/' }).end();
     return;
   }
   const noEncontrado = archivos.get('/404.html');

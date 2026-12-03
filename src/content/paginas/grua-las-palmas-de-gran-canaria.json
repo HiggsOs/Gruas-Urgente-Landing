@@ -1,6 +1,6 @@
 {
   "orden": 33,
-  "publicada": true,
+  "publicada": false,
   "tipo": "ciudad",
   "ciudad": "Las Palmas de Gran Canaria",
   "ciudadCorta": "Las Palmas",

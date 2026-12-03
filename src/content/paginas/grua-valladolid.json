@@ -1,6 +1,6 @@
 {
   "orden": 45,
-  "publicada": true,
+  "publicada": false,
   "tipo": "ciudad",
   "ciudad": "Valladolid",
   "ciudadCorta": "Valladolid",

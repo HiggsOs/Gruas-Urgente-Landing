@@ -1,6 +1,6 @@
 {
   "orden": 50,
-  "publicada": true,
+  "publicada": false,
   "tipo": "ciudad",
   "ciudad": "Ourense",
   "ciudadCorta": "Ourense",
