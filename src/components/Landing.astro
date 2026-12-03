@@ -437,12 +437,12 @@ const anio = new Date().getFullYear();
                   <span class="text-sm text-arcen">{t.confianza.resenasEnGoogle(resenas.total ?? 0)}</span>
                 </span>
               </div>
-            ) : (
+            ) : resenas.perfilUrl ? (
               <a href={resenas.perfilUrl} class="mt-8 inline-flex min-h-12 items-center gap-2 font-semibold text-autopista underline" rel="noopener nofollow" target="_blank">
                 <Icon name="star" size={20} class="text-ambar" />
                 {t.confianza.verResenas}
               </a>
-            )
+            ) : null
           }
         </div>
 

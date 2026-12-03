@@ -1,6 +1,6 @@
 {
-  "_nota": "Solo reseñas REALES copiadas del Perfil de Empresa de Google. Mientras 'items' esté vacío no se muestra el bloque de reseñas ni se publica AggregateRating.",
-  "perfilUrl": "https://share.google/LZ4QBBNowCNjyrcFf",
+  "_nota": "Solo reseñas REALES del Perfil de Empresa de Google de GRÚAS URGENTE (no de otras marcas o unidades de negocio del mismo titular). Mientras 'perfilUrl' esté vacío no se enlaza a reseñas; mientras 'items' esté vacío no se muestra el bloque de reseñas ni se publica AggregateRating.",
+  "perfilUrl": "",
   "valoracion": null,
   "total": null,
   "items": []
