@@ -262,6 +262,14 @@ const server = createServer(async (req, res) => {
     if (pathname.includes('\0') || pathname.split('/').includes('..')) return json(res, { error: 'bad_path' }, 400);
 
     if (pathname === '/healthz') return json(res, { ok: true });
+
+    // www.grua-urgente.es ⇒ 301 grua-urgente.es (una sola versión indexable)
+    const host = String(req.headers.host ?? '');
+    if (/^www\./i.test(host)) {
+      res.writeHead(301, { Location: `https://${host.slice(4)}${req.url ?? '/'}` }).end();
+      return;
+    }
+
     if (pathname === '/api/wa-click') {
       if (req.method === 'POST') return await waClickPost(req, res);
       if (req.method === 'GET') return waClickGet(req, res, url);

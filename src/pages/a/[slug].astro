@@ -13,7 +13,7 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import Landing from '../../components/Landing.astro';
-import { getPaginasPublicadas, enlaces, seo } from '../../lib/paginas';
+import { getPaginasPublicadas, enlaces, seo, datosLanding } from '../../lib/paginas';
 
 export async function getStaticPaths() {
   const paginas = await getPaginasPublicadas();
@@ -26,5 +26,5 @@ const { title, description } = seo(d);
 ---
 
 <Layout title={title} description={description} path={`/a/${pagina.id}/`} ogImage="/og-gruas-urgente.jpg" noindex landingTipo="anuncio" precargarFotoHero>
-  <Landing pagina={d} slugActual={pagina.id} enlaces={enlaces(todas)} anuncio />
+  <Landing pagina={datosLanding(pagina)} slugActual={pagina.id} enlaces={enlaces(todas)} anuncio />
 </Layout>

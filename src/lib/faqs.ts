@@ -6,7 +6,12 @@ export interface Faq {
 }
 
 /** Preguntas comunes a todas las páginas (sin seguro, precio, tiempos, pago). */
-export function faqsGenerales(d: { ciudadCorta: string; minutos: number | string; precioDesde: number }): Faq[] {
+export function faqsGenerales(d: {
+  ciudadCorta: string;
+  minutos: number | string;
+  minutosConfirmados?: boolean;
+  precioDesde: number;
+}): Faq[] {
   return [
     {
       q: 'No tengo seguro con asistencia. ¿Me atendéis?',
@@ -18,7 +23,9 @@ export function faqsGenerales(d: { ciudadCorta: string; minutos: number | string
     },
     {
       q: '¿Cuánto tardáis en llegar?',
-      a: `En ${d.ciudadCorta} el tiempo habitual es de unos ${d.minutos} minutos. Al llamar te decimos el tiempo real según dónde estés y el tráfico.`,
+      a: d.minutosConfirmados
+        ? `En ${d.ciudadCorta} el tiempo habitual es de unos ${d.minutos} minutos. Al llamar te decimos el tiempo real según dónde estés y el tráfico.`
+        : 'Depende de dónde estés y del tráfico en ese momento. Te decimos el tiempo exacto al llamar, antes de salir, junto con el precio cerrado.',
     },
     {
       q: '¿Cómo puedo pagar?',

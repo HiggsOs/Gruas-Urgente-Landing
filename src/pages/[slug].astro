@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Landing from '../components/Landing.astro';
-import { getPaginasPublicadas, enlaces, jsonLd, seo } from '../lib/paginas';
+import { getPaginasPublicadas, enlaces, jsonLd, seo, datosLanding } from '../lib/paginas';
 import { faqsGenerales } from '../lib/faqs';
 
 export async function getStaticPaths() {
@@ -10,11 +10,12 @@ export async function getStaticPaths() {
 }
 
 const { pagina, todas } = Astro.props;
-const d = pagina.data;
+const d = { ...datosLanding(pagina), valoresProvisionales: pagina.data.valoresProvisionales };
 const path = `/${pagina.id}/`;
 const { title, description } = seo(d);
 const faqs = [...d.faqs, ...faqsGenerales(d)];
-const ld = jsonLd({ path, pagina: d, faqs, geo: d.geo, areas: [d.ciudad, ...d.zonas] });
+// areaServed solo con el municipio: las zonas son barrios y no son City.
+const ld = jsonLd({ path, pagina: d, faqs, areas: [d.ciudad] });
 ---
 
 <Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero>

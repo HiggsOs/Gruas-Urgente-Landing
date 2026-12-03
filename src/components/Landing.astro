@@ -39,6 +39,8 @@ export interface PaginaData {
   comunidad: string;
   /** Número, o rango ("30–40") en la portada nacional */
   minutos: number | string;
+  /** false/ausente = minutos provisionales: no se promete tiempo, "te decimos el tiempo exacto al llamar" */
+  minutosConfirmados?: boolean;
   precioDesde: number;
   intro: string;
   zonas: string[];
@@ -57,6 +59,7 @@ export interface CiudadEnlace {
   tipo: 'ciudad' | 'servicio';
   servicio?: string;
   minutos: number;
+  minutosConfirmados: boolean;
   precioDesde: number;
   geo: { lat: number; lng: number };
 }
@@ -75,21 +78,28 @@ interface Props {
 
 const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false } = Astro.props;
 const { minutos, precioDesde, ciudadCorta } = pagina;
+// Solo se promete un tiempo cuando negocio lo ha confirmado; si no, "24 h" y el tiempo exacto al llamar.
+const conTiempo = pagina.minutosConfirmados === true;
 
 /* ---------- Titular (coherencia con el anuncio) ---------- */
 // nowrap: la cifra de la promesa nunca se parte ("24 / H").
 const ambar = (t: string) => `<span class="whitespace-nowrap text-ambar">${t}</span>`;
-const titularPorServicio: Record<string, string> = {
-  remolque: `Grúa en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  moto: `Grúa para moto en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  furgoneta: `Grúa para furgoneta en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  bateria: `Arranque de batería en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  rueda: `Cambio de rueda en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  electrico: `Grúa para eléctricos en ${ambar(`${minutos} min`)} en ${ciudadCorta}`,
-  tractor: `Grúa para tractores ${ambar('24 h')} en ${ciudadCorta}`,
-  maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${ciudadCorta}`,
-  sinseguro: `Grúa sin seguro ${ambar(`desde ${precioDesde} €`)} en ${ciudadCorta}`,
+/** Titulares de ciudad. `m` = minutos confirmados, o null para no prometer tiempo. */
+const titularesCiudad = (m: string | number | null, p: string | number, c: string): Record<string, string> => {
+  const en = (s: string) => (m == null ? `${s} urgente ${ambar('24 h')} en ${c}` : `${s} en ${ambar(`${m} min`)} en ${c}`);
+  return {
+    remolque: en('Grúa'),
+    moto: en('Grúa para moto'),
+    furgoneta: en('Grúa para furgoneta'),
+    bateria: m == null ? `Arranque de batería ${ambar('24 h')} en ${c}` : en('Arranque de batería'),
+    rueda: m == null ? `Cambio de rueda ${ambar('24 h')} en ${c}` : en('Cambio de rueda'),
+    electrico: en('Grúa para eléctricos'),
+    tractor: `Grúa para tractores ${ambar('24 h')} en ${c}`,
+    maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${c}`,
+    sinseguro: `Grúa sin seguro ${ambar(`desde ${p} €`)} en ${c}`,
+  };
 };
+const titularPorServicio = titularesCiudad(conTiempo ? minutos : null, precioDesde, ciudadCorta);
 // Portada nacional: el gancho es la cobertura; los minutos se concretan por ciudad en el texto.
 const titularNacional: Record<string, string> = {
   remolque: `Grúa urgente ${ambar('24 h')} en toda España`,
@@ -109,24 +119,18 @@ const titular = titulares[pagina.servicio ?? 'remolque'];
 const variantes = { ...titulares };
 
 // En la portada, ?ciudad=<slug> pinta el titular de ciudad (minutos, precio y nombre de esa página).
-const plantillaCiudad = (m: string, p: string, c: string) => ({
-  remolque: `Grúa en ${ambar(`${m} min`)} en ${c}`,
-  moto: `Grúa para moto en ${ambar(`${m} min`)} en ${c}`,
-  furgoneta: `Grúa para furgoneta en ${ambar(`${m} min`)} en ${c}`,
-  bateria: `Arranque de batería en ${ambar(`${m} min`)} en ${c}`,
-  rueda: `Cambio de rueda en ${ambar(`${m} min`)} en ${c}`,
-  electrico: `Grúa para eléctricos en ${ambar(`${m} min`)} en ${c}`,
-  tractor: `Grúa para tractores ${ambar('24 h')} en ${c}`,
-  maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${c}`,
-  sinseguro: `Grúa sin seguro ${ambar(`desde ${p} €`)} en ${c}`,
-});
-const variantesCiudad = esPortada ? plantillaCiudad('__M__', '__P__', '__C__') : undefined;
+// Dos juegos de plantillas: con minutos (ciudad confirmada) y sin ellos (provisional).
+const variantesCiudad = esPortada ? titularesCiudad('__M__', '__P__', '__C__') : undefined;
+const variantesCiudad24 = esPortada ? titularesCiudad(null, '__P__', '__C__') : undefined;
 const numCiudades = enlaces.filter((e) => e.tipo === 'ciudad').length;
 const ciudadesPortada = esPortada
   ? Object.fromEntries(
       enlaces
         .filter((e) => e.tipo === 'ciudad')
-        .map((e) => [e.slug.replace(/^grua-/, ''), { c: e.ciudadCorta, m: e.minutos, p: e.precioDesde }]),
+        .map((e) => [
+          e.slug.replace(/^grua-/, ''),
+          { c: e.ciudadCorta, m: e.minutosConfirmados ? e.minutos : 0, p: e.precioDesde },
+        ]),
     )
   : {};
 
@@ -284,6 +288,7 @@ const anio = new Date().getFullYear();
           data-variantes={JSON.stringify(variantes)}
           data-ciudades={esPortada ? JSON.stringify(ciudadesPortada) : undefined}
           data-variantes-ciudad={variantesCiudad ? JSON.stringify(variantesCiudad) : undefined}
+          data-variantes-ciudad24={variantesCiudad24 ? JSON.stringify(variantesCiudad24) : undefined}
           set:html={titular}
         />
         <script is:inline>
@@ -306,7 +311,8 @@ const anio = new Date().getFullYear();
             if (h.dataset.ciudades) {
               var c = JSON.parse(h.dataset.ciudades)[(q.get('ciudad') || '').toLowerCase()];
               if (c) {
-                var vc = JSON.parse(h.dataset.variantesCiudad);
+                // m = 0: minutos sin confirmar en esa ciudad → titular sin tiempo.
+                var vc = JSON.parse(c.m ? h.dataset.variantesCiudad : h.dataset.variantesCiudad24);
                 html = vc[key || 'remolque']
                   .split('__M__').join(c.m)
                   .split('__P__').join(c.p)
@@ -342,13 +348,21 @@ const anio = new Date().getFullYear();
         <p style="--i:2" class="h-entra max-w-[34ch] text-lg leading-7 text-linea lg:max-w-[44ch] lg:text-xl lg:leading-8">
           {esPortada && (
             <span class="in-data-ciudad:hidden">
-              <strong class="font-semibold">Llegamos en {minutos} min en {numCiudades} ciudades.</strong>
-              <span class="text-niebla-osc"> ¿Estás en otro punto? Dinos dónde y te damos al momento la hora de llegada. Con precio cerrado antes de salir.</span>
+              {conTiempo ? (
+                <strong class="font-semibold">Llegamos en {minutos} min en {numCiudades} ciudades.</strong>
+              ) : (
+                <strong class="font-semibold">Grúa 24 h en {numCiudades} ciudades.</strong>
+              )}
+              <span class="text-niebla-osc"> Dinos dónde estás y te decimos el tiempo exacto al llamar. Con precio cerrado antes de salir.</span>
             </span>
           )}
           <span class:list={[esPortada && 'hidden in-data-ciudad:inline']}>
             <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
-            <span class="text-niebla-osc"> Te decimos cuánto cuesta por teléfono y no cambia.</span>
+            <span class="text-niebla-osc">
+              {conTiempo
+                ? ' Te decimos cuánto cuesta por teléfono y no cambia.'
+                : ' Te decimos el tiempo exacto al llamar, y el precio, que no cambia.'}
+            </span>
           </span>
         </p>
 

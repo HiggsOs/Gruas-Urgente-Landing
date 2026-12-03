@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { PHONE, SITE, WHATSAPP } from '../config/site';
+import { LEGAL, PHONE, SAME_AS, SITE, WHATSAPP } from '../config/site';
 import type { CiudadEnlace, PaginaData } from '../components/Landing.astro';
 import resenas from '../data/resenas.json';
 
@@ -19,6 +19,11 @@ export async function getPaginasPublicadas(): Promise<Pagina[]> {
   return todas.sort((a, b) => a.data.orden - b.data.orden);
 }
 
+/** Datos de la plantilla: los minutos solo se prometen si negocio los ha confirmado. */
+export function datosLanding(p: Pagina): PaginaData {
+  return { ...p.data, minutosConfirmados: !p.data.valoresProvisionales };
+}
+
 export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
   return paginas.map((p) => ({
     slug: p.id,
@@ -29,6 +34,7 @@ export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
     tipo: p.data.tipo,
     servicio: p.data.servicio,
     minutos: p.data.minutos,
+    minutosConfirmados: !p.data.valoresProvisionales,
     precioDesde: p.data.precioDesde,
     geo: p.data.geo,
   }));
@@ -42,46 +48,75 @@ const NOMBRE_SERVICIO: Record<string, string> = {
   remolque: 'Grúa',
 };
 
-export function seo(d: PaginaData & { seo?: { title?: string; description?: string } }) {
+/** Recorta en la última palabra completa sin pasar de `max` caracteres. */
+function recortar(texto: string, max: number) {
+  if (texto.length <= max) return texto;
+  return texto.slice(0, texto.lastIndexOf(' ', max)).replace(/[\s,.;:·–-]+$/, '') + '.';
+}
+
+export function seo(d: PaginaData & { seo?: { title?: string; description?: string }; valoresProvisionales?: boolean }) {
   const servicio = NOMBRE_SERVICIO[d.servicio ?? 'remolque'];
   const candidatos = [
-    `${servicio} en ${d.ciudadCorta} 24 h · Precio cerrado | ${SITE.name}`,
+    `${servicio} en ${d.ciudadCorta} 24 h, sin seguro | ${SITE.name}`,
     `${servicio} en ${d.ciudadCorta} 24 h | ${SITE.name}`,
     `${servicio} en ${d.ciudadCorta} 24 h`,
   ];
   const title = d.seo?.title ?? candidatos.find((t) => t.length <= 60) ?? candidatos[2];
+  // Minutos y precio solo en la descripción cuando negocio los ha confirmado.
+  const cifras = d.valoresProvisionales === false ? ` Llegamos en unos ${d.minutos} min, desde ${d.precioDesde} €.` : '';
+  // Coma y no «y»: algunas vías ya traen «y» dentro («N-II y A-2»).
+  const vias = d.vias?.length ? `, también en ${d.vias.slice(0, 2).join(', ')}` : '';
   const description =
     d.seo?.description ??
-    `${servicio} urgente en ${d.ciudadCorta} en ${d.minutos} min, 24 h. Desde ${d.precioDesde} €, precio cerrado antes de salir y sin seguro. Llama o escribe por WhatsApp.`.slice(
-      0,
+    recortar(
+      `${servicio} urgente en ${d.ciudadCorta} las 24 h${vias}.${cifras} Sin seguro y con precio cerrado antes de salir. Llama o WhatsApp.`,
       155,
     );
   return { title, description };
 }
 
-/** Datos estructurados: AutomotiveBusiness + Service + FAQPage. */
+/**
+ * Datos estructurados: WebSite + AutomotiveBusiness + Service (+ BreadcrumbList) + FAQPage.
+ * Negocio de área de servicio: sin `geo` ni dirección de local (no hay local al público).
+ * Precio solo cuando negocio lo ha confirmado (`valoresProvisionales: false`).
+ */
 export function jsonLd(opts: {
   path: string;
-  pagina: PaginaData;
+  pagina: PaginaData & { valoresProvisionales?: boolean };
   faqs: { q: string; a: string }[];
-  geo?: { lat: number; lng: number };
+  /** Municipios atendidos (solo ciudades, nunca barrios). */
   areas: string[];
 }) {
   const url = new URL(opts.path, SITE.url).href;
+  const esPortada = opts.path === '/';
+  const precioConfirmado = opts.pagina.valoresProvisionales === false;
+
+  const web = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#web`,
+    url: `${SITE.url}/`,
+    name: SITE.name,
+    inLanguage: 'es-ES',
+    publisher: { '@id': `${SITE.url}/#negocio` },
+  };
+
   const negocio: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'AutomotiveBusiness',
+    '@type': ['AutomotiveBusiness', 'EmergencyService'],
     '@id': `${SITE.url}/#negocio`,
     name: SITE.name,
-    url: SITE.url,
-    telephone: PHONE.e164,
+    legalName: LEGAL.razonSocial,
+    taxID: LEGAL.cif,
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/icon-512.png`,
     image: `${SITE.url}/og-gruas-urgente.jpg`,
-    priceRange: `Desde ${opts.pagina.precioDesde} €`,
+    telephone: PHONE.e164,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '00:00',
-      closes: '23:59',
+      closes: '23:59:59',
     },
     areaServed: opts.areas.map((a) => ({ '@type': 'City', name: a })),
     contactPoint: [
@@ -89,30 +124,44 @@ export function jsonLd(opts: {
       { '@type': 'ContactPoint', url: `https://wa.me/${WHATSAPP.number}`, contactType: 'customer service', areaServed: 'ES' },
     ],
   };
-  if (opts.geo) negocio.geo = { '@type': 'GeoCoordinates', latitude: opts.geo.lat, longitude: opts.geo.lng };
+  if (SAME_AS.length) negocio.sameAs = SAME_AS;
   // Valoración agregada solo si las reseñas reales están en la página.
   if (resenas.items.length && resenas.valoracion && resenas.total) {
     negocio.aggregateRating = { '@type': 'AggregateRating', ratingValue: resenas.valoracion, reviewCount: resenas.total };
   }
 
-  const servicio = {
+  const servicio: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: NOMBRE_SERVICIO[opts.pagina.servicio ?? 'remolque'] + ' urgente 24 h',
     name: `${NOMBRE_SERVICIO[opts.pagina.servicio ?? 'remolque']} en ${opts.pagina.ciudad}`,
     url,
     provider: { '@id': `${SITE.url}/#negocio` },
-    areaServed:
-      opts.path === '/'
-        ? { '@type': 'Country', name: 'España' }
-        : { '@type': 'City', name: opts.pagina.ciudad },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'EUR',
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.pagina.precioDesde, priceCurrency: 'EUR' },
-      availability: 'https://schema.org/InStock',
-    },
+    areaServed: esPortada
+      ? { '@type': 'Country', name: 'España' }
+      : {
+          '@type': 'City',
+          name: opts.pagina.ciudad,
+          containedInPlace: { '@type': 'AdministrativeArea', name: opts.pagina.provincia },
+        },
   };
+  if (precioConfirmado) {
+    servicio.offers = {
+      '@type': 'Offer',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.pagina.precioDesde, priceCurrency: 'EUR' },
+    };
+  }
+
+  const migas = esPortada
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: servicio.name, item: url },
+        ],
+      };
 
   const faq = {
     '@context': 'https://schema.org',
@@ -124,5 +173,5 @@ export function jsonLd(opts: {
     })),
   };
 
-  return [negocio, servicio, faq];
+  return [web, negocio, servicio, ...(migas ? [migas] : []), faq];
 }

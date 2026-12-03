@@ -10,7 +10,11 @@ const bcn = paginas.find((p) => p.id === 'grua-barcelona')!.data;
 
 // Portada nacional: habla de "tu ciudad" y del rango real de minutos de todas las ciudades.
 // ?ciudad=<slug> adapta el titular a una ciudad concreta (anuncios).
-const mins = paginas.filter((p) => p.data.tipo === 'ciudad').map((p) => p.data.minutos ?? DEFAULTS.minutos);
+// Solo cuentan los minutos confirmados por negocio; sin ninguno, no se promete tiempo.
+const mins = paginas
+  .filter((p) => p.data.tipo === 'ciudad' && !p.data.valoresProvisionales)
+  .map((p) => p.data.minutos ?? DEFAULTS.minutos);
+if (!mins.length) mins.push(DEFAULTS.minutos);
 const ciudadesData = paginas.filter((p) => p.data.tipo === 'ciudad').map((p) => p.data);
 const comunidades = [...new Set(ciudadesData.map((d) => d.comunidad))];
 const minMin = Math.min(...mins);
@@ -22,6 +26,7 @@ const pagina: PaginaData = {
   provincia: '',
   comunidad: '',
   minutos: minMin === maxMin ? minMin : `${minMin}–${maxMin}`,
+  minutosConfirmados: paginas.some((p) => p.data.tipo === 'ciudad' && !p.data.valoresProvisionales),
   precioDesde: bcn.precioDesde ?? DEFAULTS.precioDesde,
   intro: `Grúas Urgente es la grúa de urgencia para quien se queda parado y no quiere esperar al seguro. Trabajamos en ${ciudadesData.length} ciudades de ${comunidades.length} comunidades, de Barcelona a Sevilla y de Bilbao a Canarias, con precio cerrado antes de salir en todas.`,
   zonas: comunidades,
@@ -48,8 +53,9 @@ const pagina: PaginaData = {
   mensajeWhatsApp: 'Hola, necesito una grúa.',
 };
 
-const title = `Grúa urgente 24 h en toda España · Precio cerrado | ${SITE.name}`;
-const description = `Grúa urgente 24 h en toda España. En ${pagina.minutos} min en las principales ciudades, desde ${pagina.precioDesde} €, precio cerrado y sin seguro. Llama o escribe por WhatsApp.`;
+const title = `Grúa urgente 24 h en España, sin seguro | ${SITE.name}`;
+const description =
+  '¿Parado en carretera? Grúa urgente 24 h para coche, moto y furgoneta, sin seguro. Te damos el precio cerrado por teléfono antes de salir. Llama o WhatsApp.';
 const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
 const ld = jsonLd({
   path: '/',

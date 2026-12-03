@@ -40,6 +40,13 @@ export const TRACKING = {
   gtmServerUrl: import.meta.env.PUBLIC_GTM_SERVER_URL ?? '',
 };
 
+/**
+ * Perfiles oficiales de la marca (sameAs en el JSON-LD): Perfil de Empresa de
+ * Google, redes, directorios. Solo URLs reales y públicas de Grúas Urgente.
+ * PENDIENTE: añadirlos según se creen.
+ */
+export const SAME_AS: string[] = [];
+
 /** Valores por defecto de la portada cuando no llega ciudad en la URL. */
 export const DEFAULTS = {
   minutos: 30,

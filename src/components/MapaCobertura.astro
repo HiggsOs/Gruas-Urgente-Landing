@@ -22,6 +22,12 @@ const { enlaces, slugActual = '', comunidadInicial = '', mensajeWhatsApp } = Ast
 const slug = (c: string) =>
   c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Menor tiempo confirmado por negocio, o null si no hay ninguno (no se promete tiempo). */
+const minConfirmado = (lista: CiudadEnlace[]) => {
+  const m = lista.filter((e) => e.minutosConfirmados).map((e) => e.minutos);
+  return m.length ? Math.min(...m) : null;
+};
+
 const ciudades = enlaces
   .filter((e) => e.tipo === 'ciudad')
   .map((e) => ({ ...e, xy: proyecta([e.geo.lng, e.geo.lat]), c: slug(e.comunidad) }));
@@ -33,12 +39,12 @@ const comunidades = Object.entries(
   nombre,
   id: slug(nombre),
   lista,
-  min: Math.min(...lista.map((e) => e.minutos)),
+  min: minConfirmado(lista),
   zoom: encuadre(lista.map((e) => e.xy)),
 }));
 
 const inicial = comunidades.find((c) => c.nombre === comunidadInicial)?.id ?? 'todas';
-const minGlobal = Math.min(...ciudades.map((e) => e.minutos));
+const minGlobal = minConfirmado(ciudades);
 // Una ciudad por comunidad (la principal), para que el resumen recorra España.
 const destacadas = comunidades.map((c) => c.lista[0]).slice(0, 8);
 const nombreServicio = (s?: string) =>
@@ -118,14 +124,20 @@ const css = [
           {ciudades.length} ciudades
           <span class="cob-cifra-sub">en {comunidades.length} comunidades</span>
         </p>
-        <p class="cob-desde">Llegada desde <strong>{minGlobal} min</strong> · precio cerrado antes de salir</p>
+        <p class="cob-desde">
+          {minGlobal != null ? (
+            <>Llegada desde <strong>{minGlobal} min</strong> · precio cerrado antes de salir</>
+          ) : (
+            <><strong>24 h</strong> · te decimos el tiempo exacto al llamar</>
+          )}
+        </p>
         <ul class="cob-lista" role="list">
           {
             destacadas.map((e) => (
               <li>
                 <a href={`/${e.slug}/`} class="cob-fila" data-s={e.slug}>
                   <span class="cob-nombre">{e.ciudadCorta}</span>
-                  <span class="cob-min">{e.minutos}<small> min</small></span>
+                  <span class="cob-min">{e.minutosConfirmados ? <>{e.minutos}<small> min</small></> : '24 h'}</span>
                 </a>
               </li>
             ))
@@ -152,7 +164,8 @@ const css = [
             <p class="cob-cifra">
               {c.nombre}
               <span class="cob-cifra-sub">
-                {c.lista.length === 1 ? '1 ciudad' : `${c.lista.length} ciudades`} · llegada desde {c.min} min
+                {c.lista.length === 1 ? '1 ciudad' : `${c.lista.length} ciudades`}
+                {c.min != null ? ` · llegada desde ${c.min} min` : ' · 24 h'}
               </span>
             </p>
             <ul class="cob-lista" role="list">
@@ -168,7 +181,7 @@ const css = [
                   <li>
                     <a href={`/${e.slug}/`} class="cob-fila" data-s={e.slug}>
                       <span class="cob-nombre">{e.ciudadCorta}</span>
-                      <span class="cob-min">{e.minutos}<small> min</small></span>
+                      <span class="cob-min">{e.minutosConfirmados ? <>{e.minutos}<small> min</small></> : '24 h'}</span>
                     </a>
                   </li>
                 ),
