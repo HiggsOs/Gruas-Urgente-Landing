@@ -1,0 +1,128 @@
+---
+/**
+ * Guía: precio de una grúa. Búsquedas «precio grúa coche», «cuánto cuesta una grúa»,
+ * «grúa barata», «grúa de noche precio», y la diferencia con la grúa municipal.
+ * Solo datos confirmados por negocio (2026-12-03): desde 100 € = trayecto corto en la
+ * misma ciudad; moto y batería en Barcelona desde 80 €; recargo de noche, fin de semana
+ * y festivo (sin cifra publicada); sin tarifa por km publicada; pago al terminar.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { PAGO } from '../config/site';
+
+const path = '/precio-grua/';
+const faqs = [
+  {
+    q: '¿Cuánto cuesta una grúa para llevar el coche al taller?',
+    a: 'Desde 100 € si el taller está en la misma ciudad y el trayecto es corto. Si está más lejos, el precio sube con la distancia: dinos dónde estás y la dirección del taller y te damos el total cerrado.',
+  },
+  {
+    q: '¿Cobráis por kilómetro?',
+    a: 'No te damos una tarifa por kilómetro: te damos el precio total del trayecto, cerrado, antes de salir. Así sabes exactamente lo que vas a pagar.',
+  },
+  {
+    q: '¿Cuesta más de noche, en fin de semana o en festivo?',
+    a: 'Sí, hay recargo. Va incluido en el precio cerrado que te damos al llamar, nunca se añade al final.',
+  },
+  {
+    q: '¿Puede cambiar el precio cuando llega la grúa?',
+    a: 'No. El precio que te damos al llamar o por WhatsApp es el que pagas.',
+  },
+  {
+    q: '¿Cuánto cuesta una grúa para moto?',
+    a: 'En Barcelona, desde 80 €. En el resto de ciudades te damos el precio al llamar: dinos el modelo y adónde la llevamos.',
+  },
+  {
+    q: '¿Cómo y cuándo se paga?',
+    a: `Al terminar el servicio, con ${PAGO.formas}. No pedimos pago por adelantado y te damos factura.`,
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Precio de la grúa', servicio: 'Grúa urgente 24 h con precio cerrado', precioDesde: 80, faqs });
+---
+
+<Guia
+  title="Precio grúa: cuánto cuesta y de qué depende | Grúas Urgente"
+  description="Cuánto cuesta una grúa: desde 100 € en la misma ciudad, moto y batería en Barcelona desde 80 €. De qué depende el precio y por qué te lo damos cerrado."
+  path={path}
+  jsonLd={ld}
+  migas="Precio de la grúa"
+  h1={'Precio de una grúa: <span class="text-ambar">desde 100 €</span> y de qué depende'}
+  entradilla="Una grúa para coche cuesta desde 100 € en un trayecto corto dentro de la misma ciudad. El precio final depende de la distancia, el vehículo, dónde está y la hora. Te lo damos cerrado antes de salir y no cambia al llegar."
+  placas={['Desde 100 €', 'Moto y batería desde 80 €*', 'Precio cerrado']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, quiero saber el precio de una grúa."
+>
+  <h2>Precios desde</h2>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr><th scope="col">Servicio</th><th scope="col">Precio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Grúa para coche</strong><br />Trayecto corto dentro de la misma ciudad</td><td class="whitespace-nowrap font-semibold">Desde 100 €</td></tr>
+        <tr><td><strong>Grúa para moto</strong><br />En Barcelona</td><td class="whitespace-nowrap font-semibold">Desde 80 €</td></tr>
+        <tr><td><strong>Arranque de batería</strong><br />En Barcelona</td><td class="whitespace-nowrap font-semibold">Desde 80 €</td></tr>
+        <tr><td><strong>Furgoneta, autocaravana, eléctrico, tractor o maquinaria</strong><br />Según modelo, peso y medidas</td><td>Precio cerrado al llamar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-arcen">* Moto y arranque de batería: precio «desde» en Barcelona. En otras ciudades te lo damos al llamar. Los precios «desde» no incluyen el recargo de noche, fin de semana o festivo.</p>
+
+  <h2>De qué depende el precio</h2>
+  <h3>1. La distancia hasta el destino</h3>
+  <p>
+    Es lo que más cuenta. Los 100 € son para un trayecto corto dentro de la misma ciudad; si llevamos el coche a otra ciudad o a otra provincia, cuesta
+    más. No te damos una tarifa por kilómetro: te damos <strong>el total del trayecto</strong>, cerrado.
+  </p>
+  <h3>2. El vehículo</h3>
+  <p>
+    Un turismo o una moto no necesitan lo mismo que una furgoneta cargada, una autocaravana, un tractor o una carretilla elevadora. Para vehículos
+    grandes te pedimos modelo, peso aproximado y medidas, y con eso te damos el precio.
+  </p>
+  <h3>3. Dónde está</h3>
+  <p>
+    Un parking subterráneo con poca altura, una calle estrecha o de acceso restringido, o una autopista pueden cambiar la grúa que hay que llevar. Por eso
+    te preguntamos la planta y la altura del parking, o el punto kilométrico.
+  </p>
+  <h3>4. La hora y el día</h3>
+  <p>
+    De noche, en fin de semana y en festivo hay recargo. <strong>Va incluido en el precio que te damos</strong>, no se suma después.
+  </p>
+  <h3>5. Qué hay que hacer</h3>
+  <p>
+    Arrancar una batería o cambiar una rueda en el sitio no es lo mismo que remolcar el vehículo. Si al llegar el arranque no funciona y hay que llevar
+    el coche al taller, te lo decimos antes con el precio cerrado.
+  </p>
+
+  <h2>Qué es el precio cerrado</h2>
+  <p>
+    Es el precio total del servicio que pactamos al llamar: ir a por el vehículo, cargarlo y llevarlo al destino que nos digas. Te lo damos <strong>antes de salir</strong>, por teléfono o por WhatsApp, y es el que pagas al terminar. Sin suplementos al llegar.
+  </p>
+
+  <h2>Cómo saber tu precio en dos minutos</h2>
+  <p>Llámanos o escríbenos por WhatsApp con esto:</p>
+  <ul>
+    <li><strong>Dónde estás:</strong> la dirección o tu ubicación de WhatsApp. En autopista, el punto kilométrico y el sentido.</li>
+    <li><strong>Qué vehículo es:</strong> coche, moto, furgoneta… y el modelo si es grande o eléctrico.</li>
+    <li><strong>Qué le pasa:</strong> no arranca, pinchazo, accidente, no gira la dirección…</li>
+    <li><strong>Adónde lo llevamos:</strong> tu taller, tu casa u otra dirección.</li>
+  </ul>
+  <p>Con eso te damos el precio cerrado y un tiempo orientativo de llegada, y tú decides.</p>
+
+  <h2>Grúa privada o grúa municipal</h2>
+  <p>
+    No son lo mismo. La <strong>grúa municipal</strong> retira coches mal aparcados o abandonados por orden del ayuntamiento: no se la puede llamar por
+    una avería, y para recuperar el coche hay que pagar la tasa en el depósito municipal. Si la grúa municipal se ha llevado tu coche, tienes que
+    dirigirte a tu ayuntamiento; nosotros no podemos sacarlo del depósito.
+  </p>
+  <p>
+    Una <strong>grúa privada</strong> como la nuestra la pides tú cuando te quedas parado por una avería, un pinchazo o un accidente, y lleva el vehículo
+    adonde quieras.
+  </p>
+
+  <h2>¿Y si tengo seguro?</h2>
+  <p>
+    Si tu póliza incluye asistencia en carretera, normalmente la grúa no te cuesta nada dentro de lo que cubre. Si no la tienes, si tarda o si quieres
+    llevar el coche más lejos, puedes llamarnos: te damos factura para que pidas el reembolso si tu póliza lo permite. Te lo explicamos en <a href="/grua-sin-seguro/">grúa sin seguro</a>.
+  </p>
+</Guia>

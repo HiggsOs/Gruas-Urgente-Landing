@@ -5,6 +5,7 @@
  */
 import { Picture, Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import { GUIAS } from '../data/guias';
 import BotonLlamar from './BotonLlamar.astro';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import ConsentBanner from './ConsentBanner.astro';
@@ -706,6 +707,7 @@ const anio = new Date().getFullYear();
 
     <nav aria-label={t.pie.legalAria} class="md:pt-1">
       <ul class="grid gap-x-6 sm:grid-cols-2 md:grid-cols-1" role="list">
+        {lang === 'es' && !anuncio && GUIAS.map((g) => <li><a href={g.path} class="pie-enlace">{g.texto}</a></li>)}
         <li><a href="/aviso-legal/" class="pie-enlace">{t.pie.avisoLegal}</a></li>
         <li><a href="/privacidad/" class="pie-enlace">{t.pie.privacidad}</a></li>
         <li><a href="/cookies/" class="pie-enlace">{t.pie.cookies}</a></li>

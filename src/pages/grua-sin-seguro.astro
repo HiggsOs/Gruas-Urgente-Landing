@@ -1,0 +1,116 @@
+---
+/**
+ * Guía: grúa sin seguro. Búsquedas «grúa sin seguro», «asistencia en carretera sin seguro».
+ * Solo datos confirmados por negocio (2026-12-03): desde 100 € (trayecto corto en la
+ * ciudad), moto y batería en Barcelona desde 80 €, recargo de noche/fin de semana/festivo
+ * sin cifra publicada, sin tarifa por km, pago con tarjeta, Bizum o efectivo, bases en
+ * Cataluña y colaboradores en el resto de España, tiempos orientativos.
+ */
+import Guia from '../layouts/Guia.astro';
+import { jsonLdGuia } from '../lib/paginas';
+import { PAGO } from '../config/site';
+
+const path = '/grua-sin-seguro/';
+const faqs = [
+  {
+    q: '¿Me atendéis aunque no tenga seguro?',
+    a: 'Sí. No hace falta seguro ni asistencia en carretera: llamas o escribes, te damos el precio cerrado y salimos en cuanto lo confirmas.',
+  },
+  {
+    q: '¿Cuánto cuesta una grúa sin seguro?',
+    a: 'Desde 100 € en un trayecto corto dentro de la misma ciudad (moto y arranque de batería en Barcelona, desde 80 €). Si el destino está más lejos, si es de noche, fin de semana o festivo, o si el vehículo es grande, cuesta más: te decimos el total cerrado antes de salir.',
+  },
+  {
+    q: '¿Tengo que pagar por adelantado?',
+    a: `No. Pagas al terminar el servicio, con ${PAGO.formas}.`,
+  },
+  {
+    q: '¿Me dais factura?',
+    a: 'Sí, a tu nombre o al de tu empresa. Con ella puedes pedir el reembolso a tu aseguradora si tu póliza lo permite.',
+  },
+  {
+    q: '¿Cuesta más de noche o en festivo?',
+    a: 'Sí, de noche, en fin de semana y en festivo hay recargo. Va incluido en el precio cerrado que te damos al llamar, así que no hay sorpresas al final.',
+  },
+  {
+    q: 'Tengo seguro, pero la asistencia tarda mucho. ¿Puedo llamaros?',
+    a: 'Sí. Pagas el servicio y te damos factura. Antes de pedir el reembolso, pregunta a tu aseguradora en qué condiciones devuelve el importe de una grúa que no ha enviado ella.',
+  },
+];
+const ld = jsonLdGuia({ path, nombre: 'Grúa sin seguro', servicio: 'Grúa urgente sin seguro 24 h', precioDesde: 100, faqs });
+---
+
+<Guia
+  title="Grúa sin seguro 24 h, desde 100 € | Grúas Urgente"
+  description="Grúa sin seguro las 24 h: precio cerrado desde 100 € antes de salir y pagas al terminar, con tarjeta, Bizum o efectivo. Te damos factura. Llama o WhatsApp."
+  path={path}
+  jsonLd={ld}
+  migas="Grúa sin seguro"
+  h1={'Grúa sin seguro, <span class="text-ambar">24 h</span> y con precio cerrado'}
+  entradilla="Si te quedas parado y no tienes asistencia en carretera, o tu seguro no contesta, te mandamos una grúa igual. Te decimos el precio total antes de salir y pagas al terminar."
+  placas={['Desde 100 €', 'Precio cerrado', 'Pagas al terminar']}
+  faqs={faqs}
+  mensajeWhatsApp="Hola, necesito una grúa y no tengo seguro."
+>
+  <h2>Cómo pedir una grúa sin seguro</h2>
+  <ol>
+    <li><strong>Llama o escribe por WhatsApp.</strong> Atendemos las 24 horas, todos los días del año. Por WhatsApp puedes enviar tu ubicación con un toque.</li>
+    <li><strong>Cuéntanos tres cosas:</strong> dónde estás, qué le pasa al vehículo (no arranca, rueda pinchada, accidente…) y adónde quieres llevarlo: tu taller, tu casa u otro sitio.</li>
+    <li><strong>Te damos el precio cerrado y un tiempo orientativo de llegada.</strong> Si te parece bien, salimos. Si no, no pagas nada.</li>
+    <li><strong>Llegamos, cargamos el vehículo y lo dejamos donde nos digas.</strong> Pagas al terminar y te damos factura.</li>
+  </ol>
+
+  <h2>Cuánto cuesta</h2>
+  <p>
+    Una grúa sin seguro cuesta <strong>desde 100 €</strong> en un trayecto corto dentro de la misma ciudad. En Barcelona, la grúa para moto y el arranque de batería
+    cuestan desde 80 €.
+  </p>
+  <p>El precio sube cuando:</p>
+  <ul>
+    <li>el destino está más lejos (te damos el total del trayecto, no una tarifa por kilómetro);</li>
+    <li>es de noche, fin de semana o festivo (hay recargo, y va incluido en el precio que te damos);</li>
+    <li>el vehículo es grande o especial: furgoneta cargada, autocaravana, tractor o maquinaria;</li>
+    <li>la carga es complicada: un parking subterráneo con poca altura o una calle muy estrecha.</li>
+  </ul>
+  <p>
+    En todos los casos te damos <strong>un solo precio, cerrado, antes de salir</strong>, y es el que pagas. En la página del <a href="/precio-grua/">precio de la grúa</a> te explicamos con más detalle de qué depende.
+  </p>
+
+  <h2>Cuándo te conviene</h2>
+  <ul>
+    <li><strong>Tu póliza no incluye asistencia en carretera</strong>, o ya has gastado los servicios o los kilómetros que cubre.</li>
+    <li><strong>El seguro tarda</strong> y no puedes quedarte horas en el arcén, de noche o con niños en el coche.</li>
+    <li><strong>Quieres elegir el taller</strong> o llevar el coche más lejos de lo que cubre tu póliza.</li>
+    <li><strong>Es una moto, una furgoneta de trabajo o maquinaria</strong> que tu seguro no cubre igual que un turismo.</li>
+    <li><strong>No es una urgencia:</strong> quieres llevar un coche que no anda al taller o al desguace y prefieres saber el precio antes.</li>
+  </ul>
+
+  <h2>Grúa sin seguro o asistencia en carretera</h2>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr><th scope="col"></th><th scope="col">Grúa sin seguro</th><th scope="col">Asistencia del seguro</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Cómo se paga</th><td>Solo el servicio que usas, al terminar</td><td>Incluida en la póliza que pagas cada año</td></tr>
+        <tr><th scope="row">Precio</th><td>Cerrado antes de salir</td><td>Sin coste extra dentro de lo que cubre la póliza</td></tr>
+        <tr><th scope="row">Espera</th><td>Salimos en cuanto confirmas</td><td>Depende de la aseguradora y de su red de grúas</td></tr>
+        <tr><th scope="row">Destino</th><td>El que elijas, con su precio</td><td>Según los kilómetros y talleres que marque la póliza</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Si tienes asistencia y no tienes prisa, lo normal es usarla. Si no la tienes, si tarda o si no cubre lo que necesitas, una grúa privada con
+    precio cerrado te saca del apuro sin esperar.
+  </p>
+
+  <h2>Dónde trabajamos</h2>
+  <p>
+    En <a href="/grua-cataluna/">Cataluña</a> salen nuestras grúas desde Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans y Blanes. En el resto de
+    España te atiende una grúa de nuestra red de colaboradores, con el mismo precio cerrado que te damos nosotros.
+  </p>
+  <p>
+    Los tiempos son orientativos: unos 30–35 minutos cerca de nuestras bases y unos 45 minutos de media en el resto de España. Al llamar te decimos el
+    tiempo real según dónde estés y el tráfico. Tienes todas las ciudades en la <a href="/">portada</a>.
+  </p>
+</Guia>

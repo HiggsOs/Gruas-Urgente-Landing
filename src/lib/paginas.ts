@@ -102,31 +102,8 @@ export function seo(
   return { title, description };
 }
 
-/**
- * Datos estructurados: WebSite + AutomotiveBusiness + Service (+ BreadcrumbList) + FAQPage.
- * Negocio de área de servicio: sin `geo` ni dirección de local (no hay local al público).
- * Precio (Offer) solo cuando negocio lo ha confirmado (`precioConfirmado: true`).
- */
-export function jsonLd(opts: {
-  path: string;
-  pagina: PaginaData & { valoresProvisionales?: boolean; precioConfirmado?: boolean };
-  faqs: { q: string; a: string }[];
-  /** Municipios atendidos (solo ciudades, nunca barrios). */
-  areas: string[];
-  /** La página es de una comunidad (p. ej. Cataluña), no de un municipio. */
-  region?: boolean;
-  /** Página intermedia en las migas (p. ej. la comunidad). */
-  padre?: { name: string; path: string };
-  lang?: Lang;
-  /** Portada en el idioma de la página (migas). */
-  inicio?: string;
-}) {
-  const t = TEXTOS[opts.lang ?? 'es'];
-  const nombre = t.nombreServicio[opts.pagina.servicio ?? 'remolque'];
-  const url = new URL(opts.path, SITE.url).href;
-  const esPortada = opts.path === '/';
-  const precioConfirmado = opts.pagina.precioConfirmado === true;
-
+/** WebSite + negocio (AutomotiveBusiness/EmergencyService), comunes a todas las páginas. */
+function nodosBase(areaServed: unknown): [Record<string, unknown>, Record<string, unknown>] {
   const web = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -154,7 +131,7 @@ export function jsonLd(opts: {
       opens: '00:00',
       closes: '23:59:59',
     },
-    areaServed: opts.areas.map((a) => ({ '@type': 'City', name: a })),
+    areaServed,
     contactPoint: [
       { '@type': 'ContactPoint', telephone: PHONE.e164, contactType: 'emergency', areaServed: 'ES', availableLanguage: ['es'] },
       { '@type': 'ContactPoint', url: `https://wa.me/${WHATSAPP.number}`, contactType: 'customer service', areaServed: 'ES' },
@@ -165,6 +142,35 @@ export function jsonLd(opts: {
   if (resenas.items.length && resenas.valoracion && resenas.total) {
     negocio.aggregateRating = { '@type': 'AggregateRating', ratingValue: resenas.valoracion, reviewCount: resenas.total };
   }
+  return [web, negocio];
+}
+
+/**
+ * Datos estructurados: WebSite + AutomotiveBusiness + Service (+ BreadcrumbList) + FAQPage.
+ * Negocio de área de servicio: sin `geo` ni dirección de local (no hay local al público).
+ * Precio (Offer) solo cuando negocio lo ha confirmado (`precioConfirmado: true`).
+ */
+export function jsonLd(opts: {
+  path: string;
+  pagina: PaginaData & { valoresProvisionales?: boolean; precioConfirmado?: boolean };
+  faqs: { q: string; a: string }[];
+  /** Municipios atendidos (solo ciudades, nunca barrios). */
+  areas: string[];
+  /** La página es de una comunidad (p. ej. Cataluña), no de un municipio. */
+  region?: boolean;
+  /** Página intermedia en las migas (p. ej. la comunidad). */
+  padre?: { name: string; path: string };
+  lang?: Lang;
+  /** Portada en el idioma de la página (migas). */
+  inicio?: string;
+}) {
+  const t = TEXTOS[opts.lang ?? 'es'];
+  const nombre = t.nombreServicio[opts.pagina.servicio ?? 'remolque'];
+  const url = new URL(opts.path, SITE.url).href;
+  const esPortada = opts.path === '/';
+  const precioConfirmado = opts.pagina.precioConfirmado === true;
+
+  const [web, negocio] = nodosBase(opts.areas.map((a) => ({ '@type': 'City', name: a })));
 
   const servicio: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -213,4 +219,47 @@ export function jsonLd(opts: {
   };
 
   return [web, negocio, servicio, ...(migas ? [migas] : []), faq];
+}
+
+/**
+ * Datos estructurados de una guía (/precio-grua/, /grua-sin-seguro/):
+ * WebSite + negocio + Service con precio mínimo confirmado + migas + FAQPage.
+ */
+export function jsonLdGuia(opts: {
+  path: string;
+  nombre: string;
+  servicio: string;
+  precioDesde: number;
+  faqs: { q: string; a: string }[];
+}) {
+  const url = new URL(opts.path, SITE.url).href;
+  const espana = { '@type': 'Country', name: 'España' };
+  const [web, negocio] = nodosBase(espana);
+  const servicio = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: opts.servicio,
+    name: opts.nombre,
+    url,
+    provider: { '@id': `${SITE.url}/#negocio` },
+    areaServed: espana,
+    offers: {
+      '@type': 'Offer',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.precioDesde, priceCurrency: 'EUR' },
+    },
+  };
+  const migas = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Inicio', item: `${SITE.url}/` },
+      { name: opts.nombre, item: url },
+    ].map((m, i) => ({ '@type': 'ListItem', position: i + 1, ...m })),
+  };
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: opts.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+  return [web, negocio, servicio, migas, faq];
 }

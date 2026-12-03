@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../config/site';
 import { getPaginasPublicadas, getTraducciones, HUBS } from '../lib/paginas';
+import { GUIAS } from '../data/guias';
 import { IDIOMAS, rutaEn } from '../i18n/textos';
 import { HUB_CATALUNA } from '../data/hubCataluna';
 
@@ -12,6 +13,7 @@ export const GET: APIRoute = async () => {
   const urls = [
     '/',
     ...Object.values(HUBS).map((h) => h.path),
+    ...GUIAS.map((g) => g.path),
     ...paginas.map((p) => `/${p.id}/`),
     ...otros.filter((l) => HUB_CATALUNA[l]).map((l) => HUB_CATALUNA[l]!.path),
     ...traducidas.flatMap(([l, slugs]) => slugs.filter((s) => paginas.some((p) => p.id === s)).map((s) => rutaEn(l, `/${s}/`))),
