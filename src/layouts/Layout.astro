@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { SITE, TRACKING } from '../config/site';
 import { FOTO_HERO, FOTO_HERO_ANCHOS } from '../config/fotoHero';
+import { TEXTOS, type Lang } from '../i18n/textos';
 
 interface Props {
   title: string;
@@ -16,9 +17,18 @@ interface Props {
   landingTipo?: 'organica' | 'anuncio';
   /** Precarga la foto del bloque principal (LCP) desde el <head>. Solo en las landings. */
   precargarFotoHero?: boolean;
+  /** Idioma de la página. */
+  lang?: Lang;
+  /**
+   * Versiones de esta misma página en cada idioma (incluida esta), para hreflang.
+   * La castellana hace también de x-default.
+   */
+  alternates?: { lang: Lang; path: string }[];
 }
 
-const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica', precargarFotoHero = false } = Astro.props;
+const { title, description, path, ogImage, noindex = false, jsonLd = [], landingTipo = 'organica', precargarFotoHero = false, lang = 'es', alternates = [] } = Astro.props;
+const t = TEXTOS[lang];
+const xDefault = alternates.find((a) => a.lang === 'es');
 // Mismas variantes AVIF que el <Picture> del bloque principal (mismas URL): el navegador
 // empieza a bajarla con la primera línea del HTML, sin esperar a llegar al <img>.
 const fotoHero = precargarFotoHero ? await getImage({ src: FOTO_HERO, format: 'avif', widths: FOTO_HERO_ANCHOS }) : null;
@@ -30,19 +40,21 @@ const gtmSrc = TRACKING.gtmId
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={TEXTOS[a.lang].htmlLang} href={new URL(a.path, SITE.url).href} />)}
+    {alternates.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.path, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#16181D" />
     <meta name="format-detection" content="telephone=no" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

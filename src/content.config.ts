@@ -47,4 +47,28 @@ const paginas = defineCollection({
   }),
 });
 
-export const collections = { paginas };
+/**
+ * Traducción de una página de `paginas`: traducciones/<lang>/<slug>.json.
+ * Solo los textos; minutos, precio, geo, tipo y orden salen de la página castellana.
+ */
+const traducciones = defineCollection({
+  loader: glob({ pattern: '*/*.json', base: './src/content/traducciones' }),
+  schema: z.object({
+    ciudad: z.string(),
+    ciudadCorta: z.string(),
+    intro: z.string(),
+    zonas: z.array(z.string()).min(4),
+    vias: z.array(z.string()).min(2),
+    consejo: z.object({ titulo: z.string(), texto: z.string() }),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).min(2),
+    mensajeWhatsApp: z.string(),
+    seo: z
+      .object({
+        title: z.string().max(60).optional(),
+        description: z.string().max(155).optional(),
+      })
+      .default({}),
+  }),
+});
+
+export const collections = { paginas, traducciones };

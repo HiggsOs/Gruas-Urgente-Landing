@@ -8,6 +8,7 @@ import type { CiudadEnlace } from './Landing.astro';
 import Icon from './Icon.astro';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import { telHref } from '../config/site';
+import { TEXTOS, rutaEn, type Lang } from '../i18n/textos';
 import { MAPA_W, MAPA_H, SILUETA, RECUADRO, proyecta, encuadre } from '../lib/mapa';
 
 interface Props {
@@ -16,8 +17,15 @@ interface Props {
   /** Comunidad abierta al cargar (la de la página); vacío = toda España */
   comunidadInicial?: string;
   mensajeWhatsApp?: string;
+  lang?: Lang;
+  /** Slugs con versión en `lang`: se enlaza a esa versión; el resto, a la castellana. */
+  traducidas?: string[];
 }
-const { enlaces, slugActual = '', comunidadInicial = '', mensajeWhatsApp } = Astro.props;
+const { enlaces, slugActual = '', comunidadInicial = '', mensajeWhatsApp, lang = 'es', traducidas = [] } = Astro.props;
+const t = TEXTOS[lang].mapa;
+const tb = TEXTOS[lang].botones;
+const href = (s: string) => (traducidas.includes(s) ? rutaEn(lang, `/${s}/`) : `/${s}/`);
+const nombreComunidad = (c: string) => t.comunidades?.[c] ?? c;
 
 const slug = (c: string) =>
   c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -47,8 +55,10 @@ const inicial = comunidades.find((c) => c.nombre === comunidadInicial)?.id ?? 't
 const minGlobal = minConfirmado(ciudades);
 // Una ciudad por comunidad (la principal), para que el resumen recorra España.
 const destacadas = comunidades.map((c) => c.lista[0]).slice(0, 8);
-const nombreServicio = (s?: string) =>
-  s === 'moto' ? 'Grúa para moto' : s === 'furgoneta' ? 'Grúa para furgoneta' : 'Arranque de batería';
+const nombreServicio = (s?: string) => {
+  const n = TEXTOS[lang].nombreServicio;
+  return s === 'moto' ? n.moto : s === 'furgoneta' ? n.furgoneta : n.bateria;
+};
 
 // Reglas por comunidad y por ciudad (zoom, puntos activos, panel, resaltado al pasar por la lista).
 const css = [
@@ -98,16 +108,16 @@ const css = [
     </div>
 
       <fieldset class="cob-selector">
-        <legend class="cob-leyenda">Elige tu comunidad</legend>
+        <legend class="cob-leyenda">{t.eligeComunidad}</legend>
         <div class="cob-chips">
           <input type="radio" name="cob" id="cob-todas" class="sr-only" checked={inicial === 'todas'} />
-          <label for="cob-todas" class="cob-chip">Toda España</label>
+          <label for="cob-todas" class="cob-chip">{t.todaEspana}</label>
           {
             comunidades.map((c) => (
               <>
                 <input type="radio" name="cob" id={`cob-${c.id}`} class="sr-only" checked={inicial === c.id} />
                 <label for={`cob-${c.id}`} class="cob-chip">
-                  {c.nombre}
+                  {nombreComunidad(c.nombre)}
                   <span class="cob-chip-n">{c.lista.length}</span>
                 </label>
               </>
@@ -121,21 +131,21 @@ const css = [
       <!-- Paneles: uno visible cada vez -->
       <div class="cob-panel" data-c="todas">
         <p class="cob-cifra">
-          {ciudades.length} ciudades
-          <span class="cob-cifra-sub">en {comunidades.length} comunidades</span>
+          {t.ciudades(ciudades.length)}
+          <span class="cob-cifra-sub">{t.enComunidades(comunidades.length)}</span>
         </p>
         <p class="cob-desde">
           {minGlobal != null ? (
-            <>Llegada desde <strong>{minGlobal} min</strong> · precio cerrado antes de salir</>
+            <><strong>{t.llegadaDesde(minGlobal)}</strong> · {t.precioCerrado}</>
           ) : (
-            <><strong>24 h</strong> · te decimos el tiempo exacto al llamar</>
+            <><strong>24 h</strong> · {t.sinTiempoGlobal}</>
           )}
         </p>
         <ul class="cob-lista" role="list">
           {
             destacadas.map((e) => (
               <li>
-                <a href={`/${e.slug}/`} class="cob-fila" data-s={e.slug}>
+                <a href={href(e.slug)} class="cob-fila" data-s={e.slug}>
                   <span class="cob-nombre">{e.ciudadCorta}</span>
                   <span class="cob-min">{e.minutosConfirmados ? <>{e.minutos}<small> min</small></> : '24 h'}</span>
                 </a>
@@ -148,7 +158,7 @@ const css = [
             <ul class="cob-servicios" role="list">
               {servicios.map((e) => (
                 <li>
-                  <a href={`/${e.slug}/`} class="cob-servicio" aria-current={e.slug === slugActual ? 'page' : undefined}>
+                  <a href={href(e.slug)} class="cob-servicio" aria-current={e.slug === slugActual ? 'page' : undefined}>
                     {nombreServicio(e.servicio)}
                   </a>
                 </li>
@@ -162,10 +172,10 @@ const css = [
         comunidades.map((c) => (
           <div class="cob-panel" data-c={c.id}>
             <p class="cob-cifra">
-              {c.nombre}
+              {nombreComunidad(c.nombre)}
               <span class="cob-cifra-sub">
-                {c.lista.length === 1 ? '1 ciudad' : `${c.lista.length} ciudades`}
-                {c.min != null ? ` · llegada desde ${c.min} min` : ' · 24 h'}
+                {t.ciudades(c.lista.length)}
+                {c.min != null ? ` · ${t.llegadaDesde(c.min)}` : ' · 24 h'}
               </span>
             </p>
             <ul class="cob-lista" role="list">
@@ -174,12 +184,12 @@ const css = [
                   <li>
                     <span class="cob-fila cob-fila-actual" aria-current="page" data-s={e.slug}>
                       <span class="cob-nombre">{e.ciudadCorta}</span>
-                      <span class="cob-min">Estás aquí</span>
+                      <span class="cob-min">{t.estasAqui}</span>
                     </span>
                   </li>
                 ) : (
                   <li>
-                    <a href={`/${e.slug}/`} class="cob-fila" data-s={e.slug}>
+                    <a href={href(e.slug)} class="cob-fila" data-s={e.slug}>
                       <span class="cob-nombre">{e.ciudadCorta}</span>
                       <span class="cob-min">{e.minutosConfirmados ? <>{e.minutos}<small> min</small></> : '24 h'}</span>
                     </a>
@@ -192,12 +202,12 @@ const css = [
       }
 
       <div class="cob-fuera">
-        <p><strong>¿Tu pueblo no sale?</strong> Dinos dónde estás y te damos al momento la hora de llegada y el precio cerrado.</p>
+        <p><strong>{t.fueraTitulo}</strong> {t.fueraTexto}</p>
         <div class="mt-3 flex gap-2">
           <a href={telHref} class="btn btn-llamar !min-h-12 flex-1 !px-4 !text-lg" data-call data-pos="cobertura">
-            <Icon name="phone" size={18} /> Llamar
+            <Icon name="phone" size={18} /> {tb.llamar}
           </a>
-          <BotonWhatsApp posicion="cobertura" mensaje={mensajeWhatsApp} texto="WhatsApp" class="!min-h-12 flex-1 !px-4 !text-lg" />
+          <BotonWhatsApp posicion="cobertura" mensaje={mensajeWhatsApp} texto={tb.whatsapp} class="!min-h-12 flex-1 !px-4 !text-lg" />
         </div>
       </div>
     </div>

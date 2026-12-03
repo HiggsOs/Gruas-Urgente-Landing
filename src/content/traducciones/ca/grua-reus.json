@@ -1,0 +1,36 @@
+{
+  "ciudad": "Reus",
+  "ciudadCorta": "Reus",
+  "intro": "Reus mou trànsit cap a l'aeroport, la costa i l'interior per la T-11, la C-14 i l'N-420. Si el cotxe se t'atura, et donem preu i hora d'arribada en la mateixa trucada.",
+  "zonas": [
+    "Centre",
+    "Mas Pellicer",
+    "Barri Fortuny",
+    "Sant Josep Obrer",
+    "Mas Abelló",
+    "Mas Iglesias",
+    "Polígon Agro-Reus",
+    "Aeroport de Reus"
+  ],
+  "vias": [
+    "T-11",
+    "C-14",
+    "N-420",
+    "A-7"
+  ],
+  "consejo": {
+    "titulo": "Si vas a l'aeroport",
+    "texto": "Si et quedes aturat camí de l'aeroport de Reus, digues-nos l'hora del vol: t'ajudem a decidir entre portar el cotxe al taller o deixar-lo en un aparcament."
+  },
+  "faqs": [
+    {
+      "q": "Cobriu els pobles del Baix Camp?",
+      "a": "Sí: Cambrils, Riudoms, Vila-seca, la Selva del Camp. Preu segons el punt exacte."
+    },
+    {
+      "q": "Recolliu motos a Reus?",
+      "a": "Sí, en plataforma amb subjecció per a moto."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Reus."
+}

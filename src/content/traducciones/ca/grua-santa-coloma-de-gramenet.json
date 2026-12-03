@@ -1,0 +1,37 @@
+{
+  "ciudad": "Santa Coloma de Gramenet",
+  "ciudadCorta": "Santa Coloma",
+  "intro": "Santa Coloma té carrers estrets i amb pendent, i la Ronda de Dalt passa just al costat. Venim amb la grua adequada al carrer on siguis i amb el preu tancat.",
+  "zonas": [
+    "Centre",
+    "Fondo",
+    "Singuerlín",
+    "Santa Rosa",
+    "Raval",
+    "Llatí",
+    "Can Franquesa",
+    "Can Mariner",
+    "Riu Besòs"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "C-31",
+    "Avinguda de la Pallaressa",
+    "Avinguda de Santa Coloma"
+  ],
+  "consejo": {
+    "titulo": "Carrers estrets",
+    "texto": "Si el cotxe és en un carrer estret de Singuerlín o el Fondo, digues-nos si hi ha cotxes aparcats a banda i banda. Així portem la grua que hi cap i no perdem temps."
+  },
+  "faqs": [
+    {
+      "q": "Arribeu ràpid a Santa Coloma des de Barcelona?",
+      "a": "Sí, per la Ronda de Dalt. Et diem el temps d'arribada real quan truques."
+    },
+    {
+      "q": "Quant costa?",
+      "a": "Preu tancat abans de sortir, segons on ets i on vas."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Santa Coloma."
+}

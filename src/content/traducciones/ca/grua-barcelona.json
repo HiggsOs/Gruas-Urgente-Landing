@@ -1,0 +1,44 @@
+{
+  "ciudad": "Barcelona",
+  "ciudadCorta": "Barcelona",
+  "intro": "A Barcelona la majoria d'avaries ens arriben des de les Rondes, la Diagonal i els pàrquings de barri. Sortim cap a tu amb el preu ja tancat per telèfon, sense esperar que l'assegurança obri l'expedient.",
+  "zonas": [
+    "Eixample",
+    "Gràcia",
+    "Sants-Montjuïc",
+    "Sant Martí i Poblenou",
+    "Les Corts",
+    "Sarrià-Sant Gervasi",
+    "Horta-Guinardó",
+    "Nou Barris",
+    "Sant Andreu",
+    "Ciutat Vella",
+    "Zona Franca"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "Ronda Litoral (B-10)",
+    "Avinguda Diagonal",
+    "Gran Via de les Corts Catalanes",
+    "Accessos A-2 i C-31"
+  ],
+  "consejo": {
+    "titulo": "Si et pares a les Rondes",
+    "texto": "No et quedis al costat del cotxe. Posa els intermitents, posa't l'armilla, surt pel costat del voral i espera darrere de la tanca. Quan ens truquis, digues-nos la Ronda, el sentit i l'última sortida que has passat."
+  },
+  "faqs": [
+    {
+      "q": "Podeu treure el meu cotxe d'un pàrquing subterrani a Barcelona?",
+      "a": "Digues-nos quan truquis l'alçada lliure del pàrquing i a quina planta és el cotxe. Amb això et confirmem si hi entra la grua o com el traiem, i el preu abans de sortir."
+    },
+    {
+      "q": "Em porteu a un taller fora de Barcelona?",
+      "a": "Sí. Et donem el preu tancat del trajecte complet fins al teu taller, sigui a l'àrea metropolitana o en una altra província."
+    },
+    {
+      "q": "Arribeu igual a Ciutat Vella amb carrers tallats?",
+      "a": "Sí. En carrers d'accés restringit acordem amb tu el punt de càrrega més proper perquè el cotxe surti sense multes ni esperes."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Barcelona."
+}

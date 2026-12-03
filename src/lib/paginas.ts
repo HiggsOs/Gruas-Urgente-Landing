@@ -2,6 +2,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { LEGAL, PHONE, SAME_AS, SITE, WHATSAPP } from '../config/site';
 import type { CiudadEnlace, PaginaData } from '../components/Landing.astro';
 import resenas from '../data/resenas.json';
+import { IDIOMAS, TEXTOS, type Lang } from '../i18n/textos';
+import { HUB_CATALUNA } from '../data/hubCataluna';
 
 export type Pagina = CollectionEntry<'paginas'>;
 
@@ -21,12 +23,39 @@ export async function getPaginasPublicadas(): Promise<Pagina[]> {
 
 /** Páginas de comunidad (hub): sus ciudades enlazan a ellas y las llevan en las migas. */
 export const HUBS: Record<string, { path: string; name: string; texto: string }> = {
-  Cataluña: { path: '/grua-cataluna/', name: 'Grúa en Cataluña', texto: 'Ver grúa urgente en toda Cataluña →' },
+  Cataluña: { path: HUB_CATALUNA.es!.path, name: HUB_CATALUNA.es!.nombreMigas, texto: HUB_CATALUNA.es!.enlace },
 };
 
 /** Datos de la plantilla: los minutos solo se prometen si negocio los ha confirmado. */
 export function datosLanding(p: Pagina): PaginaData {
   return { ...p.data, minutosConfirmados: !p.data.valoresProvisionales };
+}
+
+/* ---------------- Idiomas ---------------- */
+
+export type Traduccion = CollectionEntry<'traducciones'>['data'];
+
+/** Traducciones de un idioma, por slug de la página castellana. */
+export async function getTraducciones(lang: Lang): Promise<Map<string, Traduccion>> {
+  if (lang === 'es') return new Map();
+  const tr = await getCollection('traducciones', (e) => e.id.startsWith(`${lang}/`));
+  return new Map(tr.map((e) => [e.id.slice(lang.length + 1), e.data]));
+}
+
+/** Todas las traducciones: slug → idiomas en los que existe (sin el castellano). */
+export async function idiomasPorSlug(): Promise<Map<string, Lang[]>> {
+  const tr = await getCollection('traducciones');
+  const m = new Map<string, Lang[]>();
+  for (const e of tr) {
+    const [lang, slug] = e.id.split('/') as [Lang, string];
+    m.set(slug, [...(m.get(slug) ?? []), lang]);
+  }
+  return m;
+}
+
+/** Datos de la plantilla en otro idioma: textos de la traducción, cifras de la castellana. */
+export function datosTraducidos(p: Pagina, tr: Traduccion): PaginaData & { valoresProvisionales: boolean } {
+  return { ...datosLanding(p), ...tr, valoresProvisionales: p.data.valoresProvisionales };
 }
 
 export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
@@ -45,38 +74,27 @@ export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
   }));
 }
 
-const NOMBRE_SERVICIO: Record<string, string> = {
-  moto: 'Grúa para moto',
-  furgoneta: 'Grúa para furgoneta',
-  bateria: 'Arranque de batería',
-  rueda: 'Cambio de rueda',
-  remolque: 'Grúa',
-};
-
 /** Recorta en la última palabra completa sin pasar de `max` caracteres. */
 function recortar(texto: string, max: number) {
   if (texto.length <= max) return texto;
   return texto.slice(0, texto.lastIndexOf(' ', max)).replace(/[\s,.;:·–-]+$/, '') + '.';
 }
 
-export function seo(d: PaginaData & { seo?: { title?: string; description?: string }; valoresProvisionales?: boolean }) {
-  const servicio = NOMBRE_SERVICIO[d.servicio ?? 'remolque'];
-  const candidatos = [
-    `${servicio} en ${d.ciudadCorta} 24 h, sin seguro | ${SITE.name}`,
-    `${servicio} en ${d.ciudadCorta} 24 h | ${SITE.name}`,
-    `${servicio} en ${d.ciudadCorta} 24 h`,
-  ];
+export function seo(
+  d: PaginaData & { seo?: { title?: string; description?: string }; valoresProvisionales?: boolean },
+  lang: Lang = 'es',
+) {
+  const t = TEXTOS[lang];
+  const servicio = t.nombreServicio[d.servicio ?? 'remolque'];
+  const candidatos = t.seo.title(servicio, d.ciudadCorta, SITE.name);
   const title = d.seo?.title ?? candidatos.find((t) => t.length <= 60) ?? candidatos[2];
   // Minutos y precio solo en la descripción cuando negocio los ha confirmado.
-  const cifras = d.valoresProvisionales === false ? ` Llegamos en unos ${d.minutos} min, desde ${d.precioDesde} €.` : '';
+  const cifras = d.valoresProvisionales === false ? t.seo.cifras(d.minutos, d.precioDesde) : '';
   // Coma y no «y»: algunas vías ya traen «y» dentro («N-II y A-2»).
-  const vias = d.vias?.length ? `, también en ${d.vias.slice(0, 2).join(', ')}` : '';
+  const vias = d.vias?.length ? t.seo.tambienEn(d.vias.slice(0, 2)) : '';
   const description =
     d.seo?.description ??
-    recortar(
-      `${servicio} urgente en ${d.ciudadCorta} las 24 h${vias}.${cifras} Sin seguro y con precio cerrado antes de salir. Llama o WhatsApp.`,
-      155,
-    );
+    recortar(t.seo.description({ servicio, ciudad: d.ciudadCorta, vias, cifras }), 155);
   return { title, description };
 }
 
@@ -95,7 +113,12 @@ export function jsonLd(opts: {
   region?: boolean;
   /** Página intermedia en las migas (p. ej. la comunidad). */
   padre?: { name: string; path: string };
+  lang?: Lang;
+  /** Portada en el idioma de la página (migas). */
+  inicio?: string;
 }) {
+  const t = TEXTOS[opts.lang ?? 'es'];
+  const nombre = t.nombreServicio[opts.pagina.servicio ?? 'remolque'];
   const url = new URL(opts.path, SITE.url).href;
   const esPortada = opts.path === '/';
   const precioConfirmado = opts.pagina.valoresProvisionales === false;
@@ -106,7 +129,7 @@ export function jsonLd(opts: {
     '@id': `${SITE.url}/#web`,
     url: `${SITE.url}/`,
     name: SITE.name,
-    inLanguage: 'es-ES',
+    inLanguage: IDIOMAS.map((l) => TEXTOS[l].htmlLang),
     publisher: { '@id': `${SITE.url}/#negocio` },
   };
 
@@ -129,7 +152,7 @@ export function jsonLd(opts: {
     },
     areaServed: opts.areas.map((a) => ({ '@type': 'City', name: a })),
     contactPoint: [
-      { '@type': 'ContactPoint', telephone: PHONE.e164, contactType: 'emergency', areaServed: 'ES', availableLanguage: ['es', 'ca'] },
+      { '@type': 'ContactPoint', telephone: PHONE.e164, contactType: 'emergency', areaServed: 'ES', availableLanguage: ['es'] },
       { '@type': 'ContactPoint', url: `https://wa.me/${WHATSAPP.number}`, contactType: 'customer service', areaServed: 'ES' },
     ],
   };
@@ -142,8 +165,8 @@ export function jsonLd(opts: {
   const servicio: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: NOMBRE_SERVICIO[opts.pagina.servicio ?? 'remolque'] + ' urgente 24 h',
-    name: `${NOMBRE_SERVICIO[opts.pagina.servicio ?? 'remolque']} en ${opts.pagina.ciudad}`,
+    serviceType: t.servicioUrgente(nombre),
+    name: t.servicioEn(nombre, opts.pagina.ciudad),
     url,
     provider: { '@id': `${SITE.url}/#negocio` },
     areaServed: esPortada
@@ -163,13 +186,13 @@ export function jsonLd(opts: {
     };
   }
 
-  const migas = esPortada
+  const migas = esPortada || opts.path === opts.inicio
     ? null
     : {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { name: 'Inicio', item: `${SITE.url}/` },
+          { name: t.inicio, item: new URL(opts.inicio ?? '/', SITE.url).href },
           ...(opts.padre ? [{ name: opts.padre.name, item: new URL(opts.padre.path, SITE.url).href }] : []),
           { name: servicio.name as string, item: url },
         ].map((m, i) => ({ '@type': 'ListItem', position: i + 1, ...m })),

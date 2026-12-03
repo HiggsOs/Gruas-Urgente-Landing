@@ -1,0 +1,41 @@
+{
+  "ciudad": "Barcelona i àrea metropolitana",
+  "ciudadCorta": "Barcelona",
+  "intro": "Una moto avariada a Barcelona no es pot empènyer per la Diagonal. La carreguem en plataforma, subjecta amb cintes i falca de roda, i la portem al teu taller o a casa amb preu tancat.",
+  "zonas": [
+    "Barcelona ciutat",
+    "L'Hospitalet",
+    "Badalona",
+    "Cornellà",
+    "Esplugues",
+    "Sant Adrià",
+    "Santa Coloma",
+    "El Prat",
+    "Sant Cugat"
+  ],
+  "vias": [
+    "Rondes de Barcelona",
+    "Avinguda Diagonal",
+    "C-31 i C-32",
+    "A-2"
+  ],
+  "consejo": {
+    "titulo": "Abans que arribi la grua",
+    "texto": "Aparta la moto de la calçada si la pots moure sense risc, treu el casc i els objectes del baül i tingues a mà la clau del cadenat o del bloqueig de disc."
+  },
+  "faqs": [
+    {
+      "q": "Recolliu escúters, motos grans i trail?",
+      "a": "Sí. Digues-nos el model i la cilindrada quan truquis per portar la subjecció adequada."
+    },
+    {
+      "q": "I si la moto és en un pàrquing de motos o amb cadenat?",
+      "a": "Necessitem la clau del cadenat o del bloqueig. Si la moto és en un pàrquing, digues-nos la planta i l'accés."
+    },
+    {
+      "q": "Quant costa una grua per a moto a Barcelona?",
+      "a": "Et donem el preu tancat quan truques, segons on és la moto i on va."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua per a moto a Barcelona."
+}

@@ -1,0 +1,38 @@
+{
+  "ciudad": "Cornellà de Llobregat",
+  "ciudadCorta": "Cornellà",
+  "intro": "Cornellà és cruïlla de l'A-2, la B-23 i la Ronda de Dalt: si et quedes aturat aquí, el trànsit no espera. Sortim amb el preu tancat i et traiem de la via.",
+  "zonas": [
+    "Centre",
+    "Almeda",
+    "Sant Ildefons",
+    "Fontsanta-Fatjó",
+    "Gavarra",
+    "Riera",
+    "Les Planes",
+    "Polígon Almeda",
+    "Entorn de l'RCDE Stadium"
+  ],
+  "vias": [
+    "B-23",
+    "A-2",
+    "Ronda de Dalt (B-20)",
+    "C-245",
+    "Ronda Litoral (B-10)"
+  ],
+  "consejo": {
+    "titulo": "Dies de partit",
+    "texto": "Amb partit a l'RCDE Stadium els accessos es tallen. Si et quedes a la zona, digues-nos el carrer i el número més proper i busquem l'accés lliure."
+  },
+  "faqs": [
+    {
+      "q": "Em recolliu al Baix Llobregat fora de Cornellà?",
+      "a": "Sí: Sant Joan Despí, Esplugues, Sant Boi, el Prat. Et donem el preu segons el punt exacte."
+    },
+    {
+      "q": "S'ha de pagar per avançat?",
+      "a": "No. Et diem el preu tancat abans de sortir i pagues quan acabem el servei."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Cornellà."
+}

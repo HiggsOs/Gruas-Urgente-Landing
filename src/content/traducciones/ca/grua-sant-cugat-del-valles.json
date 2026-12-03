@@ -1,0 +1,37 @@
+{
+  "ciudad": "Sant Cugat del Vallès",
+  "ciudadCorta": "Sant Cugat",
+  "intro": "Entre l'AP-7, la C-16 i els Túnels de Vallvidrera, Sant Cugat rep molt trànsit d'entrada i sortida de Barcelona. Arribem a urbanitzacions i polígons amb preu tancat.",
+  "zonas": [
+    "Centre",
+    "Mira-sol",
+    "Valldoreix",
+    "La Floresta",
+    "Les Planes",
+    "Volpelleres",
+    "Can Sant Joan",
+    "Sant Joan",
+    "Polígon Can Calopa"
+  ],
+  "vias": [
+    "AP-7",
+    "C-16 i Túnels de Vallvidrera",
+    "B-30",
+    "BP-1417"
+  ],
+  "consejo": {
+    "titulo": "Avaria als Túnels de Vallvidrera",
+    "texto": "Dins del túnel no surtis a la calçada: fes servir el pal SOS i segueix les indicacions del personal del túnel. Quan et treguin, truca'ns i et recollim a la sortida."
+  },
+  "faqs": [
+    {
+      "q": "Arribeu a les urbanitzacions de Valldoreix i la Floresta?",
+      "a": "Sí. Digues-nos el carrer exacte o comparteix la ubicació: alguns carrers tenen noms semblants."
+    },
+    {
+      "q": "Recolliu cotxes elèctrics?",
+      "a": "Sí, en plataforma i sense arrossegar les rodes. Digues-nos el model quan truquis."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Sant Cugat."
+}

@@ -1,0 +1,42 @@
+{
+  "ciudad": "Terrassa",
+  "ciudadCorta": "Terrassa",
+  "intro": "Tenim grua a Terrassa. A Terrassa moltes avaries passen a la C-58, a la B-40 o als polígons industrials dels afores. Atenem cotxes, motos i furgonetes de repartiment amb preu tancat abans de sortir.",
+  "zonas": [
+    "Centre",
+    "Ca n'Aurell",
+    "Can Palet",
+    "Sant Pere",
+    "La Maurina",
+    "Can Boada",
+    "Torre-sana",
+    "Les Fonts",
+    "Sant Llorenç",
+    "Polígon Santa Margarida"
+  ],
+  "vias": [
+    "C-58",
+    "B-40 (Autovia Orbital)",
+    "C-16",
+    "N-150"
+  ],
+  "consejo": {
+    "titulo": "Avaria a la C-58",
+    "texto": "A la C-58 entre Terrassa i Sabadell gairebé no hi ha voral en alguns trams. Surt del cotxe per la dreta i espera fora de la calçada. Digues-nos el punt quilomètric o l'última sortida."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a Terrassa?",
+      "a": "Sí, tenim grua a Terrassa i sortim d'aquí cap a Sabadell, Rubí, Sant Cugat i la resta del Vallès. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Recolliu furgonetes als polígons de Terrassa?",
+      "a": "Sí, furgonetes de repartiment incloses. Digues-nos model i si va carregada per donar-te el preu exacte."
+    },
+    {
+      "q": "Em porteu de Terrassa a un taller de Barcelona?",
+      "a": "Sí, amb el preu del trajecte complet tancat abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Terrassa."
+}

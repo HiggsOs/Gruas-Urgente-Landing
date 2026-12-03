@@ -1,0 +1,40 @@
+{
+  "ciudad": "Blanes i Costa Brava sud",
+  "ciudadCorta": "Blanes",
+  "intro": "Tenim grua a Blanes. A Blanes, Lloret i Tossa l'estiu multiplica les avaries: calor, embussos i aparcaments plens. Arribem a la costa amb preu tancat i et traiem de la carretera.",
+  "zonas": [
+    "Blanes",
+    "Lloret de Mar",
+    "Tossa de Mar",
+    "Malgrat de Mar",
+    "Palafolls",
+    "Pineda de Mar",
+    "Fenals",
+    "Sa Palomera"
+  ],
+  "vias": [
+    "C-32",
+    "N-II",
+    "GI-600",
+    "GI-682 Blanes–Lloret–Tossa"
+  ],
+  "consejo": {
+    "titulo": "A la carretera de revolts de Tossa",
+    "texto": "A la GI-682 no et quedis en un revolt: avança si pots fins a un apartador, posa el triangle i truca des de fora del cotxe."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a Blanes?",
+      "a": "Sí, tenim grua a Blanes i sortim d'aquí cap a Lloret, Tossa, Malgrat i Pineda. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Treballeu a l'agost i festius a la costa?",
+      "a": "Sí, 24 h els 365 dies. En temporada alta et diem el temps real d'arribada quan truques."
+    },
+    {
+      "q": "Recolliu autocaravanes?",
+      "a": "Digues-nos model i llargada i et confirmem la grua i el preu."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Blanes."
+}

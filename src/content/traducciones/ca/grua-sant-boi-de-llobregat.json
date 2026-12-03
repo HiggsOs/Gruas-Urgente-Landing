@@ -1,0 +1,35 @@
+{
+  "ciudad": "Sant Boi de Llobregat",
+  "ciudadCorta": "Sant Boi",
+  "intro": "Sant Boi és entre la C-32, la C-245 i l'entrada a la Ronda Litoral, amb molt trànsit de polígon a primera hora. Et donem el preu tancat per telèfon i sortim des del Baix Llobregat.",
+  "zonas": [
+    "Centre",
+    "Marianao",
+    "Casablanca",
+    "Camps Blancs",
+    "Ciutat Cooperativa",
+    "Molí Nou",
+    "Vinyets"
+  ],
+  "vias": [
+    "C-32",
+    "C-245",
+    "Ronda Litoral (B-10)",
+    "A-2 (enllaç per Sant Feliu)"
+  ],
+  "consejo": {
+    "titulo": "Si se t'atura a la C-245",
+    "texto": "És una via amb molt trànsit i pocs vorals: si pots, surt a un carrer lateral o a una benzinera abans d'aturar-te del tot. Llums d'emergència, armilla i espera fora del cotxe."
+  },
+  "faqs": [
+    {
+      "q": "Recolliu furgonetes de repartiment als polígons?",
+      "a": "Sí. Digues-nos el model i si va carregada, i et diem el preu tancat abans de sortir."
+    },
+    {
+      "q": "Treballeu de nit a Sant Boi?",
+      "a": "Sí, 24 h cada dia. Et diem el temps exacte quan truques."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Sant Boi."
+}

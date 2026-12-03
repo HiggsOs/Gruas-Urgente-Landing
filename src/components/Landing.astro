@@ -12,6 +12,7 @@ import MapaCobertura from './MapaCobertura.astro';
 import GruaAnimada from './GruaAnimada.astro';
 import { PHONE, LEGAL, SITE, telHref } from '../config/site';
 import { faqsGenerales } from '../lib/faqs';
+import { TEXTOS, rutaEn, type Lang } from '../i18n/textos';
 import resenas from '../data/resenas.json';
 
 import logoClaro from '../assets/logo-gruas-urgente-light.png';
@@ -76,31 +77,26 @@ interface Props {
   anuncio?: boolean;
   /** Enlace a la página de la comunidad (p. ej. /grua-cataluna/) en el directorio de ciudades. */
   hub?: { href: string; texto: string };
+  /** Idioma de la página (castellano por defecto). */
+  lang?: Lang;
+  /** Versiones en otros idiomas de esta página, para el selector de idioma. */
+  idiomas?: { lang: Lang; href: string }[];
+  /** Slugs con versión en el idioma de la página (el directorio enlaza a esa versión). */
+  traducidas?: string[];
 }
 
-const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false, hub } = Astro.props;
+const { pagina, esPortada = false, slugActual = '', enlaces, anuncio = false, hub, lang = 'es', idiomas = [], traducidas = [] } = Astro.props;
+const t = TEXTOS[lang];
 const { minutos, precioDesde, ciudadCorta } = pagina;
 // Solo se promete un tiempo cuando negocio lo ha confirmado; si no, "24 h" y el tiempo exacto al llamar.
 const conTiempo = pagina.minutosConfirmados === true;
 
 /* ---------- Titular (coherencia con el anuncio) ---------- */
 // nowrap: la cifra de la promesa nunca se parte ("24 / H").
-const ambar = (t: string) => `<span class="whitespace-nowrap text-ambar">${t}</span>`;
+const ambar = (s: string) => `<span class="whitespace-nowrap text-ambar">${s}</span>`;
 /** Titulares de ciudad. `m` = minutos confirmados, o null para no prometer tiempo. */
-const titularesCiudad = (m: string | number | null, p: string | number, c: string): Record<string, string> => {
-  const en = (s: string) => (m == null ? `${s} urgente ${ambar('24 h')} en ${c}` : `${s} en ${ambar(`${m} min`)} en ${c}`);
-  return {
-    remolque: en('Grúa'),
-    moto: en('Grúa para moto'),
-    furgoneta: en('Grúa para furgoneta'),
-    bateria: m == null ? `Arranque de batería ${ambar('24 h')} en ${c}` : en('Arranque de batería'),
-    rueda: m == null ? `Cambio de rueda ${ambar('24 h')} en ${c}` : en('Cambio de rueda'),
-    electrico: en('Grúa para eléctricos'),
-    tractor: `Grúa para tractores ${ambar('24 h')} en ${c}`,
-    maquinaria: `Traslado de maquinaria ${ambar('24 h')} en ${c}`,
-    sinseguro: `Grúa sin seguro ${ambar(`desde ${p} €`)} en ${c}`,
-  };
-};
+const titularesCiudad = (m: string | number | null, p: string | number, c: string): Record<string, string> =>
+  t.titulares(m, p, c, ambar);
 const titularPorServicio = titularesCiudad(conTiempo ? minutos : null, precioDesde, ciudadCorta);
 // Portada nacional: el gancho es la cobertura; los minutos se concretan por ciudad en el texto.
 const titularNacional: Record<string, string> = {
@@ -137,104 +133,41 @@ const ciudadesPortada = esPortada
   : {};
 
 /* ---------- Servicios ---------- */
-const enCiudad = esPortada ? '' : ` en ${ciudadCorta}`;
-const servicios = [
-  {
-    id: 'remolque',
-    titulo: 'Remolque y traslado',
-    texto: 'Avería o accidente: cargamos el coche en plataforma y lo llevamos a tu taller, a casa o al depósito.',
-    foto: fotoPlataforma,
-    alt: 'Grúa de plataforma con un coche cargado en la calle',
-    icon: 'tow' as const,
-    msg: `Hola, necesito una grúa para remolcar mi coche${enCiudad}.`,
-  },
-  {
-    id: 'bateria',
-    titulo: 'Arranque de batería',
-    texto: 'Si no arranca, lo intentamos en el sitio con arrancador. Si no es la batería, lo remolcamos.',
-    foto: fotoBateria,
-    alt: 'Pinzas de arranque conectadas a la batería de un coche',
-    icon: 'battery' as const,
-    msg: `Hola, mi coche no arranca (batería)${enCiudad}.`,
-  },
-  {
-    id: 'rueda',
-    titulo: 'Cambio de rueda',
-    texto: 'Pinchazo o reventón: cambiamos la rueda por tu repuesto o llevamos el coche al taller.',
-    foto: fotoRueda,
-    alt: 'Coche levantado con un gato para cambiar una rueda pinchada',
-    icon: 'wheel' as const,
-    msg: `Hola, tengo un pinchazo y necesito cambiar la rueda${enCiudad}.`,
-  },
-  {
-    id: 'moto',
-    titulo: 'Grúa para motos',
-    texto: 'Scooters, trail y motos grandes, sujetas con cinchas y calzo de rueda.',
-    foto: fotoMoto,
-    alt: 'Motorista llamando por teléfono junto a su moto averiada en la carretera',
-    icon: 'moto' as const,
-    msg: `Hola, necesito una grúa para moto${enCiudad}.`,
-  },
-  {
-    id: 'furgoneta',
-    titulo: 'Grúa para furgonetas',
-    texto: 'Furgonetas de reparto y camperizadas. Dinos modelo y carga y te damos el precio.',
-    foto: fotoFurgoneta,
-    alt: 'Furgoneta blanca averiada cargada en una grúa de plataforma',
-    icon: 'van' as const,
-    msg: `Hola, necesito una grúa para furgoneta${enCiudad}.`,
-  },
-  {
-    id: 'electrico',
-    titulo: 'Coches eléctricos e híbridos',
-    texto: 'Sin batería o con avería: lo subimos entero a la plataforma, sin arrastrar las ruedas, como pide el fabricante.',
-    foto: fotoElectrico,
-    alt: 'Coche eléctrico conectado a un cargador en la calle',
-    icon: 'bolt' as const,
-    msg: `Hola, necesito una grúa para un coche eléctrico${enCiudad}.`,
-  },
-  {
-    id: 'tractor',
-    titulo: 'Tractores y maquinaria agrícola',
-    texto: 'Tractores, cosechadoras y aperos, del campo al taller o a otra finca. Dinos modelo y peso y te damos el precio.',
-    foto: fotoAgricola,
-    alt: 'Cosechadora roja junto a un campo de maíz',
-    icon: 'tractor' as const,
-    msg: `Hola, necesito trasladar un tractor o maquinaria agrícola${enCiudad}.`,
-  },
-  {
-    id: 'maquinaria',
-    titulo: 'Toros y maquinaria industrial',
-    texto: 'Carretillas elevadoras (toros), miniexcavadoras y maquinaria de obra o de almacén. Dinos modelo y medidas y te damos el precio.',
-    foto: fotoIndustrial,
-    alt: 'Operario con casco en la cabina de una máquina de obra, en un almacén con palés',
-    icon: 'forklift' as const,
-    msg: `Hola, necesito trasladar una carretilla elevadora o maquinaria industrial${enCiudad}.`,
-  },
-];
+const enCiudad = esPortada ? '' : t.enCiudad(ciudadCorta);
+const FOTOS_SERVICIO = {
+  remolque: { foto: fotoPlataforma, icon: 'tow' as const },
+  bateria: { foto: fotoBateria, icon: 'battery' as const },
+  rueda: { foto: fotoRueda, icon: 'wheel' as const },
+  moto: { foto: fotoMoto, icon: 'moto' as const },
+  furgoneta: { foto: fotoFurgoneta, icon: 'van' as const },
+  electrico: { foto: fotoElectrico, icon: 'bolt' as const },
+  tractor: { foto: fotoAgricola, icon: 'tractor' as const },
+  maquinaria: { foto: fotoIndustrial, icon: 'forklift' as const },
+};
+const servicios = (Object.keys(FOTOS_SERVICIO) as (keyof typeof FOTOS_SERVICIO)[]).map((id) => {
+  const s = t.servicios[id];
+  return { id, ...FOTOS_SERVICIO[id], titulo: s.titulo, texto: s.texto, alt: s.alt, msg: s.msg(enCiudad) };
+});
 // En páginas de servicio, ese servicio va primero.
 if (pagina.servicio) {
   servicios.sort((a, b) => (a.id === pagina.servicio ? -1 : b.id === pagina.servicio ? 1 : 0));
 }
 
 /* ---------- Galería de servicios reales ---------- */
-const galeria = [
-  { foto: fotoDeportivo, alt: 'Deportivo descapotable cargado en grúa de plataforma', pie: 'Traslado de deportivo' },
-  { foto: fotoFurgoCarga, alt: 'Furgoneta pequeña cargada en grúa de plataforma', pie: 'Furgoneta averiada' },
-  { foto: fotoMonovolumen, alt: 'Monovolumen negro cargado en grúa con conos de seguridad', pie: 'Monovolumen al taller' },
-  { foto: fotoAutocaravana, alt: 'Autocaravana sobre grúa de plataforma', pie: 'Autocaravana' },
-  { foto: fotoPequeno, alt: 'Utilitario rojo sobre la plataforma de la grúa', pie: 'Utilitario averiado' },
-];
+const galeria = [fotoDeportivo, fotoFurgoCarga, fotoMonovolumen, fotoAutocaravana, fotoPequeno].map((foto, i) => ({
+  foto,
+  ...t.galeria[i],
+}));
 
 /* ---------- Preguntas frecuentes ---------- */
-const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
+const faqs = [...pagina.faqs, ...faqsGenerales(pagina, lang)];
 
 
 const tieneResenas = Array.isArray(resenas.items) && resenas.items.length > 0;
 const anio = new Date().getFullYear();
 ---
 
-<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ambar focus:px-4 focus:py-3 focus:text-asfalto">Saltar al contenido</a>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-ambar focus:px-4 focus:py-3 focus:text-asfalto">{t.saltar}</a>
 
 <!-- 1. Cabecera -->
 <header class="cabecera sobre-asfalto sticky top-0 z-40 bg-asfalto text-linea">
@@ -244,15 +177,32 @@ const anio = new Date().getFullYear();
         <Image src={logoClaro} width={116} densities={[1, 2]} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
       </span>
     ) : (
-      <a href="/" class="shrink-0" aria-label="Grúas Urgente, inicio">
-        <Image src={logoClaro} width={116} densities={[1, 2]} alt="Grúas Urgente" class="h-10 w-auto" loading="eager" format="webp" />
+      <a href={rutaEn(lang, '/')} class="shrink-0" aria-label={t.inicioAria}>
+        <Image src={logoClaro} width={116} densities={[1, 2]} alt="Grúas Urgente" class={idiomas.length > 0 ? 'h-8 w-auto sm:h-10' : 'h-10 w-auto'} loading="eager" format="webp" />
       </a>
     )}
-    <div class="flex items-center gap-5">
+    <div class="flex items-center gap-2 md:gap-5">
+      {!anuncio && idiomas.length > 0 && (
+        <nav aria-label="Idioma / Language" class="flex items-center">
+          {idiomas.map((i) => (
+            <a
+              href={i.href}
+              hreflang={TEXTOS[i.lang].htmlLang}
+              lang={TEXTOS[i.lang].htmlLang}
+              aria-current={i.lang === lang ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-11 min-w-9 sm:min-w-11 items-center justify-center font-display text-lg font-bold tracking-wide no-underline',
+                i.lang === lang ? 'text-ambar' : 'text-linea/70 hover:text-linea',
+              ]}
+              title={TEXTOS[i.lang].nombre}
+            >{i.lang.toUpperCase()}</a>
+          ))}
+        </nav>
+      )}
       <a href={telHref} class="hidden font-display text-2xl font-bold tracking-wide text-linea no-underline hover:text-ambar lg:block" data-call data-pos="cabecera_numero">
         {PHONE.display}
       </a>
-      <BotonLlamar posicion="cabecera" variante="compacto" class="!min-h-12 !px-4 !text-xl" />
+      <BotonLlamar posicion="cabecera" variante="compacto" lang={lang} class="!min-h-12 !px-3 sm:!px-4 !text-xl" />
     </div>
   </div>
 </header>
@@ -332,14 +282,14 @@ const anio = new Date().getFullYear();
           })();
         </script>
 
-        <ul style="--i:1" class="h-entra -mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label="Condiciones del servicio">
+        <ul style="--i:1" class="h-entra -mx-4 mt-4 grid grid-cols-2 border-t-2 border-linea text-center font-display text-lg leading-5 md:grid-cols-3 font-bold uppercase md:-mx-6 md:mt-6 md:text-xl lg:mx-0 lg:mt-7 lg:flex lg:flex-wrap lg:gap-2 lg:border-t-0 lg:text-xl" aria-label={t.condicionesAria}>
           <li class="flex items-center justify-center gap-1.5 border-r-2 border-linea px-2 py-3 md:border-r-0 lg:gap-2 lg:rounded-[4px] lg:border-2 lg:border-r-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2"><Icon name="clock" size={18} class="shrink-0" />{esPortada ? (
             <span><span class="in-data-ciudad:hidden">365 días al año</span><span class="hidden in-data-ciudad:inline">24 h · 365 días</span></span>
           ) : (
-            <span>24 h · 365 días</span>
+            <span>{t.h24_365}</span>
           )}</li>
-          <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2 lg:rounded-[4px] lg:border-2 lg:border-ambar lg:bg-asfalto lg:px-3.5 lg:py-2"><span>Desde <span data-precio-txt>{precioDesde}</span> €</span></li>
-          <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0 lg:rounded-[4px] lg:border-2 lg:border-t-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2">Precio cerrado</li>
+          <li class="flex items-center justify-center border-linea px-2 py-3 text-ambar md:border-x-2 lg:rounded-[4px] lg:border-2 lg:border-ambar lg:bg-asfalto lg:px-3.5 lg:py-2"><span set:html={t.desdePrecio(`<span data-precio-txt>${precioDesde}</span>`)} /></li>
+          <li class="col-span-2 flex items-center justify-center border-t-2 border-linea px-2 py-3 md:col-span-1 md:border-t-0 lg:rounded-[4px] lg:border-2 lg:border-t-2 lg:border-linea/60 lg:bg-asfalto lg:px-3.5 lg:py-2">{t.precioCerrado}</li>
         </ul>
         </div>
         </div>
@@ -359,18 +309,14 @@ const anio = new Date().getFullYear();
             </span>
           )}
           <span class:list={[esPortada && 'hidden in-data-ciudad:inline']}>
-            <strong class="font-semibold">Sin seguro, sin esperas, precio cerrado antes de salir.</strong>
-            <span class="text-niebla-osc">
-              {conTiempo
-                ? ' Te decimos cuánto cuesta por teléfono y no cambia.'
-                : ' Te decimos el tiempo exacto al llamar, y el precio, que no cambia.'}
-            </span>
+            <strong class="font-semibold">{t.subtitulo.fuerte}</strong>
+            <span class="text-niebla-osc">{conTiempo ? t.subtitulo.conTiempo : t.subtitulo.sinTiempo}</span>
           </span>
         </p>
 
         <div style="--i:3" class="h-entra mt-6 grid gap-3 sm:max-w-md md:max-w-none lg:mt-9 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-0">
-          <BotonLlamar posicion="bloque_principal" class="baliza w-full !min-h-16 !text-2xl lg:relative lg:!min-h-20 lg:rounded-none lg:rounded-l-[6px] lg:!text-[1.75rem] lg:focus-visible:z-10" />
-          <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !min-h-14 lg:relative lg:!min-h-20 lg:rounded-none lg:focus-visible:z-10" />
+          <BotonLlamar posicion="bloque_principal" lang={lang} class="baliza w-full !min-h-16 !text-2xl lg:relative lg:!min-h-20 lg:rounded-none lg:rounded-l-[6px] lg:!text-[1.75rem] lg:focus-visible:z-10" />
+          <BotonWhatsApp posicion="bloque_principal" mensaje={pagina.mensajeWhatsApp} texto={t.botones.escribirWhatsApp} class="w-full !min-h-14 lg:relative lg:!min-h-20 lg:rounded-none lg:focus-visible:z-10" />
           <button
             type="button"
             class="flex min-h-12 items-center justify-center gap-2 rounded-[6px] border-2 border-[#3a3e47] px-4 text-base font-semibold text-linea hover:border-niebla-osc disabled:opacity-60 lg:relative lg:min-h-20 lg:rounded-none lg:rounded-r-[6px] lg:border-2 lg:border-l-0 lg:border-[#3a3e47] lg:bg-asfalto lg:text-lg lg:hover:border-niebla-osc lg:focus-visible:z-10"
@@ -379,7 +325,7 @@ const anio = new Date().getFullYear();
             data-msg={pagina.mensajeWhatsApp}
           >
             <Icon name="pin" size={20} class="text-ambar" />
-            <span data-ubicacion-txt>Enviar mi ubicación</span>
+            <span data-ubicacion-txt>{t.botones.enviarUbicacion}</span>
           </button>
           <p class="sr-only" role="status" aria-live="polite" data-ubicacion-estado></p>
         </div>
@@ -394,7 +340,7 @@ const anio = new Date().getFullYear();
           fallbackFormat="jpg"
           widths={FOTO_HERO_ANCHOS}
           sizes="100vw"
-          alt="Grúa de plataforma con un turismo negro cargado, lista para salir"
+          alt={t.altFotoHero}
           class="h-foto aspect-[4/3] w-full object-cover md:aspect-[16/10] lg:aspect-auto lg:h-full lg:object-[70%_30%]"
           loading="eager"
           fetchpriority="high"
@@ -424,20 +370,14 @@ const anio = new Date().getFullYear();
     <div class="mx-auto max-w-6xl px-4 md:px-6">
       <div class="grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
         <div class="revela min-w-0">
-          <h2 id="confianza" class="h2">Grúas reales. Precio claro desde la primera llamada.</h2>
+          <h2 id="confianza" class="h2">{t.confianza.titulo}</h2>
           <ul class="mt-6 space-y-5">
-            <li class="flex gap-3">
-              <Icon name="euro" class="mt-0.5 shrink-0 text-autopista" />
-              <p><strong class="font-semibold">Precio cerrado antes de salir.</strong> Te lo decimos por teléfono o WhatsApp. Lo que te decimos es lo que pagas.</p>
-            </li>
-            <li class="flex gap-3">
-              <Icon name="shield" class="mt-0.5 shrink-0 text-autopista" />
-              <p><strong class="font-semibold">Con o sin seguro.</strong> No esperas a que la aseguradora abra expediente: salimos en cuanto confirmas.</p>
-            </li>
-            <li class="flex gap-3">
-              <Icon name="clock" class="mt-0.5 shrink-0 text-autopista" />
-              <p><strong class="font-semibold">24 horas, 365 días.</strong> Noches, fines de semana y festivos. Te decimos el tiempo de llegada real al llamar.</p>
-            </li>
+            {(['euro', 'shield', 'clock'] as const).map((icono, i) => (
+              <li class="flex gap-3">
+                <Icon name={icono} class="mt-0.5 shrink-0 text-autopista" />
+                <p><strong class="font-semibold">{t.confianza.puntos[i].fuerte}</strong> {t.confianza.puntos[i].texto}</p>
+              </li>
+            ))}
           </ul>
 
           {
@@ -448,20 +388,20 @@ const anio = new Date().getFullYear();
                   <span class="flex text-ambar" aria-hidden="true">
                     {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={20} />)}
                   </span>
-                  <span class="text-sm text-arcen">{resenas.total} reseñas en Google</span>
+                  <span class="text-sm text-arcen">{t.confianza.resenasEnGoogle(resenas.total ?? 0)}</span>
                 </span>
               </div>
             ) : (
               <a href={resenas.perfilUrl} class="mt-8 inline-flex min-h-12 items-center gap-2 font-semibold text-autopista underline" rel="noopener nofollow" target="_blank">
                 <Icon name="star" size={20} class="text-ambar" />
-                Ver nuestras reseñas en Google
+                {t.confianza.verResenas}
               </a>
             )
           }
         </div>
 
         <div class="revela min-w-0" style="--i:1">
-          <ul class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0" aria-label="Fotos de servicios realizados">
+          <ul class="-mx-4 flex snap-x snap-mandatory scroll-pl-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0" aria-label={t.confianza.fotosAria}>
             {
               galeria.map((g, i) => (
                 <li class:list={['w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto', i < 2 ? 'md:col-span-3' : 'md:col-span-2']}>
@@ -494,7 +434,7 @@ const anio = new Date().getFullYear();
           <ul class="mt-10 grid gap-4 md:grid-cols-3">
             {resenas.items.map((r: any, i: number) => (
               <li class="revela rounded-[6px] border border-borde p-5" style={`--i:${i}`}>
-                <p class="flex text-ambar" aria-label={`${r.estrellas} de 5 estrellas`}>
+                <p class="flex text-ambar" aria-label={t.confianza.estrellas(r.estrellas)}>
                   {Array.from({ length: r.estrellas }).map(() => <Icon name="star" size={18} />)}
                 </p>
                 <blockquote class="mt-3">“{r.texto}”</blockquote>
@@ -512,7 +452,7 @@ const anio = new Date().getFullYear();
   <!-- 4. Servicios -->
   <section class="bg-niebla py-12 md:py-20" aria-labelledby="servicios">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
-      <h2 id="servicios" class="revela h2 max-w-xl">Qué te solucionamos en <span data-ciudad-txt>{ciudadCorta}</span></h2>
+      <h2 id="servicios" class="revela h2 max-w-xl" set:html={t.serviciosTitulo(ciudadCorta)} />
       <ul class="mt-8 divide-y divide-borde overflow-hidden rounded-[6px] border border-borde bg-linea">
         {
           servicios.map((s, i) => (
@@ -538,9 +478,9 @@ const anio = new Date().getFullYear();
               </div>
               <div class="col-span-2 flex gap-2 md:col-span-1 md:flex-col">
                 <a href={telHref} class="btn btn-llamar !min-h-12 flex-1 !px-4 !text-lg" data-call data-pos={`servicio_${s.id}`}>
-                  <Icon name="phone" size={18} /> Llamar
+                  <Icon name="phone" size={18} /> {t.botones.llamar}
                 </a>
-                <BotonWhatsApp posicion={`servicio_${s.id}`} mensaje={s.msg} texto="WhatsApp" class="!min-h-12 flex-1 !px-4 !text-lg" />
+                <BotonWhatsApp posicion={`servicio_${s.id}`} mensaje={s.msg} texto={t.botones.whatsapp} class="!min-h-12 flex-1 !px-4 !text-lg" />
               </div>
             </li>
           ))
@@ -552,14 +492,10 @@ const anio = new Date().getFullYear();
   <!-- 5. Cómo funciona -->
   <section class="sobre-asfalto bg-asfalto py-12 text-linea md:py-20" aria-labelledby="como">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
-      <h2 id="como" class="revela h2">Cómo funciona</h2>
+      <h2 id="como" class="revela h2">{t.comoFunciona.titulo}</h2>
       <ol class="mt-8 grid gap-0 md:grid-cols-3 md:gap-8">
         {
-          [
-            { t: 'Llamas o escribes', d: 'Nos dices dónde estás y qué le pasa al vehículo. Si quieres, compartes tu ubicación por WhatsApp.' },
-            { t: 'Te damos precio cerrado', d: 'Antes de salir sabes cuánto cuesta y cuándo llegamos. Sin sorpresas al final.' },
-            { t: 'Llegamos y lo resolvemos', d: 'Arrancamos, cambiamos la rueda o cargamos el vehículo y lo llevamos adonde nos digas.' },
-          ].map((p, i) => (
+          t.comoFunciona.pasos.map((p, i) => (
             <li class="revela relative grid grid-cols-[3.5rem_1fr] gap-4 pb-8 last:pb-0 md:block md:pb-0" style={`--i:${i}`}>
               <span class="font-display text-[3.5rem] leading-none font-extrabold text-ambar" aria-hidden="true">{i + 1}</span>
               {i < 2 && <span class="paso-guia absolute top-16 bottom-2 left-[1.05rem] w-[3px] bg-[repeating-linear-gradient(to_bottom,#3a3e47_0_10px,transparent_10px_18px)] md:hidden" aria-hidden="true" />}
@@ -580,7 +516,7 @@ const anio = new Date().getFullYear();
       <div class="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
         <div class="revela">
           <h2 id="cobertura" class="h2 text-balance">
-            {esPortada ? `Dónde trabajamos: zonas y vías` : pagina.tipo === 'servicio' ? `Dónde te recogemos` : `Grúa en ${pagina.ciudad}: zonas y vías`}
+            {esPortada ? `Dónde trabajamos: zonas y vías` : pagina.tipo === 'servicio' ? t.cobertura.tituloServicio : t.cobertura.tituloCiudad(pagina.ciudad)}
           </h2>
           <p class="mt-4 max-w-[60ch]">{pagina.intro}</p>
         </div>
@@ -596,7 +532,7 @@ const anio = new Date().getFullYear();
       <!-- Ficha: una fila por dato, rótulo a la izquierda -->
       <dl class="revela mt-10 md:mt-12">
         <div class="grid gap-3 border-t-2 border-asfalto py-5 md:grid-cols-[13rem_1fr] md:gap-8">
-          <dt class="font-display text-xl leading-7 font-bold uppercase">Carreteras y accesos</dt>
+          <dt class="font-display text-xl leading-7 font-bold uppercase">{t.cobertura.carreteras}</dt>
           <dd>
             <ul class="flex flex-wrap gap-2" role="list">
               {pagina.vias.map((v) => <li class="ruta">{v}</li>)}
@@ -605,7 +541,7 @@ const anio = new Date().getFullYear();
         </div>
         {!esPortada && (
           <div class="grid gap-3 border-t border-borde py-5 md:grid-cols-[13rem_1fr] md:gap-8">
-            <dt class="font-display text-xl leading-7 font-bold uppercase">Zonas</dt>
+            <dt class="font-display text-xl leading-7 font-bold uppercase">{t.cobertura.zonas}</dt>
             <dd>
               <ul class="flex flex-wrap gap-2" role="list">
                 {pagina.zonas.map((z) => <li class="zona">{z}</li>)}
@@ -617,15 +553,15 @@ const anio = new Date().getFullYear();
 
       <!-- Cobertura interactiva: mapa + selector de comunidad (no en la versión de anuncio: serían salidas) -->
       {!anuncio && <nav aria-labelledby="directorio" class="revela mt-8 md:mt-10">
-        <h3 id="directorio" class="h2 text-balance">{esPortada ? 'Ciudades con grúa urgente' : 'Grúa urgente en otras ciudades'}</h3>
-        <p class="mt-2 max-w-[60ch] text-arcen">Elige tu comunidad y te enseñamos sus ciudades.</p>
+        <h3 id="directorio" class="h2 text-balance">{esPortada ? 'Ciudades con grúa urgente' : t.cobertura.otrasCiudades}</h3>
+        <p class="mt-2 max-w-[60ch] text-arcen">{t.cobertura.eligeComunidad}</p>
         {hub && (
           <p class="mt-3">
             <a href={hub.href} class="inline-flex min-h-12 items-center font-semibold text-autopista underline">{hub.texto}</a>
           </p>
         )}
         <div class="mt-6">
-          <MapaCobertura enlaces={enlaces} slugActual={slugActual} comunidadInicial={esPortada ? '' : pagina.comunidad} mensajeWhatsApp={pagina.mensajeWhatsApp} />
+          <MapaCobertura enlaces={enlaces} lang={lang} traducidas={traducidas} slugActual={slugActual} comunidadInicial={esPortada ? '' : pagina.comunidad} mensajeWhatsApp={pagina.mensajeWhatsApp} />
         </div>
       </nav>}
     </div>
@@ -636,13 +572,13 @@ const anio = new Date().getFullYear();
     <div class="mx-auto grid max-w-6xl gap-8 px-4 md:px-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
       <!-- Rótulo + salida directa: en escritorio queda fijo mientras se leen las respuestas -->
       <div class="lg:sticky lg:top-24 lg:self-start">
-        <h2 id="faq" class="revela faq-titulo">Preguntas frecuentes</h2>
-        <p class="mt-3 max-w-[34ch] text-arcen">Lo que más nos preguntan desde la carretera. Si la tuya no está, te la respondemos al teléfono.</p>
+        <h2 id="faq" class="revela faq-titulo">{t.faq.titulo}</h2>
+        <p class="mt-3 max-w-[34ch] text-arcen">{t.faq.subtitulo}</p>
         <div class="faq-salida sobre-asfalto mt-8 hidden lg:block">
-          <p class="font-display text-xl leading-6 font-bold uppercase">¿No está tu pregunta?</p>
+          <p class="font-display text-xl leading-6 font-bold uppercase">{t.faq.noEsta}</p>
           <div class="mt-4 grid gap-3">
-            <BotonLlamar posicion="faq" class="w-full" />
-            <BotonWhatsApp posicion="faq" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full !text-xl" />
+            <BotonLlamar posicion="faq" lang={lang} class="w-full" />
+            <BotonWhatsApp posicion="faq" mensaje={pagina.mensajeWhatsApp} texto={t.botones.escribirWhatsApp} class="w-full !text-xl" />
           </div>
         </div>
       </div>
@@ -665,10 +601,10 @@ const anio = new Date().getFullYear();
 
       <!-- Móvil/tableta: la salida va al final de la lista -->
       <div class="faq-salida sobre-asfalto lg:hidden">
-        <p class="font-display text-xl leading-6 font-bold uppercase">¿No está tu pregunta?</p>
+        <p class="font-display text-xl leading-6 font-bold uppercase">{t.faq.noEsta}</p>
         <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          <BotonLlamar posicion="faq" class="w-full" />
-          <BotonWhatsApp posicion="faq" mensaje={pagina.mensajeWhatsApp} texto="Preguntar por WhatsApp" class="w-full" />
+          <BotonLlamar posicion="faq" lang={lang} class="w-full" />
+          <BotonWhatsApp posicion="faq" mensaje={pagina.mensajeWhatsApp} texto={t.botones.preguntarWhatsApp} class="w-full" />
         </div>
       </div>
     </div>
@@ -680,13 +616,13 @@ const anio = new Date().getFullYear();
     <div class="mx-auto max-w-6xl px-4 py-12 md:flex md:items-center md:justify-between md:gap-10 md:px-6 md:py-16">
       <div class="revela">
         <h2 id="cierre" class="text-[2.25rem] leading-[2.5rem] font-extrabold uppercase md:text-5xl md:leading-[3.25rem]">
-          ¿Sigues parado? <span class="text-ambar">Te sacamos de ahí.</span>
+          {t.cierre.titulo} <span class="text-ambar">{t.cierre.resalte}</span>
         </h2>
-        <p class="mt-3 text-niebla-osc">Precio cerrado antes de salir. 24 h, 365 días.</p>
+        <p class="mt-3 text-niebla-osc">{t.cierre.texto}</p>
       </div>
       <div class="mt-6 grid gap-3 md:mt-0 md:w-96 md:shrink-0">
-        <BotonLlamar posicion="cierre" class="w-full !min-h-16 !text-2xl" />
-        <BotonWhatsApp posicion="cierre" mensaje={pagina.mensajeWhatsApp} texto="Escribir por WhatsApp" class="w-full" />
+        <BotonLlamar posicion="cierre" lang={lang} class="w-full !min-h-16 !text-2xl" />
+        <BotonWhatsApp posicion="cierre" mensaje={pagina.mensajeWhatsApp} texto={t.botones.escribirWhatsApp} class="w-full" />
       </div>
     </div>
   </section>
@@ -700,8 +636,8 @@ const anio = new Date().getFullYear();
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Image src={logoClaro} width={93} densities={[1, 2]} alt="Grúas Urgente" class="h-8 w-auto" loading="lazy" format="webp" />
         <ul class="flex flex-wrap gap-2" role="list">
-          <li class="placa border-niebla-osc text-linea !text-base">24 h · 365 días</li>
-          <li class="placa border-niebla-osc text-linea !text-base">{esPortada ? `${numCiudades} ciudades` : pagina.ciudad}</li>
+          <li class="placa border-niebla-osc text-linea !text-base">{t.h24_365}</li>
+          <li class="placa border-niebla-osc text-linea !text-base">{esPortada ? t.pie.ciudades(numCiudades) : pagina.ciudad}</li>
         </ul>
       </div>
       <a href={telHref} class="pie-telefono" data-call data-pos="pie">
@@ -709,17 +645,17 @@ const anio = new Date().getFullYear();
         <span>{PHONE.display}</span>
       </a>
       <p class="pie-titular">
-        {SITE.name} es una marca de <span class="text-linea">{LEGAL.razonSocial}</span> · <span class="whitespace-nowrap">CIF <span class="text-linea">{LEGAL.cif}</span></span><br class="hidden md:inline" />
+        {SITE.name} {t.pie.marcaDe} <span class="text-linea">{LEGAL.razonSocial}</span> · <span class="whitespace-nowrap">CIF <span class="text-linea">{LEGAL.cif}</span></span><br class="hidden md:inline" />
         <span class="md:hidden"> · </span>{LEGAL.domicilio}
       </p>
     </div>
 
-    <nav aria-label="Información legal" class="md:pt-1">
+    <nav aria-label={t.pie.legalAria} class="md:pt-1">
       <ul class="grid gap-x-6 sm:grid-cols-2 md:grid-cols-1" role="list">
-        <li><a href="/aviso-legal/" class="pie-enlace">Aviso legal</a></li>
-        <li><a href="/privacidad/" class="pie-enlace">Política de privacidad</a></li>
-        <li><a href="/cookies/" class="pie-enlace">Política de cookies</a></li>
-        <li><button type="button" class="pie-enlace" data-abrir-cookies>Configurar cookies</button></li>
+        <li><a href="/aviso-legal/" class="pie-enlace">{t.pie.avisoLegal}</a></li>
+        <li><a href="/privacidad/" class="pie-enlace">{t.pie.privacidad}</a></li>
+        <li><a href="/cookies/" class="pie-enlace">{t.pie.cookies}</a></li>
+        <li><button type="button" class="pie-enlace" data-abrir-cookies>{t.pie.configurarCookies}</button></li>
       </ul>
       <p class="mt-4 text-sm">© {anio} {SITE.name}</p>
     </nav>
@@ -729,12 +665,12 @@ const anio = new Date().getFullYear();
 <!-- Barra fija inferior (móvil): siempre visible, nunca tapada -->
 <div class="sobre-asfalto fixed inset-x-0 bottom-0 z-50 border-t border-filete bg-asfalto/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" data-barra-contacto>
   <div class="grid grid-cols-2 gap-2.5">
-    <BotonLlamar posicion="barra_inferior" variante="compacto" class="!min-h-14 !text-2xl" />
-    <BotonWhatsApp posicion="barra_inferior" mensaje={pagina.mensajeWhatsApp} texto="WhatsApp" class="!min-h-14" />
+    <BotonLlamar posicion="barra_inferior" variante="compacto" lang={lang} class="!min-h-14 !text-2xl" />
+    <BotonWhatsApp posicion="barra_inferior" mensaje={pagina.mensajeWhatsApp} texto={t.botones.whatsapp} class="!min-h-14" />
   </div>
 </div>
 
-<ConsentBanner />
+<ConsentBanner lang={lang} />
 
 <script>
   import '../scripts/contacto';

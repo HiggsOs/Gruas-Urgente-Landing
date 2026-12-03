@@ -1,0 +1,40 @@
+{
+  "ciudad": "Tarragona",
+  "ciudadCorta": "Tarragona",
+  "intro": "Tarragona combina nucli urbà, polígon químic i grans eixos com l'AP-7 i l'A-7. Recollim cotxes, motos i furgonetes amb preu tancat, també sense assegurança.",
+  "zonas": [
+    "Part Alta",
+    "Eixample",
+    "El Serrallo",
+    "Sant Pere i Sant Pau",
+    "Bonavista",
+    "Torreforta",
+    "Campclar",
+    "Polígon Riu Clar",
+    "Polígon Francolí",
+    "Tarraco (port)"
+  ],
+  "vias": [
+    "AP-7",
+    "A-7",
+    "N-240",
+    "T-11 cap a Reus",
+    "N-340",
+    "A-27"
+  ],
+  "consejo": {
+    "titulo": "A l'A-7 i l'N-340",
+    "texto": "Hi ha molt trànsit pesant. Surt sempre del cotxe pel costat contrari al trànsit i espera fora de la calçada fins que arribem."
+  },
+  "faqs": [
+    {
+      "q": "Cobriu Salou i Cambrils?",
+      "a": "Sí. Et donem preu tancat segons el punt exacte."
+    },
+    {
+      "q": "Feu trasllats a Reus o a Barcelona?",
+      "a": "Sí, amb el preu del trajecte complet abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Tarragona."
+}

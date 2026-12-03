@@ -1,0 +1,33 @@
+{
+  "ciudad": "Gavà",
+  "ciudadCorta": "Gavà",
+  "intro": "De Gavà Mar al centre, les avaries solen arribar a la C-32 i als accessos a la platja. Sortim des del Baix Llobregat amb el preu tancat abans de sortir.",
+  "zonas": [
+    "Centre",
+    "Gavà Mar",
+    "Can Tintorer",
+    "Bruguers",
+    "Les Colomeres",
+    "Diagonal"
+  ],
+  "vias": [
+    "C-32",
+    "C-245",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si et pares a la C-32",
+    "texto": "Arrima't al voral tant com puguis, encén els llums d'emergència i surt pel costat del voral amb l'armilla posada. Espera darrere de la tanca i truca'ns des d'allà."
+  },
+  "faqs": [
+    {
+      "q": "Feu arrencada de bateria a Gavà?",
+      "a": "Sí. Ho provem al lloc amb arrencador i, si no és la bateria, et remolquem al taller que triïs."
+    },
+    {
+      "q": "Quant costa la grua a Gavà?",
+      "a": "Depèn d'on siguis i d'on va el cotxe. Et donem el preu tancat quan truques i no canvia quan arribem."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Gavà."
+}

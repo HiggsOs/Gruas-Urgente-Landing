@@ -1,0 +1,35 @@
+{
+  "ciudad": "Esplugues de Llobregat",
+  "ciudadCorta": "Esplugues",
+  "intro": "Esplugues és tocant a la Ronda de Dalt i a la B-23, al final de la Diagonal. Tenim grua a l'Hospitalet, al costat: et donem el preu tancat quan truques i sortim cap a tu.",
+  "zonas": [
+    "Centre",
+    "Can Vidalet",
+    "La Plana",
+    "Finestrelles",
+    "Ciutat Diagonal",
+    "La Mallola",
+    "Montesa"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "B-23",
+    "Avinguda Diagonal",
+    "N-340"
+  ],
+  "consejo": {
+    "titulo": "A la Ronda de Dalt",
+    "texto": "Si se t'atura el cotxe, no surtis a la calçada: llums d'emergència, armilla i espera darrere de la barrera. Digues-nos la sortida més propera quan truquis."
+  },
+  "faqs": [
+    {
+      "q": "D'on surt la grua cap a Esplugues?",
+      "a": "De l'Hospitalet, a pocs quilòmetres. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Traieu cotxes de pàrquings subterranis?",
+      "a": "Digues-nos la planta i l'alçada lliure quan truquis i et confirmem com el traiem i el preu."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Esplugues."
+}

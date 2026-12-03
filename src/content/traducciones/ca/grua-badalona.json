@@ -1,0 +1,42 @@
+{
+  "ciudad": "Badalona",
+  "ciudadCorta": "Badalona",
+  "intro": "Tenim grua a Badalona. Badalona té dues cares per a una grua: el front litoral amb la C-31 i les pujades de Llefià, la Salut i Montigalà. Arribem a totes dues i et donem el preu tancat abans de sortir.",
+  "zonas": [
+    "Centre",
+    "Llefià",
+    "Sant Roc",
+    "La Salut",
+    "Montigalà",
+    "Pomar",
+    "Bufalà",
+    "Can Ribó",
+    "Port de Badalona",
+    "Polígon Les Guixeres"
+  ],
+  "vias": [
+    "C-31",
+    "Ronda de Dalt (B-20)",
+    "Autopista C-33 i AP-7",
+    "Avinguda de Martí Pujol"
+  ],
+  "consejo": {
+    "titulo": "Si et quedes en una pujada",
+    "texto": "En carrers amb pendent com els de la Salut o Montigalà, deixa la marxa posada, el fre de mà i gira les rodes cap a la vorera. Digues-nos el pendent quan truquis per portar l'equip adequat."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a Badalona?",
+      "a": "Sí, tenim grua a Badalona i sortim d'aquí cap a Santa Coloma, Montgat, Sant Adrià i el Maresme. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Veniu al port de Badalona?",
+      "a": "Sí. Digues-nos el moll o l'aparcament i et recollim allà."
+    },
+    {
+      "q": "I si el meu cotxe no arrenca a Badalona per la bateria?",
+      "a": "Primer intentem arrencar-lo al lloc. Si no arrenca, el portem al taller amb el preu que ja et vam donar."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Badalona."
+}

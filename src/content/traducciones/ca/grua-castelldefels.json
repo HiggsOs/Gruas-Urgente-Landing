@@ -1,0 +1,34 @@
+{
+  "ciudad": "Castelldefels",
+  "ciudadCorta": "Castelldefels",
+  "intro": "Castelldefels viu entre la platja i la C-32: a l'estiu el trànsit cap a la costa es dispara, i a la C-31 del Garraf els revolts no perdonen. Et donem el preu tancat quan truques i sortim cap a tu.",
+  "zonas": [
+    "Centre",
+    "Platja",
+    "Bellamar",
+    "Montmar",
+    "Can Bou",
+    "El Poal",
+    "Lluminetes"
+  ],
+  "vias": [
+    "C-32",
+    "C-31 (costes del Garraf)",
+    "Autovia de Castelldefels"
+  ],
+  "consejo": {
+    "titulo": "A la C-31 del Garraf",
+    "texto": "És una carretera de revolts arran de mar gairebé sense voral. Si el cotxe s'atura, no et quedis a dins: posa el triangle o la baliza V-16 i espera darrere de la tanca. Digues-nos el punt quilomètric quan truquis."
+  },
+  "faqs": [
+    {
+      "q": "Recolliu cotxes a la zona de platja a l'estiu?",
+      "a": "Sí. Digues-nos el carrer o l'aparcament exacte; amb el trànsit d'estiu et diem el temps d'arribada real quan truques."
+    },
+    {
+      "q": "Em porteu el cotxe a casa si no és a Castelldefels?",
+      "a": "Sí, a casa teva o al teu taller, amb el preu tancat del trajecte complet abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Castelldefels."
+}

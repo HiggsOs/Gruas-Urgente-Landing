@@ -1,0 +1,42 @@
+{
+  "ciudad": "L'Hospitalet de Llobregat",
+  "ciudadCorta": "l'Hospitalet",
+  "intro": "Tenim grua a l'Hospitalet. L'Hospitalet és entre la Gran Via, la Ronda Litoral i la Ronda de Dalt, tres vies on una avaria bloqueja un carril en segons. Et traiem d'aquí ràpid i et diem el preu abans de moure la grua.",
+  "zonas": [
+    "Bellvitge",
+    "Gran Via-Fira",
+    "Santa Eulàlia",
+    "Collblanc-La Torrassa",
+    "La Florida",
+    "Can Serra",
+    "Pubilla Cases",
+    "Sanfeliu",
+    "El Gornal",
+    "Polígon Pedrosa"
+  ],
+  "vias": [
+    "Gran Via (C-31)",
+    "Ronda Litoral (B-10)",
+    "Ronda de Dalt (B-20)",
+    "Carretera del Mig"
+  ],
+  "consejo": {
+    "titulo": "Dies de fira a Fira Gran Via",
+    "texto": "Amb congressos a Fira Gran Via el trànsit es col·lapsa a la Gran Via i la Carretera del Mig. Si et pares a la zona, digues-nos la porta del recinte o el número del carrer més proper: així no perdem minuts buscant."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a l'Hospitalet?",
+      "a": "Sí, tenim grua a l'Hospitalet i sortim d'aquí cap a Barcelona, Esplugues i Cornellà. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Aneu a Bellvitge i a l'hospital?",
+      "a": "Sí. Si el cotxe s'ha quedat a l'entorn de l'Hospital de Bellvitge, digues-nos l'accés exacte i el movem sense bloquejar l'entrada d'urgències."
+    },
+    {
+      "q": "Quant costa una grua a l'Hospitalet?",
+      "a": "T'ho diem quan truques, tancat, segons on ets i on vas. No canvia quan arribem."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a l'Hospitalet."
+}

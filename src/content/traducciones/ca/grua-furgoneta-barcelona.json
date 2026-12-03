@@ -1,0 +1,42 @@
+{
+  "ciudad": "Barcelona i àrea metropolitana",
+  "ciudadCorta": "Barcelona",
+  "intro": "Una furgoneta de repartiment aturada són entregues perdudes. Recollim furgonetes a Barcelona i la seva àrea metropolitana, carregades o buides, amb preu tancat abans de sortir.",
+  "zonas": [
+    "Barcelona ciutat",
+    "Zona Franca",
+    "Mercabarna",
+    "L'Hospitalet",
+    "Badalona",
+    "Sant Adrià",
+    "Cornellà",
+    "El Prat",
+    "Polígons del Baix Llobregat"
+  ],
+  "vias": [
+    "Ronda Litoral (B-10)",
+    "Ronda de Dalt (B-20)",
+    "A-2",
+    "C-31",
+    "B-23"
+  ],
+  "consejo": {
+    "titulo": "Digues-nos això quan truquis",
+    "texto": "Model, si va carregada i amb quin pes aproximat, i si té sostre elevat. Amb això portem la grua que correspon a la teva furgoneta i et donem el preu exacte."
+  },
+  "faqs": [
+    {
+      "q": "Fins a quina mida de furgoneta recolliu?",
+      "a": "Furgonetes i camperitzades. Digues-nos el model i la MMA quan truquis i et confirmem la grua."
+    },
+    {
+      "q": "Podeu portar la càrrega juntament amb la furgoneta?",
+      "a": "Depèn del pes total. Digues-nos què portes i t'ho confirmem abans de sortir."
+    },
+    {
+      "q": "Em feu factura per a l'empresa?",
+      "a": "Sí, amb les dades de la teva empresa."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua per a furgoneta a Barcelona."
+}

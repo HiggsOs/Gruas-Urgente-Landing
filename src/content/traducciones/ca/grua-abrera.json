@@ -1,0 +1,33 @@
+{
+  "ciudad": "Abrera i Esparreguera",
+  "ciudadCorta": "Abrera",
+  "intro": "Tenim grua a Abrera. Des d'aquí cobrim Esparreguera, Olesa i la pujada a Montserrat per la C-55, amb el preu tancat per telèfon abans de sortir.",
+  "zonas": [
+    "Abrera",
+    "Esparreguera",
+    "Olesa de Montserrat",
+    "Collbató",
+    "El Bruc",
+    "Martorell"
+  ],
+  "vias": [
+    "A-2",
+    "C-55",
+    "B-40"
+  ],
+  "consejo": {
+    "titulo": "A la C-55 cap a Montserrat",
+    "texto": "Els caps de setmana hi ha molt trànsit i trams sense voral. Si s'atura, busca un eixamplament o una benzinera, posa el triangle o la baliza V-16 i espera fora del cotxe."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a Abrera?",
+      "a": "Sí, tenim grua a Abrera i sortim d'aquí. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Em recolliu si vaig a Montserrat?",
+      "a": "Sí. Digues-nos la carretera i el punt quilomètric o l'aparcament, i et donem el preu tancat abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Abrera."
+}

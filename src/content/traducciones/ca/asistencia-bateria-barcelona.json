@@ -1,0 +1,40 @@
+{
+  "ciudad": "Barcelona i àrea metropolitana",
+  "ciudadCorta": "Barcelona",
+  "intro": "Si el cotxe no arrenca a Barcelona, gairebé sempre és la bateria. Venim amb arrencador i ho provem al lloc; si no arrenca, el portem al taller amb el preu ja pactat.",
+  "zonas": [
+    "Barcelona ciutat",
+    "L'Hospitalet",
+    "Badalona",
+    "Santa Coloma",
+    "Cornellà",
+    "Esplugues",
+    "Sant Cugat",
+    "Sant Adrià"
+  ],
+  "vias": [
+    "Pàrquings i garatges",
+    "Carrers de barri",
+    "Rondes de Barcelona",
+    "Polígons"
+  ],
+  "consejo": {
+    "titulo": "Com saber si és la bateria",
+    "texto": "Si en girar la clau o prémer el botó el quadre parpelleja, se sent un clic o el motor gira molt lent, és molt probable que sigui la bateria. Apaga llums i ràdio i no insisteixis més de tres vegades."
+  },
+  "faqs": [
+    {
+      "q": "Arrenqueu el cotxe al pàrquing de casa?",
+      "a": "Sí. Digues-nos la planta i l'alçada lliure del pàrquing."
+    },
+    {
+      "q": "I si no és la bateria?",
+      "a": "Si no arrenca amb l'arrencador, el portem al taller amb el preu tancat que et vam donar quan vas trucar."
+    },
+    {
+      "q": "Arrenqueu cotxes híbrids o elèctrics?",
+      "a": "Digues-nos el model: en molts híbrids es pot arrencar la bateria de 12 V; si no, el traslladem en plataforma."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, el meu cotxe no arrenca (bateria) a Barcelona."
+}

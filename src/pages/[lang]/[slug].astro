@@ -1,0 +1,59 @@
+---
+/**
+ * Páginas de ciudad/servicio en otros idiomas: /<lang>/<slug>/.
+ * Solo existen las que tienen traducción en src/content/traducciones/<lang>/.
+ * Cifras (minutos, precio), geo y tipo salen de la página castellana.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Landing from '../../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, jsonLd, seo, datosTraducidos, getTraducciones } from '../../lib/paginas';
+import { faqsGenerales } from '../../lib/faqs';
+import { IDIOMAS, rutaEn, type Lang } from '../../i18n/textos';
+import { HUB_CATALUNA } from '../../data/hubCataluna';
+
+export async function getStaticPaths() {
+  const paginas = await getPaginasPublicadas();
+  const rutas = [];
+  for (const lang of IDIOMAS.filter((l) => l !== 'es')) {
+    const tr = await getTraducciones(lang);
+    for (const p of paginas) {
+      const t = tr.get(p.id);
+      if (t) rutas.push({ params: { lang, slug: p.id }, props: { lang, pagina: p, tr: t, todas: paginas, traducidas: [...tr.keys()] } });
+    }
+  }
+  return rutas;
+}
+
+const { lang, pagina, tr, todas, traducidas } = Astro.props as any;
+const l = lang as Lang;
+const d = datosTraducidos(pagina, tr);
+const pathEs = `/${pagina.id}/`;
+const path = rutaEn(l, pathEs);
+const { title, description } = seo(d, l);
+const faqs = [...d.faqs, ...faqsGenerales(d, l)];
+const hub = d.comunidad === 'Cataluña' ? HUB_CATALUNA[l] : undefined;
+const inicio = rutaEn(l, '/');
+const ld = jsonLd({
+  path,
+  pagina: d,
+  faqs,
+  areas: [pagina.data.ciudad],
+  lang: l,
+  inicio,
+  // La portada del idioma ya es la comunidad: no se repite en las migas.
+  padre: hub && hub.path !== inicio ? { name: hub.nombreMigas, path: hub.path } : undefined,
+});
+const versiones = [{ lang: 'es' as Lang, path: pathEs }, { lang: l, path }];
+---
+
+<Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero lang={l} alternates={versiones}>
+  <Landing
+    pagina={d}
+    lang={l}
+    slugActual={pagina.id}
+    enlaces={enlaces(todas)}
+    traducidas={traducidas}
+    hub={hub && { href: hub.path, texto: hub.enlace }}
+    idiomas={versiones.map((v) => ({ lang: v.lang, href: v.path }))}
+  />
+</Layout>

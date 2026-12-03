@@ -1,0 +1,34 @@
+{
+  "ciudad": "Viladecans",
+  "ciudadCorta": "Viladecans",
+  "intro": "Tenim grua a Viladecans. Cobrim la ciutat, la C-245 i la C-32 fins al Prat i Castelldefels, amb el preu tancat per telèfon abans de sortir.",
+  "zonas": [
+    "Centre",
+    "Barri Antic",
+    "Torrent Ballester",
+    "Montserratina",
+    "Alba-Rosa",
+    "Sales",
+    "Torre-roja"
+  ],
+  "vias": [
+    "C-245",
+    "C-32",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si no arrenca en un pàrquing",
+    "texto": "Abans de trucar, mira la planta i l'alçada lliure del pàrquing (sol ser a l'entrada). Amb això et diem si el traiem amb plataforma o cal una altra solució, i el preu."
+  },
+  "faqs": [
+    {
+      "q": "Teniu grua a Viladecans?",
+      "a": "Sí, tenim grua a Viladecans i sortim d'aquí cap al Baix Llobregat. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Porteu motos?",
+      "a": "Sí: escúters, trail i motos grans, subjectes amb cintes i falca de roda."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Viladecans."
+}

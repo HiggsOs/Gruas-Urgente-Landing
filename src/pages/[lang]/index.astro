@@ -1,0 +1,40 @@
+---
+/**
+ * Portada de cada idioma: /<lang>/. Es la página de Cataluña en ese idioma
+ * (quien busca en catalán o es turista en la costa está en Cataluña).
+ * Su versión castellana es /grua-cataluna/ (hreflang).
+ */
+import Layout from '../../layouts/Layout.astro';
+import Landing from '../../components/Landing.astro';
+import { getPaginasPublicadas, enlaces, jsonLd, seo, getTraducciones } from '../../lib/paginas';
+import { faqsGenerales } from '../../lib/faqs';
+import { IDIOMAS, type Lang } from '../../i18n/textos';
+import { HUB_CATALUNA } from '../../data/hubCataluna';
+
+export function getStaticPaths() {
+  return IDIOMAS.filter((l) => l !== 'es' && HUB_CATALUNA[l]).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const lang = Astro.props.lang as Lang;
+const hub = HUB_CATALUNA[lang]!;
+const hubEs = HUB_CATALUNA.es!;
+const paginas = await getPaginasPublicadas();
+const traducidas = [...(await getTraducciones(lang)).keys()];
+const catalanas = paginas.filter((p) => p.data.comunidad === 'Cataluña' && p.data.tipo === 'ciudad');
+
+const pagina = hub.pagina;
+const { title } = seo(pagina, lang);
+const faqs = [...pagina.faqs, ...faqsGenerales(pagina, lang)];
+const ld = jsonLd({ path: hub.path, pagina, faqs, areas: catalanas.map((p) => p.data.ciudad), region: true, lang, inicio: hub.path });
+const versiones = [{ lang: 'es' as Lang, path: hubEs.path }, { lang, path: hub.path }];
+---
+
+<Layout title={title} description={hub.description} path={hub.path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero lang={lang} alternates={versiones}>
+  <Landing
+    pagina={pagina}
+    lang={lang}
+    enlaces={enlaces(paginas)}
+    traducidas={traducidas}
+    idiomas={versiones.map((v) => ({ lang: v.lang, href: v.path }))}
+  />
+</Layout>

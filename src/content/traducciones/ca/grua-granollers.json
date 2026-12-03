@@ -1,0 +1,37 @@
+{
+  "ciudad": "Granollers",
+  "ciudadCorta": "Granollers",
+  "intro": "Granollers és el nus del Vallès Oriental: AP-7, C-17 i C-60 es creuen a pocs minuts. Si el cotxe se t'atura, et donem el preu per telèfon i sortim.",
+  "zonas": [
+    "Centre",
+    "Congost",
+    "Can Bassa",
+    "Font Verda",
+    "Sant Miquel",
+    "Granollers Nord",
+    "Palou",
+    "Polígon Congost",
+    "Polígon Jordi Camp"
+  ],
+  "vias": [
+    "AP-7",
+    "C-17",
+    "C-60",
+    "C-35"
+  ],
+  "consejo": {
+    "titulo": "Dies de cursa a Montmeló",
+    "texto": "Amb curses al Circuit els accessos a l'AP-7 i la C-17 s'omplen. Si et pares a prop, digues-nos el punt quilomètric i el sentit."
+  },
+  "faqs": [
+    {
+      "q": "Cobriu tot el Vallès Oriental?",
+      "a": "Sí: les Franqueses, la Garriga, Canovelles, Mollet, Montmeló. Preu tancat segons el punt."
+    },
+    {
+      "q": "Feu trasllats de Granollers a una altra província?",
+      "a": "Sí, amb preu tancat del trajecte complet."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Granollers."
+}

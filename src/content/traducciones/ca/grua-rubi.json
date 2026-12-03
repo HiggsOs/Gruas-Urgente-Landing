@@ -1,0 +1,34 @@
+{
+  "ciudad": "Rubí",
+  "ciudadCorta": "Rubí",
+  "intro": "Rubí és entre l'AP-7 i la B-30, a pocs minuts de Terrassa, on tenim grua. Et donem el preu tancat quan truques i sortim cap a tu.",
+  "zonas": [
+    "Centre",
+    "Ca n'Oriol",
+    "Sant Muç",
+    "Castellnou",
+    "Can Rosés",
+    "Les Torres",
+    "El Pinar"
+  ],
+  "vias": [
+    "AP-7",
+    "B-30",
+    "C-16 (enllaç)"
+  ],
+  "consejo": {
+    "titulo": "Si et pares a l'AP-7 o la B-30",
+    "texto": "Són vies ràpides amb molts camions. Surt del cotxe pel costat del voral, posa't darrere de la tanca i truca'ns des d'allà amb el punt quilomètric."
+  },
+  "faqs": [
+    {
+      "q": "D'on surt la grua cap a Rubí?",
+      "a": "De Terrassa, al Vallès Occidental. Et diem el temps exacte quan truques."
+    },
+    {
+      "q": "Porteu el cotxe a un taller de Sabadell o Terrassa?",
+      "a": "Sí, al taller que triïs, amb el preu tancat del trajecte complet abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Rubí."
+}

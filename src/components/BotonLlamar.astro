@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { PHONE, telHref } from '../config/site';
+import { TEXTOS, type Lang } from '../i18n/textos';
 
 interface Props {
   /** Posición del botón para los eventos (cabecera, bloque_principal, barra_inferior, servicios…) */
@@ -9,15 +10,18 @@ interface Props {
   /** compacto = solo icono + número corto (cabecera) */
   variante?: 'normal' | 'compacto';
   texto?: string;
+  lang?: Lang;
 }
-const { posicion, class: cls = '', variante = 'normal', texto = 'Llamar ahora' } = Astro.props;
+const { posicion, class: cls = '', variante = 'normal', lang = 'es' } = Astro.props;
+const t = TEXTOS[lang].botones;
+const texto = Astro.props.texto ?? t.llamarAhora;
 ---
 
 <a href={telHref} class:list={['btn btn-llamar', cls]} data-call data-pos={posicion}>
   <Icon name="phone" size={variante === 'compacto' ? 20 : 24} />
   {
     variante === 'compacto' ? (
-      <span>Llamar</span>
+      <span>{t.llamar}</span>
     ) : (
       <span class="flex flex-col items-start leading-none">
         <span>{texto}</span>

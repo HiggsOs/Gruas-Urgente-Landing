@@ -145,6 +145,25 @@ function registrarClic(codigo: string, posicion: string) {
   }
 }
 
+/* Textos de este script según <html lang> (la página ya viene traducida). */
+const TXT = {
+  es: {
+    miUbicacion: 'Mi ubicación',
+    sinGeo: 'Tu móvil no permite compartir ubicación. Escríbenos la dirección.',
+    buscando: 'Buscando tu ubicación…',
+    lista: 'Ubicación lista. Abriendo WhatsApp…',
+    error: 'No pudimos obtener tu ubicación. Escríbenos la dirección por WhatsApp.',
+  },
+  ca: {
+    miUbicacion: 'La meva ubicació',
+    sinGeo: "El teu mòbil no permet compartir la ubicació. Escriu-nos l'adreça.",
+    buscando: 'Buscant la teva ubicació…',
+    lista: 'Ubicació llesta. Obrint WhatsApp…',
+    error: "No hem pogut obtenir la teva ubicació. Escriu-nos l'adreça per WhatsApp.",
+  },
+};
+const txt = TXT[document.documentElement.lang as keyof typeof TXT] ?? TXT.es;
+
 function urlWhatsApp(base: string, mensaje: string, posicion: string): string {
   let texto = mensaje;
   let codigo: string | undefined;
@@ -153,7 +172,7 @@ function urlWhatsApp(base: string, mensaje: string, posicion: string): string {
     texto += ` Ref: #${codigo}`;
     registrarClic(codigo, posicion);
   }
-  if (ubicacion) texto += `\nMi ubicación: ${ubicacion}`;
+  if (ubicacion) texto += `\n${txt.miUbicacion}: ${ubicacion}`;
   evento('whatsapp_click', posicion, codigo ? { wa_code: codigo } : {});
   const url = new URL(base);
   url.searchParams.set('text', texto);
@@ -180,23 +199,23 @@ document.querySelectorAll<HTMLButtonElement>('[data-ubicacion]').forEach((btn) =
 
   btn.addEventListener('click', () => {
     if (!('geolocation' in navigator) || !waBase) {
-      decir('Tu móvil no permite compartir ubicación. Escríbenos la dirección.');
+      decir(txt.sinGeo);
       return;
     }
     btn.disabled = true;
-    decir('Buscando tu ubicación…');
+    decir(txt.buscando);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude, longitude } = pos.coords;
         ubicacion = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
         window.dataLayer.push({ event: 'location_shared', page_path: location.pathname });
-        decir('Ubicación lista. Abriendo WhatsApp…');
+        decir(txt.lista);
         location.href = urlWhatsApp(waBase, btn.dataset.msg || '', btn.dataset.pos || 'ubicacion');
         btn.disabled = false;
       },
       () => {
         btn.disabled = false;
-        decir('No pudimos obtener tu ubicación. Escríbenos la dirección por WhatsApp.');
+        decir(txt.error);
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );

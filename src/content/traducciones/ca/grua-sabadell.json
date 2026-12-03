@@ -1,0 +1,39 @@
+{
+  "ciudad": "Sabadell",
+  "ciudadCorta": "Sabadell",
+  "intro": "Sabadell concentra molt trànsit a la Ronda Oest, la C-58 i els polígons del sud. Si et quedes aturat, et diem per telèfon quant costa i quan arribem.",
+  "zonas": [
+    "Centre",
+    "La Creu Alta",
+    "Gràcia",
+    "Can Rull",
+    "Ca n'Oriac",
+    "Can Puiggener",
+    "Sant Oleguer",
+    "Torre-romeu",
+    "Polígon Can Roqueta",
+    "Polígon Sud-Oest"
+  ],
+  "vias": [
+    "C-58",
+    "Ronda Oest",
+    "C-155",
+    "B-124",
+    "AP-7"
+  ],
+  "consejo": {
+    "titulo": "Si ets en un polígon",
+    "texto": "A Can Roqueta o Sud-Oest moltes naus s'assemblen. Comparteix la teva ubicació per WhatsApp amb el botó d'aquesta pàgina i et trobem a la primera."
+  },
+  "faqs": [
+    {
+      "q": "Treballeu de nit a Sabadell?",
+      "a": "Sí, 24 hores, els 365 dies. El preu de nit te'l diem igual: tancat abans de sortir."
+    },
+    {
+      "q": "Em podeu portar també a mi amb el cotxe?",
+      "a": "Digues-nos quantes persones sou quan truquis i et confirmem quantes poden viatjar a la cabina."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Sabadell."
+}

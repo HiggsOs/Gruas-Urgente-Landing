@@ -1,0 +1,38 @@
+{
+  "ciudad": "Mataró",
+  "ciudadCorta": "Mataró",
+  "intro": "Entre la C-32 i l'N-II, Mataró és el centre del Maresme i el punt on més cotxes es queden aturats camí de la costa. Et recollim a la ciutat o a l'autopista amb preu tancat.",
+  "zonas": [
+    "Centre",
+    "Cerdanyola",
+    "Rocafonda",
+    "Peramàs",
+    "Via Europa",
+    "El Palau",
+    "Molins",
+    "Port de Mataró",
+    "Pla d'en Boet",
+    "Polígon Mata-Rocafonda"
+  ],
+  "vias": [
+    "C-32 (Autopista del Maresme)",
+    "N-II",
+    "C-60 cap a Granollers",
+    "Ronda Alfons X"
+  ],
+  "consejo": {
+    "titulo": "Avaria a la C-32",
+    "texto": "Si et pares a la C-32, situa't darrere de la bionda i digues-nos el sentit (Barcelona o Girona) i el número de l'última sortida que has passat."
+  },
+  "faqs": [
+    {
+      "q": "Cobriu tot el Maresme des de Mataró?",
+      "a": "Sí, de Mataró cap a Premià, Vilassar, Arenys, Calella i Pineda. Et donem el preu segons el punt exacte."
+    },
+    {
+      "q": "Recolliu motos al port de Mataró?",
+      "a": "Sí, amb plataforma i subjecció per a moto. Digues-nos el model quan truquis."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Mataró."
+}

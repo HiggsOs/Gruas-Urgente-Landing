@@ -1,0 +1,35 @@
+{
+  "ciudad": "El Prat de Llobregat",
+  "ciudadCorta": "el Prat",
+  "intro": "Al Prat les avaries es concentren als accessos a l'aeroport, la C-31 i la C-32. Tenim grua al Baix Llobregat: et donem el preu tancat quan truques i sortim cap a tu.",
+  "zonas": [
+    "Centre",
+    "Sant Cosme",
+    "Sant Jordi",
+    "Eixample",
+    "Aeroport T1",
+    "Aeroport T2",
+    "Platja del Prat"
+  ],
+  "vias": [
+    "C-31",
+    "C-32",
+    "Ronda Litoral (B-10)",
+    "Accessos a l'aeroport"
+  ],
+  "consejo": {
+    "titulo": "Si et quedes als accessos a l'aeroport",
+    "texto": "No t'aturis als carrils d'arribada a la terminal: avança fins a un voral o zona senyalitzada, posa els llums d'emergència i espera fora del cotxe. Digues-nos la terminal i el punt exacte quan truquis."
+  },
+  "faqs": [
+    {
+      "q": "Recolliu cotxes als aparcaments de l'aeroport?",
+      "a": "Digues-nos terminal, aparcament i planta quan truquis. Si és cobert, digues-nos també l'alçada lliure: et confirmem com el traiem i el preu abans de sortir."
+    },
+    {
+      "q": "Em porteu a un taller d'una altra ciutat del Baix Llobregat?",
+      "a": "Sí: Sant Boi, Cornellà, Viladecans o on triïs, amb el preu tancat del trajecte complet abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua al Prat."
+}

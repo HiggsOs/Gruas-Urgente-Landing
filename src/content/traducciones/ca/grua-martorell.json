@@ -1,0 +1,34 @@
+{
+  "ciudad": "Martorell",
+  "ciudadCorta": "Martorell",
+  "intro": "Martorell és la cruïlla de l'A-2, l'AP-7 i la B-40, amb molt camió i trànsit de polígon. Tenim grua a Abrera, a pocs quilòmetres: et donem el preu tancat quan truques i sortim cap a tu.",
+  "zonas": [
+    "Martorell",
+    "Sant Andreu de la Barca",
+    "Castellbisbal",
+    "Sant Esteve Sesrovires",
+    "Gelida",
+    "Polígons industrials"
+  ],
+  "vias": [
+    "A-2",
+    "AP-7",
+    "B-40",
+    "N-II"
+  ],
+  "consejo": {
+    "titulo": "Al nus de l'A-2 amb l'AP-7",
+    "texto": "Hi ha molts ramals i camions. Si s'atura, no creuis la calçada a peu: llums d'emergència, armilla i espera darrere de la tanca. Digues-nos el ramal i el punt quilomètric."
+  },
+  "faqs": [
+    {
+      "q": "Recolliu vehicles als polígons de Martorell?",
+      "a": "Sí. Digues-nos el nom del polígon i el carrer, i si és una furgoneta carregada, per donar-te el preu tancat."
+    },
+    {
+      "q": "D'on surt la grua?",
+      "a": "D'Abrera, al Baix Llobregat Nord. Et diem el temps exacte quan truques."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Martorell."
+}

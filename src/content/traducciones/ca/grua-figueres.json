@@ -1,0 +1,36 @@
+{
+  "ciudad": "Figueres",
+  "ciudadCorta": "Figueres",
+  "intro": "Figueres és l'última gran parada abans de la frontera: molt trànsit de pas per l'AP-7 i l'N-II. Recollim cotxes de viatge, amb matrícula espanyola o estrangera, amb preu tancat.",
+  "zonas": [
+    "Centre",
+    "Culubret",
+    "La Marca de l'Ham",
+    "Sant Joan",
+    "Vilatenim",
+    "Polígon Vilamalla",
+    "La Jonquera",
+    "Roses i Empuriabrava"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II",
+    "C-260 cap a Roses",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si estàs de viatge",
+    "texto": "Digues-nos quan truquis si cal que portem el cotxe a un taller proper o a la teva ciutat d'origen: et donem el preu de les dues opcions."
+  },
+  "faqs": [
+    {
+      "q": "Atendeu cotxes amb matrícula estrangera?",
+      "a": "Sí. T'atenem igual i et donem preu tancat abans de sortir."
+    },
+    {
+      "q": "Arribeu a la Costa Brava nord?",
+      "a": "Sí: Roses, Empuriabrava, l'Escala i rodalies. Preu segons el punt exacte."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Figueres."
+}

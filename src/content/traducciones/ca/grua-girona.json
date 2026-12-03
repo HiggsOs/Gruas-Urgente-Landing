@@ -1,0 +1,39 @@
+{
+  "ciudad": "Girona",
+  "ciudadCorta": "Girona",
+  "intro": "A Girona i el seu entorn treballem l'AP-7, l'N-II i l'Eix Transversal, a més del nucli urbà. Et donem el preu tancat abans de sortir, també si no tens assegurança.",
+  "zonas": [
+    "Barri Vell",
+    "Eixample",
+    "Santa Eugènia",
+    "Montilivi",
+    "Sant Narcís",
+    "Pont Major",
+    "Taialà",
+    "Germans Sàbat",
+    "Salt",
+    "Polígon Mas Xirgu"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II i A-2",
+    "C-66",
+    "C-25 (Eix Transversal)",
+    "C-65"
+  ],
+  "consejo": {
+    "titulo": "Si et pares al Barri Vell",
+    "texto": "Els carrers del nucli antic tenen accés restringit. Digues-nos el carrer i busquem amb tu el punt de càrrega més proper."
+  },
+  "faqs": [
+    {
+      "q": "Arribeu a l'aeroport de Girona?",
+      "a": "Sí. Digues-nos l'aparcament o la zona i et recollim allà."
+    },
+    {
+      "q": "Feu trasllats de Girona a Barcelona?",
+      "a": "Sí, amb el preu del trajecte complet tancat abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Girona."
+}

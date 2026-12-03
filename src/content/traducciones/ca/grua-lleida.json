@@ -1,0 +1,38 @@
+{
+  "ciudad": "Lleida",
+  "ciudadCorta": "Lleida",
+  "intro": "A Lleida treballem l'A-2, l'AP-2, l'A-22 i els camins de fruita del Segrià. Preu tancat per telèfon, amb assegurança o sense.",
+  "zonas": [
+    "Centre Històric",
+    "Cappont",
+    "Balàfia",
+    "Pardinyes",
+    "Ciutat Jardí",
+    "Secà de Sant Pere",
+    "Bordeta",
+    "Magraners",
+    "Polígon El Segre"
+  ],
+  "vias": [
+    "A-2",
+    "AP-2",
+    "A-22",
+    "C-13",
+    "N-240"
+  ],
+  "consejo": {
+    "titulo": "Amb boira",
+    "texto": "Amb la boira d'hivern la visibilitat baixa a pocs metres. Encén els antiboira i els llums d'emergència, posa la baliza V-16 i espera lluny del cotxe."
+  },
+  "faqs": [
+    {
+      "q": "Porteu tractors i maquinària agrícola?",
+      "a": "Sí. Digues-nos model i pes i et donem el preu tancat."
+    },
+    {
+      "q": "Em porteu a Barcelona?",
+      "a": "Sí. Preu total tancat abans de sortir."
+    }
+  ],
+  "mensajeWhatsApp": "Hola, necessito una grua a Lleida."
+}
