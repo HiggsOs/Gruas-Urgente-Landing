@@ -10,6 +10,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Figueres es la última gran parada antes de la frontera: mucho tráfico de paso por la AP-7 y la N-II. Recogemos coches de viaje, con matrícula española o extranjera, con precio cerrado.",
   "zonas": [
     "Centre",

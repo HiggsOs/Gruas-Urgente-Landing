@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Salamanca salimos a la A-62, la A-66, la A-50 y el centro histórico. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

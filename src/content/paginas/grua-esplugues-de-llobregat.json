@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Esplugues está pegada a la Ronda de Dalt y a la B-23, al final de la Diagonal. Tenemos grúa en L'Hospitalet, al lado: te damos el precio cerrado al llamar y salimos hacia ti.",
   "zonas": [
     "Centre",

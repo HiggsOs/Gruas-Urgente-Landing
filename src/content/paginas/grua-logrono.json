@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Logroño trabajamos la AP-68, la LO-20 y los caminos de viñedo. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

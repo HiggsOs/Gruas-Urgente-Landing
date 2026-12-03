@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "En El Prat las averías se concentran en los accesos al aeropuerto, la C-31 y la C-32. Tenemos grúa en el Baix Llobregat: te damos el precio cerrado al llamar y salimos hacia ti.",
   "zonas": [
     "Centre",

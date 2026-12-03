@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "En Madrid la mayoría de las averías pasan en la M-30, la M-40 o en los accesos de las autovías radiales. Te decimos el precio cerrado por teléfono y salimos hacia ti.",
   "zonas": [
     "Centro",

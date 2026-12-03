@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Torrejón salimos a la A-2, la M-50, la R-2 y los polígonos de Casablanca y Las Monjas. Te damos el precio cerrado por teléfono.",
   "zonas": [

@@ -205,7 +205,8 @@ export const de: Textos = {
     title: (s, c, marca) => [`${s} in ${c} 24/7, ohne Versicherung | ${marca}`, `${s} in ${c} 24/7 | ${marca}`, `${s} in ${c} 24/7`],
     description: ({ servicio, ciudad, vias, cifras }) =>
       `${servicio} in ${ciudad} rund um die Uhr${vias}.${cifras} Ohne Versicherung, Festpreis vor der Abfahrt. Schreiben Sie uns auf WhatsApp auf Deutsch.`,
-    cifras: (m, p) => ` Ankunft in etwa ${m} Min., ab ${p} €.`,
+    cifras: (m, p) =>
+      m != null && p != null ? ` Ankunft in etwa ${m} Min., ab ${p} €.` : m != null ? ` Ankunft in etwa ${m} Min.` : p != null ? ` Ab ${p} €.` : '',
     tambienEn: (v) => `, auch auf der ${v.join(', ')}`,
   },
   inicio: 'Startseite',

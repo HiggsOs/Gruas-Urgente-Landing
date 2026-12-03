@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Jaén salimos a la A-44, la A-316 y los caminos de olivar. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

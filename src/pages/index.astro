@@ -28,6 +28,7 @@ const pagina: PaginaData = {
   minutos: minMin === maxMin ? minMin : `${minMin}–${maxMin}`,
   minutosConfirmados: paginas.some((p) => p.data.tipo === 'ciudad' && !p.data.valoresProvisionales),
   precioDesde: bcn.precioDesde ?? DEFAULTS.precioDesde,
+  precioConfirmado: bcn.precioConfirmado,
   intro: `Grúas Urgente es la grúa de urgencia para quien se queda parado y no quiere esperar al seguro. Trabajamos en ${ciudadesData.length} ciudades de ${comunidades.length} comunidades, de Barcelona a Sevilla y de Bilbao a Canarias, con precio cerrado antes de salir en todas.`,
   zonas: comunidades,
   vias: ['AP-7', 'A-1', 'A-2', 'A-3', 'A-4', 'A-5', 'A-6', 'A-7', 'A-8', 'AP-68'],

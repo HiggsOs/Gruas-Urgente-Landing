@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Zaragoza las averías se concentran en la Z-40, la Z-30 y los accesos a PLAZA. Te damos precio cerrado por teléfono y salimos hacia ti, con o sin seguro.",
   "zonas": [

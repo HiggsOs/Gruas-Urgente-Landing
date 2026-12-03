@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Huelva salimos a la A-49, la H-30 y las carreteras de playa. Te damos el precio cerrado antes de salir, con o sin seguro.",
   "zonas": [

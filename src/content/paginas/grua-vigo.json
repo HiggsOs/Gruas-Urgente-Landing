@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Vigo trabajamos la AP-9, la A-55, la VG-20 y las cuestas de la ciudad. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

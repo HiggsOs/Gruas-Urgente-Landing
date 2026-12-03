@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Gijón trabajamos la A-8, la autopista Y (AS-II) y los polígonos de Roces y Tremañes. Precio cerrado por teléfono antes de salir.",
   "zonas": [

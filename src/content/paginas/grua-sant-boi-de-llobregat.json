@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Sant Boi queda entre la C-32, la C-245 y la entrada a la Ronda Litoral, con mucho tráfico de polígono a primera hora. Te damos el precio cerrado por teléfono y salimos desde el Baix Llobregat.",
   "zonas": [
     "Centre",

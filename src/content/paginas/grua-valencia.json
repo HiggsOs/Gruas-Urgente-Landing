@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Valencia el tráfico se concentra en la V-30, la V-21 y la CV-35. Te damos el precio cerrado por teléfono y salimos hacia ti, con o sin seguro.",
   "zonas": [

@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Santander salimos a la S-10, la S-20, la A-67 y la zona del ferry. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [

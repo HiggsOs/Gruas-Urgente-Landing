@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "De Gavà Mar al centro, las averías suelen llegar en la C-32 y en los accesos a la playa. Salimos desde el Baix Llobregat con el precio cerrado antes de salir.",
   "zonas": [
     "Centre",

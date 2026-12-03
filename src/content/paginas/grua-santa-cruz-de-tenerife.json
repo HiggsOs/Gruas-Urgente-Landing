@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Santa Cruz salimos a la TF-1, la TF-5 y la subida a La Laguna. Te damos el precio cerrado antes de salir, con o sin seguro.",
   "zonas": [

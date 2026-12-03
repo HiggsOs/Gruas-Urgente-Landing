@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Rubí está entre la AP-7 y la B-30, a pocos minutos de Terrassa, donde tenemos grúa. Te damos el precio cerrado al llamar y salimos hacia ti.",
   "zonas": [
     "Centre",

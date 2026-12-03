@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Martorell es el cruce de la A-2, la AP-7 y la B-40, con mucho camión y tráfico de polígono. Tenemos grúa en Abrera, a pocos kilómetros: te damos el precio cerrado al llamar y salimos hacia ti.",
   "zonas": [
     "Martorell",

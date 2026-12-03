@@ -114,7 +114,8 @@ export interface Textos {
   seo: {
     title: (servicio: string, ciudad: string, marca: string) => string[];
     description: (o: { servicio: string; ciudad: string; vias: string; cifras: string }) => string;
-    cifras: (m: number | string, p: number) => string;
+    /** Cifras confirmadas para la description: `null` = sin confirmar (no se menciona). */
+    cifras: (m: number | string | null, p: number | null) => string;
     tambienEn: (vias: string[]) => string;
   };
   inicio: string;
@@ -306,7 +307,8 @@ const es: Textos = {
     title: (s, c, marca) => [`${s} en ${c} 24 h, sin seguro | ${marca}`, `${s} en ${c} 24 h | ${marca}`, `${s} en ${c} 24 h`],
     description: ({ servicio, ciudad, vias, cifras }) =>
       `${servicio} urgente en ${ciudad} las 24 h${vias}.${cifras} Sin seguro y con precio cerrado antes de salir. Llama o WhatsApp.`,
-    cifras: (m, p) => ` Llegamos en unos ${m} min, desde ${p} €.`,
+    cifras: (m, p) =>
+      m != null && p != null ? ` Llegamos en unos ${m} min, desde ${p} €.` : m != null ? ` Llegamos en unos ${m} min.` : p != null ? ` Desde ${p} €.` : '',
     tambienEn: (v) => `, también en ${v.join(', ')}`,
   },
   inicio: 'Inicio',
@@ -549,7 +551,8 @@ const ca: Textos = {
     title: (s, c, marca) => [`${s} ${a(c)} 24 h, sense assegurança | ${marca}`, `${s} ${a(c)} 24 h | ${marca}`, `${s} ${a(c)} 24 h`],
     description: ({ servicio, ciudad, vias, cifras }) =>
       `${servicio} urgent ${a(ciudad)} les 24 h${vias}.${cifras} Sense assegurança i amb preu tancat abans de sortir. Truca o WhatsApp.`,
-    cifras: (m, p) => ` Arribem en uns ${m} min, des de ${p} €.`,
+    cifras: (m, p) =>
+      m != null && p != null ? ` Arribem en uns ${m} min, des de ${p} €.` : m != null ? ` Arribem en uns ${m} min.` : p != null ? ` Des de ${p} €.` : '',
     tambienEn: (v) => `, també a ${v.join(', ')}`,
   },
   inicio: 'Inici',

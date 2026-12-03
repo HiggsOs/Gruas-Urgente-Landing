@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Las Palmas trabajamos la GC-1, la circunvalación y las cuestas de los barrios altos. Precio cerrado por teléfono antes de salir.",
   "zonas": [

@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Almería trabajamos la A-7, la A-92 y los caminos de invernaderos del Poniente. Te damos el precio cerrado por teléfono.",
   "zonas": [

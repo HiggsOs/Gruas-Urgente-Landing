@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "En Málaga se cruzan el tráfico local, el del aeropuerto y el de la costa en la A-7 y la MA-20. Recogemos coches de residentes y de alquiler con precio cerrado antes de salir.",
   "zonas": [
     "Centro",

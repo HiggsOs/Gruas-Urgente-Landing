@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "En Sevilla el calor del verano castiga baterías y motores, y la SE-30 concentra muchas averías. Te damos precio cerrado por teléfono y salimos hacia ti.",
   "zonas": [
     "Casco Antiguo",

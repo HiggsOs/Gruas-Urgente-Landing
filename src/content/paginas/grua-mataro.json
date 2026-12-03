@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Entre la C-32 y la N-II, Mataró es el centro del Maresme y el punto donde más coches se quedan parados camino de la costa. Te recogemos en la ciudad o en la autopista con precio cerrado.",
   "zonas": [
     "Centre",

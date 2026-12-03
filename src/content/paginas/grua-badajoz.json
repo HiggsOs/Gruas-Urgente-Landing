@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Badajoz salimos a la A-5, la N-432 y la frontera de Caya. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [

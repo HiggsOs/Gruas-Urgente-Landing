@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Marbella trabajamos la A-7, la AP-7 y las urbanizaciones de la Milla de Oro y Nueva Andalucía. Precio cerrado por teléfono antes de salir.",
   "zonas": [

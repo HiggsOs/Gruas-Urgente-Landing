@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Tenemos grúa en Blanes. En Blanes, Lloret y Tossa el verano multiplica las averías: calor, atascos y aparcamientos llenos. Llegamos a la costa con precio cerrado y te sacamos de la carretera.",
   "zonas": [
     "Blanes",

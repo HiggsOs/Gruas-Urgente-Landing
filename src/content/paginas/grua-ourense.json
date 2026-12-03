@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Ourense salimos a la A-52, la AG-53 y los polígonos de San Cibrao y Barreiros. Te damos el precio cerrado antes de salir.",
   "zonas": [

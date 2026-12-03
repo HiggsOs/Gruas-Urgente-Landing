@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Tenemos grúa en Abrera. Desde aquí cubrimos Esparreguera, Olesa y la subida a Montserrat por la C-55, con el precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Abrera",

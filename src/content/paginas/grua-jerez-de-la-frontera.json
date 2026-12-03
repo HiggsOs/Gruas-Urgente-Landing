@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Jerez salimos a la AP-4, la A-4 y los polígonos del Portal y el Parque Empresarial. Precio cerrado antes de salir.",
   "zonas": [

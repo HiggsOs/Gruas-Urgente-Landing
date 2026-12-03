@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Móstoles está entre la A-5, la M-50 y la R-5: mucho tráfico de entrada y salida a Madrid. Recogemos tu coche en la ciudad o en la autovía con precio cerrado.",
   "zonas": [
     "Centro",

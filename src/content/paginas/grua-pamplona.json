@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Pamplona trabajamos la Ronda (PA-30), la A-15, la AP-15 y el polígono de Landaben. Precio cerrado por teléfono antes de salir.",
   "zonas": [

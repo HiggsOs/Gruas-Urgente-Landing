@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Lleida trabajamos la A-2, la AP-2, la A-22 y los caminos de fruta del Segrià. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

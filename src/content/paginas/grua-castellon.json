@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Castellón salimos a la AP-7, la N-340, la CV-10 y el Grao. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

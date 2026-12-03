@@ -12,6 +12,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "mensajeWhatsApp": "Hola, necesito una grúa para furgoneta en Barcelona.",
   "intro": "Una furgoneta de reparto parada son entregas perdidas. Recogemos furgonetas en Barcelona y su área metropolitana, cargadas o vacías, con precio cerrado antes de salir.",
   "zonas": [

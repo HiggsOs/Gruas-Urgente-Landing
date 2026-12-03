@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Valladolid las averías llegan desde la VA-20, la VA-30 y los polígonos de Argales y San Cristóbal. Precio cerrado por teléfono antes de salir.",
   "zonas": [

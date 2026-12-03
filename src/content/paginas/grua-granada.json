@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Granada trabajamos la circunvalación, la A-44 y la subida a Sierra Nevada. Te damos el precio cerrado por teléfono antes de salir.",
   "zonas": [

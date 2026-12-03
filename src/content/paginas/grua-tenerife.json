@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Tenerife trabajamos el sur turístico, el norte y las carreteras de montaña. Precio cerrado por teléfono antes de salir.",
   "zonas": [

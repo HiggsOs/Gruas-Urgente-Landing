@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Alcorcón trabajamos la A-5, la M-40, la M-50 y los polígonos de Urtinsa y San José de Valderas. Precio cerrado antes de salir.",
   "zonas": [

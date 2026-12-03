@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "En Barcelona la mayoría de averías nos llegan desde las Rondas, la Diagonal y los parkings de barrio. Salimos hacia ti con el precio ya cerrado por teléfono, sin esperar a que el seguro abra expediente.",
   "zonas": [
     "Eixample",

@@ -205,7 +205,8 @@ export const en: Textos = {
     title: (s, c, marca) => [`${s} in ${c} 24/7, no insurance needed | ${marca}`, `${s} in ${c} 24/7 | ${marca}`, `${s} in ${c} 24/7`],
     description: ({ servicio, ciudad, vias, cifras }) =>
       `${servicio} in ${ciudad} 24/7${vias}.${cifras} No insurance needed, fixed price before we set off. WhatsApp us in English.`,
-    cifras: (m, p) => ` Arrival in about ${m} min, from €${p}.`,
+    cifras: (m, p) =>
+      m != null && p != null ? ` Arrival in about ${m} min, from €${p}.` : m != null ? ` Arrival in about ${m} min.` : p != null ? ` From €${p}.` : '',
     tambienEn: (v) => `, also on the ${v.join(', ')}`,
   },
   inicio: 'Home',

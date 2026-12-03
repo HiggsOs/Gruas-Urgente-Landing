@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Tarragona combina casco urbano, polígono químico y grandes ejes como la AP-7 y la A-7. Recogemos coches, motos y furgonetas con precio cerrado, también sin seguro.",
   "zonas": [
     "Part Alta",

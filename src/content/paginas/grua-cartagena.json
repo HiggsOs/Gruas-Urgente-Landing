@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Cartagena salimos al casco, al puerto y a la RM-12 hacia La Manga, donde el verano dispara las averías. Te damos el precio cerrado antes de salir.",
   "zonas": [

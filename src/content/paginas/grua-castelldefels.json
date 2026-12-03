@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Castelldefels vive entre la playa y la C-32: en verano el tráfico hacia la costa se dispara, y en la C-31 del Garraf las curvas no perdonan. Te damos el precio cerrado al llamar y salimos hacia ti.",
   "zonas": [
     "Centre",

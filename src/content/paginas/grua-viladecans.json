@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Tenemos grúa en Viladecans. Cubrimos la ciudad, la C-245 y la C-32 hasta El Prat y Castelldefels, con el precio cerrado por teléfono antes de salir.",
   "zonas": [
     "Centre",

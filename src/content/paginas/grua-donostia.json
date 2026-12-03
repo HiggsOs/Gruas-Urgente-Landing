@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Donostia trabajamos la AP-8, la A-15 y las calles estrechas de la Parte Vieja. Te damos el precio cerrado antes de salir.",
   "zonas": [

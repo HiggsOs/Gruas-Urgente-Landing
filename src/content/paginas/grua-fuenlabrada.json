@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Fuenlabrada tiene algunos de los polígonos más grandes del sur de Madrid, como Cobo Calleja. Recogemos coches particulares y furgonetas de reparto con precio cerrado.",
   "zonas": [
     "Centro",

@@ -15,7 +15,7 @@ export async function getPaginasPublicadas(): Promise<Pagina[]> {
   if (provisionales.length && import.meta.env.PROD && !avisado) {
     avisado = true;
     console.warn(
-      `\n⚠  ${provisionales.length} páginas con minutos/precio PROVISIONALES (pendiente de negocio): ${provisionales.join(', ')}\n`,
+      `\n⚠  ${provisionales.length} páginas con minutos PROVISIONALES (pendiente de negocio): ${provisionales.join(', ')}\n`,
     );
   }
   return todas.sort((a, b) => a.data.orden - b.data.orden);
@@ -54,8 +54,8 @@ export async function idiomasPorSlug(): Promise<Map<string, Lang[]>> {
 }
 
 /** Datos de la plantilla en otro idioma: textos de la traducción, cifras de la castellana. */
-export function datosTraducidos(p: Pagina, tr: Traduccion): PaginaData & { valoresProvisionales: boolean } {
-  return { ...datosLanding(p), ...tr, valoresProvisionales: p.data.valoresProvisionales };
+export function datosTraducidos(p: Pagina, tr: Traduccion): PaginaData & { valoresProvisionales: boolean; precioConfirmado: boolean } {
+  return { ...datosLanding(p), ...tr, valoresProvisionales: p.data.valoresProvisionales, precioConfirmado: p.data.precioConfirmado };
 }
 
 export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
@@ -75,21 +75,24 @@ export function enlaces(paginas: Pagina[]): CiudadEnlace[] {
 }
 
 /** Recorta en la última palabra completa sin pasar de `max` caracteres. */
+/** Recorta a `max` caracteres: primero por frase completa; si no queda bastante texto, por palabra. */
 function recortar(texto: string, max: number) {
   if (texto.length <= max) return texto;
-  return texto.slice(0, texto.lastIndexOf(' ', max)).replace(/[\s,.;:·–-]+$/, '') + '.';
+  const fin = texto.slice(0, max + 1).lastIndexOf('. ');
+  if (fin >= 100) return texto.slice(0, fin + 1);
+  return texto.slice(0, texto.lastIndexOf(' ', max - 1)).replace(/[\s,.;:·–-]+$/, '') + '.';
 }
 
 export function seo(
-  d: PaginaData & { seo?: { title?: string; description?: string }; valoresProvisionales?: boolean },
+  d: PaginaData & { seo?: { title?: string; description?: string }; valoresProvisionales?: boolean; precioConfirmado?: boolean },
   lang: Lang = 'es',
 ) {
   const t = TEXTOS[lang];
   const servicio = t.nombreServicio[d.servicio ?? 'remolque'];
   const candidatos = t.seo.title(servicio, d.ciudadCorta, SITE.name);
   const title = d.seo?.title ?? candidatos.find((t) => t.length <= 60) ?? candidatos[2];
-  // Minutos y precio solo en la descripción cuando negocio los ha confirmado.
-  const cifras = d.valoresProvisionales === false ? t.seo.cifras(d.minutos, d.precioDesde) : '';
+  // Minutos y precio en la descripción solo cuando negocio confirma cada uno.
+  const cifras = t.seo.cifras(d.valoresProvisionales === false ? d.minutos : null, d.precioConfirmado ? d.precioDesde : null);
   // Coma y no «y»: algunas vías ya traen «y» dentro («N-II y A-2»).
   const vias = d.vias?.length ? t.seo.tambienEn(d.vias.slice(0, 2)) : '';
   const description =
@@ -101,11 +104,11 @@ export function seo(
 /**
  * Datos estructurados: WebSite + AutomotiveBusiness + Service (+ BreadcrumbList) + FAQPage.
  * Negocio de área de servicio: sin `geo` ni dirección de local (no hay local al público).
- * Precio solo cuando negocio lo ha confirmado (`valoresProvisionales: false`).
+ * Precio (Offer) solo cuando negocio lo ha confirmado (`precioConfirmado: true`).
  */
 export function jsonLd(opts: {
   path: string;
-  pagina: PaginaData & { valoresProvisionales?: boolean };
+  pagina: PaginaData & { valoresProvisionales?: boolean; precioConfirmado?: boolean };
   faqs: { q: string; a: string }[];
   /** Municipios atendidos (solo ciudades, nunca barrios). */
   areas: string[];
@@ -121,7 +124,7 @@ export function jsonLd(opts: {
   const nombre = t.nombreServicio[opts.pagina.servicio ?? 'remolque'];
   const url = new URL(opts.path, SITE.url).href;
   const esPortada = opts.path === '/';
-  const precioConfirmado = opts.pagina.valoresProvisionales === false;
+  const precioConfirmado = opts.pagina.precioConfirmado === true;
 
   const web = {
     '@context': 'https://schema.org',

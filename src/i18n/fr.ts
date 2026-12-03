@@ -209,7 +209,8 @@ export const fr: Textos = {
     title: (s, c, marca) => [`${s} ${a(c)} 24h/24, sans assurance | ${marca}`, `${s} ${a(c)} 24h/24 | ${marca}`, `${s} ${a(c)} 24h/24`],
     description: ({ servicio, ciudad, vias, cifras }) =>
       `${servicio} ${a(ciudad)} 24h/24${vias}.${cifras} Sans assurance, prix fixe avant le départ. Écrivez-nous sur WhatsApp en français.`,
-    cifras: (m, p) => ` Arrivée en ${m} min environ, dès ${p} €.`,
+    cifras: (m, p) =>
+      m != null && p != null ? ` Arrivée en ${m} min environ, dès ${p} €.` : m != null ? ` Arrivée en ${m} min environ.` : p != null ? ` Dès ${p} €.` : '',
     tambienEn: (v) => `, aussi sur ${v.join(', ')}`,
   },
   inicio: 'Accueil',

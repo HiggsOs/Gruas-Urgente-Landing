@@ -10,7 +10,7 @@ import type { Lang } from '../i18n/textos';
 
 export interface Hub {
   path: string;
-  pagina: PaginaData & { valoresProvisionales: boolean };
+  pagina: PaginaData & { valoresProvisionales: boolean; precioConfirmado: boolean };
   description: string;
   /** Nombre en las migas de sus ciudades */
   nombreMigas: string;
@@ -25,6 +25,7 @@ const comun = {
   minutosConfirmados: false,
   valoresProvisionales: true,
   precioDesde: 100,
+  precioConfirmado: true,
 };
 
 export const HUB_CATALUNA: Partial<Record<Lang, Hub>> = {
@@ -123,7 +124,7 @@ export const HUB_CATALUNA: Partial<Record<Lang, Hub>> = {
     nombreMigas: 'Tow truck in Catalonia',
     enlace: 'See emergency tow trucks across Catalonia →',
     description:
-      'Emergency tow truck 24/7 in Catalonia, no insurance needed. Barcelona, Costa Brava and Costa Daurada. Fixed price before we set off. WhatsApp us in English.',
+      'Tow truck 24/7 in Catalonia, no insurance needed. Barcelona, Costa Brava and Costa Daurada. Fixed price before we set off. WhatsApp us in English.',
     pagina: {
       ...comun,
       ciudad: 'Catalonia',
@@ -205,7 +206,7 @@ export const HUB_CATALUNA: Partial<Record<Lang, Hub>> = {
     nombreMigas: 'Abschleppdienst in Katalonien',
     enlace: 'Abschleppdienst in ganz Katalonien ansehen →',
     description:
-      'Abschleppdienst rund um die Uhr in Katalonien, ohne Versicherung. Barcelona, Costa Brava und Costa Daurada. Festpreis vor der Abfahrt. WhatsApp auf Deutsch.',
+      'Abschleppdienst 24/7 in Katalonien, ohne Versicherung. Barcelona, Costa Brava und Costa Daurada. Festpreis vor der Abfahrt. WhatsApp auf Deutsch.',
     pagina: {
       ...comun,
       ciudad: 'Katalonien',

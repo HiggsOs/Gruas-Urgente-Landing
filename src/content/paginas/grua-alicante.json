@@ -10,6 +10,7 @@
   },
   "minutos": 35,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Alicante reparte el tráfico entre la A-7, la A-70 y la N-332 de la costa. Recogemos tu coche en la ciudad, la playa o el polígono con precio cerrado.",
   "zonas": [
     "Centro",

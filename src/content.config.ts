@@ -25,8 +25,10 @@ const paginas = defineCollection({
     /** Valores que define negocio por ciudad */
     minutos: z.number(),
     precioDesde: z.number(),
-    /** true mientras negocio no confirme minutos/precio: el build avisa */
+    /** true mientras negocio no confirme los MINUTOS de llegada: el build avisa */
     valoresProvisionales: z.boolean().default(true),
+    /** true cuando negocio ha confirmado `precioDesde` (schema Offer y cifra en la description) */
+    precioConfirmado: z.boolean().default(false),
 
     /** Opcional: si no se define, se genera a partir de ciudad, minutos y precio */
     seo: z

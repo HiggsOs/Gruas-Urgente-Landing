@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Albacete se cruzan la A-31, la A-30 y la A-32, y el polígono de Campollano. Precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

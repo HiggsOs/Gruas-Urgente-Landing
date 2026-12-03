@@ -12,6 +12,7 @@
   },
   "minutos": 40,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "valoresProvisionales": true,
   "intro": "En Palma las averías llegan desde la Vía de Cintura, la autopista del aeropuerto y la Platja de Palma. Te damos el precio cerrado por teléfono, con o sin seguro.",
   "zonas": [

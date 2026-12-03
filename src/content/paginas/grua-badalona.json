@@ -10,6 +10,7 @@
   },
   "minutos": 30,
   "precioDesde": 100,
+  "precioConfirmado": true,
   "intro": "Tenemos grúa en Badalona. Badalona tiene dos caras para una grúa: el frente litoral con la C-31 y las cuestas de Llefià, La Salut y Montigalà. Llegamos a las dos y te damos el precio cerrado antes de salir.",
   "zonas": [
     "Centre",
