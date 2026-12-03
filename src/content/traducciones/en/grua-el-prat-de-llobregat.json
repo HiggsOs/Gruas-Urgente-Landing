@@ -1,0 +1,35 @@
+{
+  "ciudad": "El Prat de Llobregat (Barcelona Airport)",
+  "ciudadCorta": "El Prat",
+  "intro": "In El Prat most breakdowns happen on the airport access roads, the C-31 and the C-32. We have a tow truck nearby in Viladecans: message us on WhatsApp in English and we give you a fixed price before we set off.",
+  "zonas": [
+    "Centre",
+    "Sant Cosme",
+    "Sant Jordi",
+    "Eixample",
+    "Airport T1",
+    "Airport T2",
+    "El Prat beach"
+  ],
+  "vias": [
+    "C-31",
+    "C-32",
+    "Ronda Litoral (B-10)",
+    "Airport access roads"
+  ],
+  "consejo": {
+    "titulo": "If you break down on the airport access roads",
+    "texto": "Don't stop in the terminal arrival lanes: if you can, move on to a hard shoulder or a marked area, switch on the hazard lights and wait outside the car. Tell us the terminal and the exact spot, or share your location on WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Do you pick up cars from the airport car parks?",
+      "a": "Tell us the terminal, car park and level. If it's covered, also the clearance height: we confirm how we get the car out and the price before we set off."
+    },
+    {
+      "q": "Can you take my car to a garage in another town?",
+      "a": "Yes: Sant Boi, Cornellà, Viladecans or wherever you choose, with a fixed price for the whole trip before we set off."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in El Prat."
+}

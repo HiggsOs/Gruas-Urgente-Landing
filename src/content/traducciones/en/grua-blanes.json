@@ -1,0 +1,40 @@
+{
+  "ciudad": "Blanes and the southern Costa Brava",
+  "ciudadCorta": "Blanes",
+  "intro": "We have a tow truck in Blanes. In Blanes, Lloret and Tossa summer multiplies breakdowns: heat, traffic jams and full car parks. Message us on WhatsApp in English: we reach you on the coast with a fixed price and get you off the road.",
+  "zonas": [
+    "Blanes",
+    "Lloret de Mar",
+    "Tossa de Mar",
+    "Malgrat de Mar",
+    "Palafolls",
+    "Pineda de Mar",
+    "Fenals",
+    "Sa Palomera"
+  ],
+  "vias": [
+    "C-32",
+    "N-II",
+    "GI-600",
+    "GI-682 Blanes–Lloret–Tossa"
+  ],
+  "consejo": {
+    "titulo": "On the winding road to Tossa",
+    "texto": "On the GI-682 don't stop on a bend: if you can, keep going to a lay-by, put out the warning triangle and contact us from outside the car."
+  },
+  "faqs": [
+    {
+      "q": "Do you have a tow truck in Blanes?",
+      "a": "Yes, we have a tow truck in Blanes and go from here to Lloret, Tossa, Malgrat and Pineda. We tell you the exact time when you contact us."
+    },
+    {
+      "q": "Do you work in August and on public holidays on the coast?",
+      "a": "Yes, 24/7, 365 days a year. In high season we tell you the real arrival time when you contact us."
+    },
+    {
+      "q": "Do you pick up motorhomes?",
+      "a": "Tell us the model and length and we confirm the truck and the price."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Blanes."
+}

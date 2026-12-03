@@ -1,0 +1,40 @@
+{
+  "ciudad": "Blanes und an der südlichen Costa Brava",
+  "ciudadCorta": "Blanes",
+  "intro": "Wir haben einen Abschleppwagen in Blanes. In Blanes, Lloret und Tossa gibt es im Sommer viel mehr Pannen: Hitze, Staus und volle Parkplätze. Schreiben Sie uns auf WhatsApp auf Deutsch: Wir kommen mit Festpreis an die Küste und holen Sie von der Straße.",
+  "zonas": [
+    "Blanes",
+    "Lloret de Mar",
+    "Tossa de Mar",
+    "Malgrat de Mar",
+    "Palafolls",
+    "Pineda de Mar",
+    "Fenals",
+    "Sa Palomera"
+  ],
+  "vias": [
+    "C-32",
+    "N-II",
+    "GI-600",
+    "GI-682 Blanes–Lloret–Tossa"
+  ],
+  "consejo": {
+    "titulo": "Auf der kurvigen Straße nach Tossa",
+    "texto": "Halten Sie auf der GI-682 nicht in einer Kurve: Fahren Sie wenn möglich bis zu einer Ausweichstelle, stellen Sie das Warndreieck auf und melden Sie sich von außerhalb des Autos."
+  },
+  "faqs": [
+    {
+      "q": "Haben Sie einen Abschleppwagen in Blanes?",
+      "a": "Ja, wir haben einen Abschleppwagen in Blanes und fahren von hier nach Lloret, Tossa, Malgrat und Pineda. Die genaue Zeit nennen wir Ihnen bei Kontaktaufnahme."
+    },
+    {
+      "q": "Arbeiten Sie im August und an Feiertagen an der Küste?",
+      "a": "Ja, rund um die Uhr, 365 Tage im Jahr. In der Hochsaison nennen wir Ihnen die tatsächliche Ankunftszeit bei Kontaktaufnahme."
+    },
+    {
+      "q": "Schleppen Sie auch Wohnmobile ab?",
+      "a": "Nennen Sie uns Modell und Länge, und wir bestätigen Abschleppwagen und Preis."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Blanes."
+}

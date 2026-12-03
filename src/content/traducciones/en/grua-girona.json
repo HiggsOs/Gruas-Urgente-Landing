@@ -1,0 +1,39 @@
+{
+  "ciudad": "Girona",
+  "ciudadCorta": "Girona",
+  "intro": "In and around Girona we work the AP-7, the N-II and the Eix Transversal, as well as the city itself. Girona is further from our tow trucks, so we tell you the exact arrival time when you contact us, together with a fixed price, even if you have no insurance.",
+  "zonas": [
+    "Barri Vell",
+    "Eixample",
+    "Santa Eugènia",
+    "Montilivi",
+    "Sant Narcís",
+    "Pont Major",
+    "Taialà",
+    "Germans Sàbat",
+    "Salt",
+    "Mas Xirgu industrial estate"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II and A-2",
+    "C-66",
+    "C-25 (Eix Transversal)",
+    "C-65"
+  ],
+  "consejo": {
+    "titulo": "If you stop in the Old Quarter (Barri Vell)",
+    "texto": "The streets of the old town have restricted access. Tell us the street and we find the nearest loading point with you."
+  },
+  "faqs": [
+    {
+      "q": "Do you go to Girona airport?",
+      "a": "Yes. Tell us the car park or area and we pick you up there."
+    },
+    {
+      "q": "Do you do transfers from Girona to Barcelona?",
+      "a": "Yes, with a fixed price for the whole trip before we set off."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Girona."
+}

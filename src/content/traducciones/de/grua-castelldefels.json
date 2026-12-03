@@ -1,0 +1,34 @@
+{
+  "ciudad": "Castelldefels",
+  "ciudadCorta": "Castelldefels",
+  "intro": "Castelldefels liegt zwischen Strand und C-32: Im Sommer steigt der Verkehr zur Küste stark an, und die Kurven der C-31 an der Garraf-Küste verzeihen nichts. Wir haben einen Abschleppwagen ganz in der Nähe, in Viladecans: Schreiben Sie uns auf WhatsApp auf Deutsch, und Sie bekommen einen Festpreis, bevor wir losfahren.",
+  "zonas": [
+    "Centre",
+    "Strand (Platja)",
+    "Bellamar",
+    "Montmar",
+    "Can Bou",
+    "El Poal",
+    "Lluminetes"
+  ],
+  "vias": [
+    "C-32",
+    "C-31 (Garraf-Küste)",
+    "Schnellstraße Castelldefels"
+  ],
+  "consejo": {
+    "titulo": "Auf der C-31 an der Garraf-Küste",
+    "texto": "Eine kurvige Küstenstraße fast ohne Seitenstreifen. Bleibt das Auto stehen, bleiben Sie nicht darin: Warndreieck oder V-16-Warnleuchte aufstellen und hinter der Leitplanke warten. Nennen Sie uns den Kilometerpunkt oder teilen Sie Ihren Standort per WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Holen Sie im Sommer Autos in Strandnähe ab?",
+      "a": "Ja. Nennen Sie uns die Straße oder den Parkplatz; wegen des Sommerverkehrs nennen wir Ihnen die tatsächliche Ankunftszeit bei Kontaktaufnahme."
+    },
+    {
+      "q": "Bringen Sie das Auto zu mir nach Hause oder in eine Werkstatt außerhalb von Castelldefels?",
+      "a": "Ja, mit Festpreis für die ganze Strecke vor der Abfahrt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Castelldefels."
+}

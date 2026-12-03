@@ -1,0 +1,34 @@
+{
+  "ciudad": "Castelldefels",
+  "ciudadCorta": "Castelldefels",
+  "intro": "Castelldefels lives between the beach and the C-32: in summer the traffic to the coast soars, and the bends of the C-31 along the Garraf coast are unforgiving. We have a tow truck nearby in Viladecans: message us on WhatsApp in English and we give you a fixed price before we set off.",
+  "zonas": [
+    "Centre",
+    "Beach (Platja)",
+    "Bellamar",
+    "Montmar",
+    "Can Bou",
+    "El Poal",
+    "Lluminetes"
+  ],
+  "vias": [
+    "C-32",
+    "C-31 (Garraf coast)",
+    "Castelldefels dual carriageway"
+  ],
+  "consejo": {
+    "titulo": "On the C-31 along the Garraf coast",
+    "texto": "It's a winding seaside road with almost no hard shoulder. If the car stops, don't stay inside: put out the triangle or the V-16 beacon and wait behind the barrier. Tell us the kilometre point, or share your location on WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Do you pick up cars near the beach in summer?",
+      "a": "Yes. Tell us the street or car park; with summer traffic we tell you the real arrival time when you contact us."
+    },
+    {
+      "q": "Can you take the car to my home or garage outside Castelldefels?",
+      "a": "Yes, with a fixed price for the whole trip before we set off."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Castelldefels."
+}

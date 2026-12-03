@@ -1,0 +1,40 @@
+{
+  "ciudad": "Tarragone (Tarragona)",
+  "ciudadCorta": "Tarragone",
+  "intro": "Tarragone réunit la vieille ville, le port, la zone industrielle chimique et l'AP-7 et l'A-7, les routes vers Salou et Cambrils. Nous prenons en charge voitures, motos et utilitaires à prix fixe, même sans assurance. C'est plus loin de nos dépanneuses : nous vous donnons l'heure d'arrivée exacte quand vous nous contactez.",
+  "zonas": [
+    "Part Alta (vieille ville)",
+    "Eixample",
+    "El Serrallo",
+    "Sant Pere i Sant Pau",
+    "Bonavista",
+    "Torreforta",
+    "Campclar",
+    "Zone industrielle Riu Clar",
+    "Zone industrielle Francolí",
+    "Port de Tarragone"
+  ],
+  "vias": [
+    "AP-7",
+    "A-7",
+    "N-240",
+    "T-11 vers Reus",
+    "N-340",
+    "A-27"
+  ],
+  "consejo": {
+    "titulo": "Sur l'A-7 et la N-340",
+    "texto": "La circulation de poids lourds y est dense. Sortez toujours de la voiture du côté opposé à la circulation et attendez hors de la chaussée jusqu'à notre arrivée."
+  },
+  "faqs": [
+    {
+      "q": "Couvrez-vous Salou et Cambrils ?",
+      "a": "Oui. Nous vous donnons un prix fixe selon l'endroit exact."
+    },
+    {
+      "q": "Pouvez-vous emmener ma voiture à Reus ou à Barcelone ?",
+      "a": "Oui, avec un prix fixe pour tout le trajet avant de partir."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Tarragone."
+}

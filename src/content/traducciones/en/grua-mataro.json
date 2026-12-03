@@ -1,0 +1,38 @@
+{
+  "ciudad": "Mataró",
+  "ciudadCorta": "Mataró",
+  "intro": "Between the C-32 and the N-II, Mataró is the heart of the Maresme coast and where many cars break down on the way to the beach. Message us on WhatsApp in English: we pick you up in town or on the motorway with a fixed price.",
+  "zonas": [
+    "Centre",
+    "Cerdanyola",
+    "Rocafonda",
+    "Peramàs",
+    "Via Europa",
+    "El Palau",
+    "Molins",
+    "Pla d'en Boet",
+    "Mataró marina",
+    "Mata-Rocafonda industrial estate"
+  ],
+  "vias": [
+    "C-32 (Maresme motorway)",
+    "N-II",
+    "C-60 to Granollers",
+    "Ronda Alfons X"
+  ],
+  "consejo": {
+    "titulo": "Breakdown on the C-32",
+    "texto": "If you stop on the C-32, stand behind the crash barrier and tell us the direction (Barcelona or Girona) and the number of the last exit you passed."
+  },
+  "faqs": [
+    {
+      "q": "Do you cover the whole Maresme coast from Mataró?",
+      "a": "Yes, from Mataró to Premià, Vilassar, Arenys, Calella and Pineda. We give you the price for your exact location."
+    },
+    {
+      "q": "Do you pick up motorbikes at Mataró marina?",
+      "a": "Yes, on a flatbed with motorbike restraints. Tell us the model when you contact us."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Mataró."
+}

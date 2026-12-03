@@ -1,0 +1,39 @@
+{
+  "ciudad": "Girona",
+  "ciudadCorta": "Girona",
+  "intro": "In und um Girona sind wir auf der AP-7, der N-II und der Eix Transversal unterwegs, ebenso in der Stadt. Girona liegt weiter von unseren Abschleppwagen entfernt: Die genaue Ankunftszeit nennen wir Ihnen bei Kontaktaufnahme, zusammen mit einem Festpreis, auch ohne Versicherung.",
+  "zonas": [
+    "Barri Vell",
+    "Eixample",
+    "Santa Eugènia",
+    "Montilivi",
+    "Sant Narcís",
+    "Pont Major",
+    "Taialà",
+    "Germans Sàbat",
+    "Salt",
+    "Gewerbegebiet Mas Xirgu"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II und A-2",
+    "C-66",
+    "C-25 (Eix Transversal)",
+    "C-65"
+  ],
+  "consejo": {
+    "titulo": "In der Altstadt (Barri Vell)",
+    "texto": "Die Straßen der Altstadt haben Zufahrtsbeschränkungen. Nennen Sie uns die Straße, und wir suchen mit Ihnen den nächsten Ladepunkt."
+  },
+  "faqs": [
+    {
+      "q": "Fahren Sie zum Flughafen Girona?",
+      "a": "Ja. Nennen Sie uns den Parkplatz oder Bereich, und wir holen Sie dort ab."
+    },
+    {
+      "q": "Bringen Sie Autos von Girona nach Barcelona?",
+      "a": "Ja, mit Festpreis für die ganze Strecke vor der Abfahrt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Girona."
+}

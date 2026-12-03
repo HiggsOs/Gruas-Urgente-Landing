@@ -1,0 +1,38 @@
+{
+  "ciudad": "Mataró",
+  "ciudadCorta": "Mataró",
+  "intro": "Zwischen C-32 und N-II ist Mataró das Herz der Maresme-Küste und der Ort, an dem viele Autos auf dem Weg zum Strand liegen bleiben. Schreiben Sie uns auf WhatsApp auf Deutsch: Wir holen Sie in der Stadt oder auf der Autobahn ab, mit Festpreis.",
+  "zonas": [
+    "Centre",
+    "Cerdanyola",
+    "Rocafonda",
+    "Peramàs",
+    "Via Europa",
+    "El Palau",
+    "Molins",
+    "Pla d'en Boet",
+    "Hafen Mataró",
+    "Gewerbegebiet Mata-Rocafonda"
+  ],
+  "vias": [
+    "C-32 (Maresme-Autobahn)",
+    "N-II",
+    "C-60 Richtung Granollers",
+    "Ronda Alfons X"
+  ],
+  "consejo": {
+    "titulo": "Panne auf der C-32",
+    "texto": "Wenn Sie auf der C-32 stehen bleiben, stellen Sie sich hinter die Leitplanke und nennen Sie uns die Fahrtrichtung (Barcelona oder Girona) und die Nummer der letzten Ausfahrt."
+  },
+  "faqs": [
+    {
+      "q": "Decken Sie von Mataró aus die ganze Maresme-Küste ab?",
+      "a": "Ja, von Mataró bis Premià, Vilassar, Arenys, Calella und Pineda. Den Preis nennen wir Ihnen je nach genauem Standort."
+    },
+    {
+      "q": "Holen Sie Motorräder am Hafen von Mataró ab?",
+      "a": "Ja, auf der Plattform mit Motorradhalterung. Nennen Sie uns das Modell bei Kontaktaufnahme."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Mataró."
+}

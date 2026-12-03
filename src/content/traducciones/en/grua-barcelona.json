@@ -1,0 +1,44 @@
+{
+  "ciudad": "Barcelona",
+  "ciudadCorta": "Barcelona",
+  "intro": "In Barcelona most of our call-outs come from the ring roads (the Rondas), the Diagonal and underground car parks. Message us on WhatsApp in English: we give you a fixed price before we set off, without waiting for your insurer to open a claim.",
+  "zonas": [
+    "Eixample",
+    "Gràcia",
+    "Sants-Montjuïc",
+    "Sant Martí & Poblenou",
+    "Les Corts",
+    "Sarrià-Sant Gervasi",
+    "Horta-Guinardó",
+    "Nou Barris",
+    "Sant Andreu",
+    "Ciutat Vella",
+    "Zona Franca"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "Ronda Litoral (B-10)",
+    "Avinguda Diagonal",
+    "Gran Via de les Corts Catalanes",
+    "A-2 and C-31 access roads"
+  ],
+  "consejo": {
+    "titulo": "If you stop on the ring roads",
+    "texto": "Don't stay next to the car. Switch on the hazard lights, put on the vest, get out on the hard-shoulder side and wait behind the barrier. Tell us which Ronda, the direction and the last exit you passed, or just share your location on WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Can you get my car out of an underground car park in Barcelona?",
+      "a": "Tell us the clearance height of the car park and the level the car is on. With that we confirm whether the tow truck fits or how we get it out, and the price before we set off."
+    },
+    {
+      "q": "Can you take my car to a garage outside Barcelona?",
+      "a": "Yes. We give you a fixed price for the whole trip to your garage, in the metropolitan area or further away."
+    },
+    {
+      "q": "Can you reach the old town (Ciutat Vella) with its restricted streets?",
+      "a": "Yes. On restricted-access streets we agree with you the nearest loading point so the car leaves without fines or delays."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Barcelona."
+}

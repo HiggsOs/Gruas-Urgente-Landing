@@ -1,0 +1,35 @@
+{
+  "ciudad": "El Prat de Llobregat (aéroport de Barcelone)",
+  "ciudadCorta": "El Prat",
+  "intro": "À El Prat, la plupart des pannes ont lieu sur les accès à l'aéroport, la C-31 et la C-32. Nous avons une dépanneuse tout près, à Viladecans : écrivez-nous sur WhatsApp en français et nous vous donnons un prix fixe avant de partir.",
+  "zonas": [
+    "Centre",
+    "Sant Cosme",
+    "Sant Jordi",
+    "Eixample",
+    "Aéroport T1",
+    "Aéroport T2",
+    "Plage du Prat"
+  ],
+  "vias": [
+    "C-31",
+    "C-32",
+    "Ronda Litoral (B-10)",
+    "Accès à l'aéroport"
+  ],
+  "consejo": {
+    "titulo": "En panne sur les accès à l'aéroport",
+    "texto": "Ne vous arrêtez pas sur les voies d'arrivée au terminal : si possible, avancez jusqu'à un accotement ou une zone signalée, allumez les feux de détresse et attendez hors de la voiture. Indiquez-nous le terminal et l'endroit exact, ou partagez votre position sur WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Récupérez-vous des voitures dans les parkings de l'aéroport ?",
+      "a": "Indiquez-nous le terminal, le parking et le niveau. S'il est couvert, précisez aussi la hauteur libre : nous vous confirmons comment sortir la voiture et le prix avant de partir."
+    },
+    {
+      "q": "Pouvez-vous emmener ma voiture dans un garage d'une autre ville ?",
+      "a": "Oui : Sant Boi, Cornellà, Viladecans ou là où vous voulez, avec un prix fixe pour tout le trajet avant de partir."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à El Prat."
+}

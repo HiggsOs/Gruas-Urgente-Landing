@@ -1,0 +1,44 @@
+{
+  "ciudad": "Barcelona",
+  "ciudadCorta": "Barcelona",
+  "intro": "In Barcelona kommen die meisten Einsätze von den Stadtautobahnen (den Rondas), der Diagonal und aus Tiefgaragen. Schreiben Sie uns auf WhatsApp auf Deutsch: Sie bekommen einen Festpreis, bevor wir losfahren, ohne zu warten, bis Ihre Versicherung einen Fall eröffnet.",
+  "zonas": [
+    "Eixample",
+    "Gràcia",
+    "Sants-Montjuïc",
+    "Sant Martí & Poblenou",
+    "Les Corts",
+    "Sarrià-Sant Gervasi",
+    "Horta-Guinardó",
+    "Nou Barris",
+    "Sant Andreu",
+    "Ciutat Vella",
+    "Zona Franca"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "Ronda Litoral (B-10)",
+    "Avinguda Diagonal",
+    "Gran Via de les Corts Catalanes",
+    "Zufahrten A-2 und C-31"
+  ],
+  "consejo": {
+    "titulo": "Panne auf den Rondas",
+    "texto": "Bleiben Sie nicht neben dem Auto. Warnblinker an, Warnweste anziehen, auf der Seite des Seitenstreifens aussteigen und hinter der Leitplanke warten. Nennen Sie uns die Ronda, die Fahrtrichtung und die letzte Ausfahrt oder teilen Sie einfach Ihren Standort per WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Können Sie mein Auto aus einer Tiefgarage in Barcelona holen?",
+      "a": "Nennen Sie uns die Durchfahrtshöhe der Garage und das Stockwerk, auf dem das Auto steht. Dann bestätigen wir, ob der Abschleppwagen hineinpasst oder wie wir es herausholen, und den Preis vor der Abfahrt."
+    },
+    {
+      "q": "Bringen Sie mein Auto in eine Werkstatt außerhalb von Barcelona?",
+      "a": "Ja. Sie bekommen einen Festpreis für die ganze Strecke bis zu Ihrer Werkstatt, im Großraum oder weiter weg."
+    },
+    {
+      "q": "Kommen Sie auch in die Altstadt (Ciutat Vella) mit gesperrten Straßen?",
+      "a": "Ja. In Straßen mit Zufahrtsbeschränkung vereinbaren wir mit Ihnen den nächsten Ladepunkt, damit das Auto ohne Bußgeld und ohne Wartezeit herauskommt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Barcelona."
+}

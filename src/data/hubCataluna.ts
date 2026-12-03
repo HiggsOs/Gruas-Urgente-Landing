@@ -118,4 +118,127 @@ export const HUB_CATALUNA: Partial<Record<Lang, Hub>> = {
       mensajeWhatsApp: 'Hola, necessito una grua a Catalunya.',
     },
   },
+  en: {
+    path: '/en/',
+    nombreMigas: 'Tow truck in Catalonia',
+    enlace: 'See emergency tow trucks across Catalonia →',
+    description:
+      'Emergency tow truck 24/7 in Catalonia, no insurance needed. Barcelona, Costa Brava and Costa Daurada. Fixed price before we set off. WhatsApp us in English.',
+    pagina: {
+      ...comun,
+      ciudad: 'Catalonia',
+      ciudadCorta: 'Catalonia',
+      provincia: 'Catalonia',
+      intro:
+        "Broken down on holiday? We have tow trucks in Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans and Blanes. From there we cover Barcelona, the airport, the Costa Brava south (Blanes, Lloret, Tossa) and the Maresme coast, and we also reach Girona, Figueres, Tarragona and Salou. Message us on WhatsApp in English: we give you the exact arrival time and a fixed price before we set off.",
+      zonas: [
+        'Barcelona',
+        'Barcelona Airport (El Prat)',
+        'Castelldefels and Gavà beaches',
+        'Maresme coast',
+        'Costa Brava south (Blanes, Lloret, Tossa)',
+        'Girona and Figueres',
+        'Costa Daurada (Tarragona, Salou)',
+      ],
+      vias: ['AP-7', 'A-2', 'C-32', 'C-31', 'N-II', 'Barcelona ring roads (B-10, B-20)'],
+      consejo: {
+        titulo: 'If you break down on the AP-7',
+        texto:
+          "It's the busiest motorway in Catalonia, with lots of lorries. Switch on your hazard lights, wear the high-visibility vest, get out on the hard-shoulder side and wait behind the safety barrier. Send us your location on WhatsApp.",
+      },
+      faqs: [
+        {
+          q: 'Where do your tow trucks start from?',
+          a: "From Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans and Blanes. The truck nearest to you comes.",
+        },
+        {
+          q: 'Do you also go to Girona, Figueres, Tarragona and Salou?',
+          a: "Yes. They are further from our tow trucks, so the wait is longer: we tell you the exact time when you contact us, together with the fixed price.",
+        },
+      ],
+      mensajeWhatsApp: 'Hello, I need a tow truck in Catalonia.',
+    },
+  },
+  fr: {
+    path: '/fr/',
+    nombreMigas: 'Dépanneuse en Catalogne',
+    enlace: 'Voir les dépanneuses dans toute la Catalogne →',
+    description:
+      'Dépanneuse 24h/24 en Catalogne, sans assurance. Barcelone, Costa Brava et Costa Daurada. Prix fixe avant le départ. Écrivez-nous sur WhatsApp en français.',
+    pagina: {
+      ...comun,
+      ciudad: 'Catalogne',
+      ciudadCorta: 'Catalogne',
+      provincia: 'Catalogne',
+      intro:
+        "En panne pendant vos vacances ? Nous avons des dépanneuses à Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans et Blanes. De là, nous couvrons Barcelone, l'aéroport, le sud de la Costa Brava (Blanes, Lloret, Tossa) et la côte du Maresme, et nous allons aussi à Gérone, Figueres, Tarragone et Salou. Écrivez-nous sur WhatsApp en français : nous vous donnons l'heure d'arrivée exacte et un prix fixe avant de partir.",
+      zonas: [
+        'Barcelone',
+        'Aéroport de Barcelone (El Prat)',
+        'Plages de Castelldefels et Gavà',
+        'Côte du Maresme',
+        'Sud de la Costa Brava (Blanes, Lloret, Tossa)',
+        'Gérone et Figueres',
+        'Costa Daurada (Tarragone, Salou)',
+      ],
+      vias: ['AP-7', 'A-2', 'C-32', 'C-31', 'N-II', 'Périphériques de Barcelone (B-10, B-20)'],
+      consejo: {
+        titulo: "En panne sur l'AP-7",
+        texto:
+          "C'est l'autoroute la plus fréquentée de Catalogne, avec beaucoup de poids lourds. Allumez les feux de détresse, mettez le gilet, sortez côté bande d'arrêt d'urgence et attendez derrière la glissière. Envoyez-nous votre position sur WhatsApp.",
+      },
+      faqs: [
+        {
+          q: "D'où partent vos dépanneuses ?",
+          a: "De Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans et Blanes. C'est la dépanneuse la plus proche de vous qui part.",
+        },
+        {
+          q: 'Allez-vous aussi à Gérone, Figueres, Tarragone et Salou ?',
+          a: "Oui. Comme c'est plus loin de nos dépanneuses, l'attente est plus longue : nous vous donnons l'heure exacte quand vous nous contactez, avec le prix fixe.",
+        },
+      ],
+      mensajeWhatsApp: "Bonjour, j'ai besoin d'une dépanneuse en Catalogne.",
+    },
+  },
+  de: {
+    path: '/de/',
+    nombreMigas: 'Abschleppdienst in Katalonien',
+    enlace: 'Abschleppdienst in ganz Katalonien ansehen →',
+    description:
+      'Abschleppdienst rund um die Uhr in Katalonien, ohne Versicherung. Barcelona, Costa Brava und Costa Daurada. Festpreis vor der Abfahrt. WhatsApp auf Deutsch.',
+    pagina: {
+      ...comun,
+      ciudad: 'Katalonien',
+      ciudadCorta: 'Katalonien',
+      provincia: 'Katalonien',
+      intro:
+        "Panne im Urlaub? Wir haben Abschleppwagen in Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans und Blanes. Von dort decken wir Barcelona, den Flughafen, die südliche Costa Brava (Blanes, Lloret, Tossa) und die Küste des Maresme ab und fahren auch nach Girona, Figueres, Tarragona und Salou. Schreiben Sie uns auf WhatsApp auf Deutsch: Sie bekommen die genaue Ankunftszeit und einen Festpreis, bevor wir losfahren.",
+      zonas: [
+        'Barcelona',
+        'Flughafen Barcelona (El Prat)',
+        'Strände von Castelldefels und Gavà',
+        'Küste des Maresme',
+        'Südliche Costa Brava (Blanes, Lloret, Tossa)',
+        'Girona und Figueres',
+        'Costa Daurada (Tarragona, Salou)',
+      ],
+      vias: ['AP-7', 'A-2', 'C-32', 'C-31', 'N-II', 'Stadtautobahnen Barcelona (B-10, B-20)'],
+      consejo: {
+        titulo: 'Panne auf der AP-7',
+        texto:
+          'Das ist die meistbefahrene Autobahn Kataloniens, mit vielen Lkw. Warnblinker an, Warnweste anziehen, auf der Seite des Seitenstreifens aussteigen und hinter der Leitplanke warten. Schicken Sie uns Ihren Standort per WhatsApp.',
+      },
+      faqs: [
+        {
+          q: 'Von wo starten Ihre Abschleppwagen?',
+          a: "Von Terrassa, Abrera, Badalona, L'Hospitalet, Viladecans und Blanes. Es kommt der Wagen, der Ihnen am nächsten ist.",
+        },
+        {
+          q: 'Fahren Sie auch nach Girona, Figueres, Tarragona und Salou?',
+          a: 'Ja. Das ist weiter von unseren Abschleppwagen entfernt, daher dauert es länger: Die genaue Zeit nennen wir Ihnen bei Kontaktaufnahme, zusammen mit dem Festpreis.',
+        },
+      ],
+      mensajeWhatsApp: 'Hallo, ich brauche einen Abschleppdienst in Katalonien.',
+    },
+  },
 };

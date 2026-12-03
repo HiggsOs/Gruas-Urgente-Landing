@@ -1,0 +1,40 @@
+{
+  "ciudad": "Blanes et le sud de la Costa Brava",
+  "ciudadCorta": "Blanes",
+  "intro": "Nous avons une dépanneuse à Blanes. À Blanes, Lloret et Tossa, l'été multiplie les pannes : chaleur, bouchons et parkings pleins. Écrivez-nous sur WhatsApp en français : nous venons sur la côte avec un prix fixe et vous sortons de la route.",
+  "zonas": [
+    "Blanes",
+    "Lloret de Mar",
+    "Tossa de Mar",
+    "Malgrat de Mar",
+    "Palafolls",
+    "Pineda de Mar",
+    "Fenals",
+    "Sa Palomera"
+  ],
+  "vias": [
+    "C-32",
+    "N-II",
+    "GI-600",
+    "GI-682 Blanes–Lloret–Tossa"
+  ],
+  "consejo": {
+    "titulo": "Sur la route en lacets vers Tossa",
+    "texto": "Sur la GI-682, ne vous arrêtez pas dans un virage : si possible, avancez jusqu'à un refuge, placez le triangle et contactez-nous depuis l'extérieur de la voiture."
+  },
+  "faqs": [
+    {
+      "q": "Avez-vous une dépanneuse à Blanes ?",
+      "a": "Oui, nous avons une dépanneuse à Blanes et partons d'ici vers Lloret, Tossa, Malgrat et Pineda. Nous vous donnons l'heure exacte quand vous nous contactez."
+    },
+    {
+      "q": "Travaillez-vous en août et les jours fériés sur la côte ?",
+      "a": "Oui, 24h/24, 365 jours par an. En haute saison, nous vous donnons l'heure d'arrivée réelle quand vous nous contactez."
+    },
+    {
+      "q": "Prenez-vous en charge les camping-cars ?",
+      "a": "Indiquez-nous le modèle et la longueur et nous vous confirmons la dépanneuse et le prix."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Blanes."
+}

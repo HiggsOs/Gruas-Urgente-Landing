@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Landing from '../components/Landing.astro';
 import { getPaginasPublicadas, enlaces, jsonLd, seo, datosLanding, HUBS, idiomasPorSlug } from '../lib/paginas';
 import { faqsGenerales } from '../lib/faqs';
-import { rutaEn, type Lang } from '../i18n/textos';
+import { IDIOMAS, rutaEn, type Lang } from '../i18n/textos';
 
 export async function getStaticPaths() {
   const paginas = await getPaginasPublicadas();
@@ -20,7 +20,7 @@ const hub = HUBS[d.comunidad];
 // areaServed solo con el municipio: las zonas son barrios y no son City.
 const ld = jsonLd({ path, pagina: d, faqs, areas: [d.ciudad], padre: hub && { name: hub.name, path: hub.path } });
 // Versiones en otros idiomas (hreflang + selector).
-const versiones = otros.length ? [{ lang: 'es' as Lang, path }, ...otros.map((l: Lang) => ({ lang: l, path: rutaEn(l, path) }))] : [];
+const versiones = otros.length ? [{ lang: 'es' as Lang, path }, ...IDIOMAS.filter((l) => otros.includes(l)).map((l) => ({ lang: l, path: rutaEn(l, path) }))] : [];
 ---
 
 <Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero alternates={versiones}>

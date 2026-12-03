@@ -1,0 +1,36 @@
+{
+  "ciudad": "Figueres",
+  "ciudadCorta": "Figueres",
+  "intro": "Figueres ist der letzte große Halt vor der französischen Grenze, mit viel Durchgangsverkehr auf der AP-7 und der N-II. Wir holen Autos von der Straße, mit spanischem oder ausländischem Kennzeichen, zum Festpreis. Figueres liegt weiter von unseren Abschleppwagen entfernt: Die genaue Ankunftszeit nennen wir Ihnen bei Kontaktaufnahme.",
+  "zonas": [
+    "Centre",
+    "Culubret",
+    "La Marca de l'Ham",
+    "Sant Joan",
+    "Vilatenim",
+    "La Jonquera",
+    "Gewerbegebiet Vilamalla",
+    "Roses und Empuriabrava"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II",
+    "C-260 Richtung Roses",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Wenn Sie auf Reisen sind",
+    "texto": "Sagen Sie uns, ob das Auto in eine nahe Werkstatt oder in eine andere Stadt soll: Sie bekommen den Preis für beide Möglichkeiten."
+  },
+  "faqs": [
+    {
+      "q": "Fahren Sie nach La Jonquera und ins Grenzgebiet?",
+      "a": "Ja. Nennen Sie uns die genaue Stelle auf der AP-7 oder N-II oder teilen Sie Ihren Standort per WhatsApp, und Sie bekommen den Festpreis."
+    },
+    {
+      "q": "Kommen Sie an die nördliche Costa Brava?",
+      "a": "Ja: Roses, Empuriabrava, L'Escala und Umgebung. Preis je nach genauem Standort."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Figueres."
+}

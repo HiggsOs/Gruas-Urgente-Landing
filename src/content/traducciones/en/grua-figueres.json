@@ -1,0 +1,36 @@
+{
+  "ciudad": "Figueres",
+  "ciudadCorta": "Figueres",
+  "intro": "Figueres is the last big stop before the French border, with lots of through traffic on the AP-7 and the N-II. We pick up cars on the road, with Spanish or foreign plates, at a fixed price. It's further from our tow trucks, so we tell you the exact arrival time when you contact us.",
+  "zonas": [
+    "Centre",
+    "Culubret",
+    "La Marca de l'Ham",
+    "Sant Joan",
+    "Vilatenim",
+    "La Jonquera",
+    "Vilamalla industrial estate",
+    "Roses and Empuriabrava"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II",
+    "C-260 to Roses",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "If you're travelling",
+    "texto": "Tell us whether you want the car taken to a nearby garage or to another city: we give you the price of both options."
+  },
+  "faqs": [
+    {
+      "q": "Do you go to La Jonquera and the border area?",
+      "a": "Yes. Tell us the exact point on the AP-7 or the N-II, or share your location on WhatsApp, and we give you the fixed price."
+    },
+    {
+      "q": "Do you reach the northern Costa Brava?",
+      "a": "Yes: Roses, Empuriabrava, L'Escala and the surrounding area. Price depending on the exact point."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Figueres."
+}

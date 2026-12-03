@@ -1,0 +1,38 @@
+{
+  "ciudad": "Mataró",
+  "ciudadCorta": "Mataró",
+  "intro": "Entre la C-32 et la N-II, Mataró est le cœur de la côte du Maresme et l'endroit où beaucoup de voitures tombent en panne sur la route de la plage. Écrivez-nous sur WhatsApp en français : nous venons vous chercher en ville ou sur l'autoroute avec un prix fixe.",
+  "zonas": [
+    "Centre",
+    "Cerdanyola",
+    "Rocafonda",
+    "Peramàs",
+    "Via Europa",
+    "El Palau",
+    "Molins",
+    "Pla d'en Boet",
+    "Port de Mataró",
+    "Zone industrielle Mata-Rocafonda"
+  ],
+  "vias": [
+    "C-32 (autoroute du Maresme)",
+    "N-II",
+    "C-60 vers Granollers",
+    "Ronda Alfons X"
+  ],
+  "consejo": {
+    "titulo": "En panne sur la C-32",
+    "texto": "Si vous vous arrêtez sur la C-32, placez-vous derrière la glissière et indiquez-nous le sens (Barcelone ou Gérone) et le numéro de la dernière sortie passée."
+  },
+  "faqs": [
+    {
+      "q": "Couvrez-vous toute la côte du Maresme depuis Mataró ?",
+      "a": "Oui, de Mataró à Premià, Vilassar, Arenys, Calella et Pineda. Nous vous donnons le prix selon l'endroit exact."
+    },
+    {
+      "q": "Récupérez-vous des motos au port de Mataró ?",
+      "a": "Oui, sur plateau avec fixations pour moto. Indiquez-nous le modèle quand vous nous contactez."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Mataró."
+}

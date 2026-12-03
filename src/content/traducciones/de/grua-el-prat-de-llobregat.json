@@ -1,0 +1,35 @@
+{
+  "ciudad": "El Prat de Llobregat (Flughafen Barcelona)",
+  "ciudadCorta": "El Prat",
+  "intro": "In El Prat passieren die meisten Pannen auf den Flughafenzufahrten, der C-31 und der C-32. Wir haben einen Abschleppwagen ganz in der Nähe, in Viladecans: Schreiben Sie uns auf WhatsApp auf Deutsch, und Sie bekommen einen Festpreis, bevor wir losfahren.",
+  "zonas": [
+    "Centre",
+    "Sant Cosme",
+    "Sant Jordi",
+    "Eixample",
+    "Flughafen T1",
+    "Flughafen T2",
+    "Strand von El Prat"
+  ],
+  "vias": [
+    "C-31",
+    "C-32",
+    "Ronda Litoral (B-10)",
+    "Flughafenzufahrten"
+  ],
+  "consejo": {
+    "titulo": "Panne auf den Flughafenzufahrten",
+    "texto": "Halten Sie nicht auf den Ankunftsspuren des Terminals: Fahren Sie wenn möglich bis zu einem Seitenstreifen oder markierten Bereich, schalten Sie den Warnblinker ein und warten Sie außerhalb des Autos. Nennen Sie uns Terminal und genaue Stelle oder teilen Sie Ihren Standort per WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Holen Sie Autos aus den Flughafenparkhäusern?",
+      "a": "Nennen Sie uns Terminal, Parkhaus und Ebene. Bei überdachten Parkhäusern auch die Durchfahrtshöhe: Wir bestätigen, wie wir das Auto herausholen, und den Preis vor der Abfahrt."
+    },
+    {
+      "q": "Bringen Sie mein Auto in eine Werkstatt in einer anderen Stadt?",
+      "a": "Ja: nach Sant Boi, Cornellà, Viladecans oder wohin Sie möchten, mit Festpreis für die ganze Strecke vor der Abfahrt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in El Prat."
+}

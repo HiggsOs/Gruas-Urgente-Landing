@@ -1,0 +1,42 @@
+{
+  "ciudad": "Badalona",
+  "ciudadCorta": "Badalona",
+  "intro": "Wir haben einen Abschleppwagen in Badalona. Wir decken die Strandpromenade entlang der C-31 ebenso ab wie die steilen Straßen von Llefià, La Salut und Montigalà, mit Festpreis vor der Abfahrt. Schreiben Sie uns auf WhatsApp auf Deutsch.",
+  "zonas": [
+    "Centre",
+    "Llefià",
+    "Sant Roc",
+    "La Salut",
+    "Montigalà",
+    "Pomar",
+    "Bufalà",
+    "Can Ribó",
+    "Jachthafen Badalona",
+    "Gewerbegebiet Les Guixeres"
+  ],
+  "vias": [
+    "C-31",
+    "Ronda de Dalt (B-20)",
+    "Autobahnen C-33 und AP-7",
+    "Avinguda de Martí Pujol"
+  ],
+  "consejo": {
+    "titulo": "Wenn Sie am Hang stehen",
+    "texto": "In steilen Straßen wie in La Salut oder Montigalà: Gang eingelegt lassen, Handbremse anziehen und die Räder zum Bordstein drehen. Nennen Sie uns die Steigung, damit wir die richtige Ausrüstung mitbringen."
+  },
+  "faqs": [
+    {
+      "q": "Haben Sie einen Abschleppwagen in Badalona?",
+      "a": "Ja, wir haben einen Abschleppwagen in Badalona und fahren von hier nach Santa Coloma, Montgat, Sant Adrià und an die Küste des Maresme. Die genaue Zeit nennen wir Ihnen bei Kontaktaufnahme."
+    },
+    {
+      "q": "Kommen Sie zum Jachthafen von Badalona?",
+      "a": "Ja. Nennen Sie uns den Steg oder Parkplatz, und wir holen Sie dort ab."
+    },
+    {
+      "q": "Und wenn mein Auto wegen der Batterie nicht anspringt?",
+      "a": "Zuerst versuchen wir es vor Ort zu starten. Springt es nicht an, bringen wir es zum bereits genannten Preis in die Werkstatt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Badalona."
+}

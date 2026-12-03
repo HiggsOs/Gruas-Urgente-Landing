@@ -1,0 +1,36 @@
+{
+  "ciudad": "Figueres",
+  "ciudadCorta": "Figueres",
+  "intro": "Figueres est la dernière grande étape avant la frontière française, avec beaucoup de trafic de passage sur l'AP-7 et la N-II. Nous prenons en charge les voitures sur la route, immatriculées en Espagne ou à l'étranger, à prix fixe. C'est plus loin de nos dépanneuses : nous vous donnons l'heure d'arrivée exacte quand vous nous contactez.",
+  "zonas": [
+    "Centre",
+    "Culubret",
+    "La Marca de l'Ham",
+    "Sant Joan",
+    "Vilatenim",
+    "La Jonquera",
+    "Zone industrielle de Vilamalla",
+    "Roses et Empuriabrava"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II",
+    "C-260 vers Roses",
+    "C-31"
+  ],
+  "consejo": {
+    "titulo": "Si vous êtes en voyage",
+    "texto": "Dites-nous si vous voulez que la voiture aille dans un garage proche ou dans une autre ville : nous vous donnons le prix des deux options."
+  },
+  "faqs": [
+    {
+      "q": "Allez-vous à La Jonquera et près de la frontière ?",
+      "a": "Oui. Indiquez-nous l'endroit exact sur l'AP-7 ou la N-II, ou partagez votre position sur WhatsApp, et nous vous donnons le prix fixe."
+    },
+    {
+      "q": "Allez-vous sur le nord de la Costa Brava ?",
+      "a": "Oui : Roses, Empuriabrava, L'Escala et les environs. Prix selon l'endroit exact."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Figueres."
+}

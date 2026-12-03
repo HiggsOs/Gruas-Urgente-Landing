@@ -1,0 +1,42 @@
+{
+  "ciudad": "Badalona",
+  "ciudadCorta": "Badalona",
+  "intro": "Nous avons une dépanneuse à Badalona. Nous couvrons le front de mer le long de la C-31 comme les rues en pente de Llefià, La Salut et Montigalà, avec un prix fixe avant de partir. Écrivez-nous sur WhatsApp en français.",
+  "zonas": [
+    "Centre",
+    "Llefià",
+    "Sant Roc",
+    "La Salut",
+    "Montigalà",
+    "Pomar",
+    "Bufalà",
+    "Can Ribó",
+    "Port de Badalona",
+    "Zone industrielle Les Guixeres"
+  ],
+  "vias": [
+    "C-31",
+    "Ronda de Dalt (B-20)",
+    "Autoroutes C-33 et AP-7",
+    "Avinguda de Martí Pujol"
+  ],
+  "consejo": {
+    "titulo": "Si vous êtes dans une côte",
+    "texto": "Dans les rues en pente comme à La Salut ou Montigalà, laissez une vitesse enclenchée, serrez le frein à main et tournez les roues vers le trottoir. Précisez-nous la pente pour que nous venions avec le bon équipement."
+  },
+  "faqs": [
+    {
+      "q": "Avez-vous une dépanneuse à Badalona ?",
+      "a": "Oui, nous avons une dépanneuse à Badalona et partons d'ici vers Santa Coloma, Montgat, Sant Adrià et la côte du Maresme. Nous vous donnons l'heure exacte quand vous nous contactez."
+    },
+    {
+      "q": "Venez-vous au port de plaisance de Badalona ?",
+      "a": "Oui. Indiquez-nous le ponton ou le parking et nous venons vous chercher là."
+    },
+    {
+      "q": "Et si ma voiture ne démarre pas à cause de la batterie ?",
+      "a": "Nous essayons d'abord de la démarrer sur place. Si elle ne démarre pas, nous l'emmenons au garage au prix déjà annoncé."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Badalona."
+}

@@ -6,7 +6,7 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import Landing from '../../components/Landing.astro';
-import { getPaginasPublicadas, enlaces, jsonLd, seo, datosTraducidos, getTraducciones } from '../../lib/paginas';
+import { getPaginasPublicadas, enlaces, jsonLd, seo, datosTraducidos, getTraducciones, idiomasPorSlug } from '../../lib/paginas';
 import { faqsGenerales } from '../../lib/faqs';
 import { IDIOMAS, rutaEn, type Lang } from '../../i18n/textos';
 import { HUB_CATALUNA } from '../../data/hubCataluna';
@@ -43,7 +43,12 @@ const ld = jsonLd({
   // La portada del idioma ya es la comunidad: no se repite en las migas.
   padre: hub && hub.path !== inicio ? { name: hub.nombreMigas, path: hub.path } : undefined,
 });
-const versiones = [{ lang: 'es' as Lang, path: pathEs }, { lang: l, path }];
+// Todas las versiones de esta página (hreflang recíproco + selector).
+const otros = (await idiomasPorSlug()).get(pagina.id) ?? [];
+const versiones = [
+  { lang: 'es' as Lang, path: pathEs },
+  ...IDIOMAS.filter((x) => x !== 'es' && otros.includes(x)).map((x) => ({ lang: x, path: rutaEn(x, pathEs) })),
+];
 ---
 
 <Layout title={title} description={description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero lang={l} alternates={versiones}>

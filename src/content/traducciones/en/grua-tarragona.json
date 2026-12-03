@@ -1,0 +1,40 @@
+{
+  "ciudad": "Tarragona",
+  "ciudadCorta": "Tarragona",
+  "intro": "Tarragona combines the old town, the port, the chemical industrial estate and the AP-7 and A-7, the roads to Salou and Cambrils. We pick up cars, motorbikes and vans with a fixed price, even without insurance. It's further from our tow trucks, so we tell you the exact arrival time when you contact us.",
+  "zonas": [
+    "Part Alta (old town)",
+    "Eixample",
+    "El Serrallo",
+    "Sant Pere i Sant Pau",
+    "Bonavista",
+    "Torreforta",
+    "Campclar",
+    "Riu Clar industrial estate",
+    "Francolí industrial estate",
+    "Port of Tarragona"
+  ],
+  "vias": [
+    "AP-7",
+    "A-7",
+    "N-240",
+    "T-11 to Reus",
+    "N-340",
+    "A-27"
+  ],
+  "consejo": {
+    "titulo": "On the A-7 and the N-340",
+    "texto": "There is a lot of heavy traffic. Always get out of the car on the side away from the traffic and wait off the road until we arrive."
+  },
+  "faqs": [
+    {
+      "q": "Do you cover Salou and Cambrils?",
+      "a": "Yes. We give you a fixed price depending on the exact point."
+    },
+    {
+      "q": "Can you take my car to Reus or Barcelona?",
+      "a": "Yes, with a fixed price for the whole trip before we set off."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Tarragona."
+}

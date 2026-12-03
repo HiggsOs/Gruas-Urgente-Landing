@@ -7,8 +7,11 @@
  */
 
 import { PAGO } from '../config/site';
+import { en } from './en';
+import { fr } from './fr';
+import { de } from './de';
 
-export const IDIOMAS = ['es', 'ca'] as const;
+export const IDIOMAS = ['es', 'ca', 'en', 'fr', 'de'] as const;
 export type Lang = (typeof IDIOMAS)[number];
 export const IDIOMA_BASE: Lang = 'es';
 
@@ -33,6 +36,11 @@ export interface Textos {
   nombre: string;
   saltar: string;
   inicioAria: string;
+  /**
+   * WhatsApp como botón principal (idiomas sin atención telefónica: el teléfono
+   * solo atiende en castellano). El botón de llamar queda en segundo plano.
+   */
+  whatsappPrimero: boolean;
 
   /** Titulares de ciudad. `m` = minutos confirmados o null (no se promete tiempo). */
   titulares: (m: string | number | null, precio: string | number, ciudad: string, ambar: Ambar) => Record<ServicioId, string>;
@@ -120,6 +128,7 @@ const es: Textos = {
   htmlLang: 'es',
   ogLocale: 'es_ES',
   nombre: 'Castellano',
+  whatsappPrimero: false,
   saltar: 'Saltar al contenido',
   inicioAria: 'Grúas Urgente, inicio',
 
@@ -339,6 +348,7 @@ const ca: Textos = {
   htmlLang: 'ca',
   ogLocale: 'ca_ES',
   nombre: 'Català',
+  whatsappPrimero: false,
   saltar: 'Salta al contingut',
   inicioAria: 'Grúas Urgente, inici',
 
@@ -503,9 +513,9 @@ const ca: Textos = {
       'Cataluña': 'Catalunya',
       'Comunidad de Madrid': 'Comunitat de Madrid',
       'Andalucía': 'Andalusia',
-      'Comunidad Valenciana': 'Comunitat Valenciana',
+      'Comunitat Valenciana': 'Comunitat Valenciana',
       'País Vasco': 'País Basc',
-      'Islas Baleares': 'Illes Balears',
+      'Illes Balears': 'Illes Balears',
       'Canarias': 'Canàries',
       'Aragón': 'Aragó',
       'Castilla y León': 'Castella i Lleó',
@@ -576,12 +586,15 @@ const ca: Textos = {
   ],
 };
 
-export const TEXTOS: Record<Lang, Textos> = { es, ca };
+export const TEXTOS: Record<Lang, Textos> = { es, ca, en, fr, de };
 
 /** Formas de pago por idioma (el castellano sale de config/site.ts → PAGO). */
 export const PAGO_TXT: Record<Lang, string> = {
   es: PAGO.formas,
   ca: 'targeta, Bizum o efectiu',
+  en: 'card, cash or Bizum',
+  fr: 'carte bancaire, espèces ou Bizum',
+  de: 'Karte, bar oder Bizum',
 };
 
 /** Ruta de una página en un idioma: '/grua-x/' → '/ca/grua-x/'. */

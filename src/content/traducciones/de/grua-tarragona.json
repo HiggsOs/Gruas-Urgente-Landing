@@ -1,0 +1,40 @@
+{
+  "ciudad": "Tarragona",
+  "ciudadCorta": "Tarragona",
+  "intro": "Tarragona verbindet Altstadt, Hafen, Chemie-Gewerbegebiet und die AP-7 und A-7, die Straßen nach Salou und Cambrils. Wir holen Autos, Motorräder und Transporter zum Festpreis ab, auch ohne Versicherung. Tarragona liegt weiter von unseren Abschleppwagen entfernt: Die genaue Ankunftszeit nennen wir Ihnen bei Kontaktaufnahme.",
+  "zonas": [
+    "Part Alta (Altstadt)",
+    "Eixample",
+    "El Serrallo",
+    "Sant Pere i Sant Pau",
+    "Bonavista",
+    "Torreforta",
+    "Campclar",
+    "Gewerbegebiet Riu Clar",
+    "Gewerbegebiet Francolí",
+    "Hafen Tarragona"
+  ],
+  "vias": [
+    "AP-7",
+    "A-7",
+    "N-240",
+    "T-11 Richtung Reus",
+    "N-340",
+    "A-27"
+  ],
+  "consejo": {
+    "titulo": "Auf der A-7 und der N-340",
+    "texto": "Hier fahren viele Lkw. Steigen Sie immer auf der dem Verkehr abgewandten Seite aus und warten Sie abseits der Fahrbahn, bis wir da sind."
+  },
+  "faqs": [
+    {
+      "q": "Fahren Sie nach Salou und Cambrils?",
+      "a": "Ja. Sie bekommen einen Festpreis je nach genauem Standort."
+    },
+    {
+      "q": "Bringen Sie mein Auto nach Reus oder Barcelona?",
+      "a": "Ja, mit Festpreis für die ganze Strecke vor der Abfahrt."
+    }
+  ],
+  "mensajeWhatsApp": "Hallo, ich brauche einen Abschleppdienst in Tarragona."
+}

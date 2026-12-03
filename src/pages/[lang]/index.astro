@@ -17,7 +17,6 @@ export function getStaticPaths() {
 
 const lang = Astro.props.lang as Lang;
 const hub = HUB_CATALUNA[lang]!;
-const hubEs = HUB_CATALUNA.es!;
 const paginas = await getPaginasPublicadas();
 const traducidas = [...(await getTraducciones(lang)).keys()];
 const catalanas = paginas.filter((p) => p.data.comunidad === 'Cataluña' && p.data.tipo === 'ciudad');
@@ -26,7 +25,7 @@ const pagina = hub.pagina;
 const { title } = seo(pagina, lang);
 const faqs = [...pagina.faqs, ...faqsGenerales(pagina, lang)];
 const ld = jsonLd({ path: hub.path, pagina, faqs, areas: catalanas.map((p) => p.data.ciudad), region: true, lang, inicio: hub.path });
-const versiones = [{ lang: 'es' as Lang, path: hubEs.path }, { lang, path: hub.path }];
+const versiones = IDIOMAS.filter((l) => HUB_CATALUNA[l]).map((l) => ({ lang: l, path: HUB_CATALUNA[l]!.path }));
 ---
 
 <Layout title={title} description={hub.description} path={hub.path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero lang={lang} alternates={versiones}>

@@ -1,0 +1,44 @@
+{
+  "ciudad": "Barcelone",
+  "ciudadCorta": "Barcelone",
+  "intro": "À Barcelone, la plupart de nos interventions ont lieu sur les rocades (les Rondas), la Diagonal et dans les parkings souterrains. Écrivez-nous sur WhatsApp en français : nous vous donnons un prix fixe avant de partir, sans attendre que votre assurance ouvre un dossier.",
+  "zonas": [
+    "Eixample",
+    "Gràcia",
+    "Sants-Montjuïc",
+    "Sant Martí & Poblenou",
+    "Les Corts",
+    "Sarrià-Sant Gervasi",
+    "Horta-Guinardó",
+    "Nou Barris",
+    "Sant Andreu",
+    "Ciutat Vella",
+    "Zona Franca"
+  ],
+  "vias": [
+    "Ronda de Dalt (B-20)",
+    "Ronda Litoral (B-10)",
+    "Avinguda Diagonal",
+    "Gran Via de les Corts Catalanes",
+    "Accès A-2 et C-31"
+  ],
+  "consejo": {
+    "titulo": "Si vous vous arrêtez sur les Rondas",
+    "texto": "Ne restez pas à côté de la voiture. Allumez les feux de détresse, mettez le gilet, sortez côté bande d'arrêt d'urgence et attendez derrière la glissière. Indiquez-nous la Ronda, le sens et la dernière sortie passée, ou partagez simplement votre position sur WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Pouvez-vous sortir ma voiture d'un parking souterrain à Barcelone ?",
+      "a": "Indiquez-nous la hauteur libre du parking et le niveau où se trouve la voiture. Nous vous confirmons alors si la dépanneuse peut entrer ou comment la sortir, et le prix avant de partir."
+    },
+    {
+      "q": "Pouvez-vous emmener ma voiture dans un garage hors de Barcelone ?",
+      "a": "Oui. Nous vous donnons un prix fixe pour tout le trajet jusqu'à votre garage, dans l'agglomération ou plus loin."
+    },
+    {
+      "q": "Accédez-vous à la vieille ville (Ciutat Vella) et ses rues fermées ?",
+      "a": "Oui. Dans les rues à accès restreint, nous convenons avec vous du point de chargement le plus proche pour que la voiture sorte sans amende ni attente."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Barcelone."
+}

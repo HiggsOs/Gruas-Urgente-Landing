@@ -1,0 +1,39 @@
+{
+  "ciudad": "Gérone (Girona)",
+  "ciudadCorta": "Gérone",
+  "intro": "À Gérone et dans ses environs, nous intervenons sur l'AP-7, la N-II et l'Eix Transversal, ainsi qu'en ville. Gérone est plus loin de nos dépanneuses : nous vous donnons l'heure d'arrivée exacte quand vous nous contactez, avec un prix fixe, même sans assurance.",
+  "zonas": [
+    "Barri Vell",
+    "Eixample",
+    "Santa Eugènia",
+    "Montilivi",
+    "Sant Narcís",
+    "Pont Major",
+    "Taialà",
+    "Germans Sàbat",
+    "Salt",
+    "Zone industrielle Mas Xirgu"
+  ],
+  "vias": [
+    "AP-7",
+    "N-II et A-2",
+    "C-66",
+    "C-25 (Eix Transversal)",
+    "C-65"
+  ],
+  "consejo": {
+    "titulo": "Si vous êtes dans la vieille ville (Barri Vell)",
+    "texto": "Les rues de la vieille ville sont à accès restreint. Indiquez-nous la rue et nous cherchons avec vous le point de chargement le plus proche."
+  },
+  "faqs": [
+    {
+      "q": "Allez-vous à l'aéroport de Gérone ?",
+      "a": "Oui. Indiquez-nous le parking ou la zone et nous venons vous chercher là."
+    },
+    {
+      "q": "Faites-vous des trajets de Gérone à Barcelone ?",
+      "a": "Oui, avec un prix fixe pour tout le trajet avant de partir."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Gérone."
+}

@@ -161,6 +161,27 @@ const TXT = {
     lista: 'Ubicació llesta. Obrint WhatsApp…',
     error: "No hem pogut obtenir la teva ubicació. Escriu-nos l'adreça per WhatsApp.",
   },
+  en: {
+    miUbicacion: 'My location',
+    sinGeo: "Your phone can't share its location. Please type the address.",
+    buscando: 'Finding your location…',
+    lista: 'Location ready. Opening WhatsApp…',
+    error: "We couldn't get your location. Please send us the address on WhatsApp.",
+  },
+  fr: {
+    miUbicacion: 'Ma position',
+    sinGeo: "Votre téléphone ne permet pas de partager la position. Écrivez-nous l'adresse.",
+    buscando: 'Recherche de votre position…',
+    lista: 'Position prête. Ouverture de WhatsApp…',
+    error: "Impossible d'obtenir votre position. Envoyez-nous l'adresse sur WhatsApp.",
+  },
+  de: {
+    miUbicacion: 'Mein Standort',
+    sinGeo: 'Ihr Handy kann den Standort nicht teilen. Schreiben Sie uns die Adresse.',
+    buscando: 'Standort wird ermittelt…',
+    lista: 'Standort bereit. WhatsApp wird geöffnet…',
+    error: 'Wir konnten Ihren Standort nicht ermitteln. Schicken Sie uns die Adresse per WhatsApp.',
+  },
 };
 const txt = TXT[document.documentElement.lang as keyof typeof TXT] ?? TXT.es;
 

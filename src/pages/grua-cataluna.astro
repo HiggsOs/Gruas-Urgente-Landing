@@ -10,7 +10,7 @@ import Landing from '../components/Landing.astro';
 import { getPaginasPublicadas, enlaces, jsonLd, seo } from '../lib/paginas';
 import { faqsGenerales } from '../lib/faqs';
 import { HUB_CATALUNA } from '../data/hubCataluna';
-import type { Lang } from '../i18n/textos';
+import { IDIOMAS } from '../i18n/textos';
 
 const hub = HUB_CATALUNA.es!;
 const paginas = await getPaginasPublicadas();
@@ -21,7 +21,7 @@ const path = hub.path;
 const { title } = seo(pagina);
 const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
 const ld = jsonLd({ path, pagina, faqs, areas: catalanas.map((p) => p.data.ciudad), region: true });
-const versiones = (Object.entries(HUB_CATALUNA) as [Lang, typeof hub][]).map(([lang, h]) => ({ lang, path: h.path }));
+const versiones = IDIOMAS.filter((l) => HUB_CATALUNA[l]).map((l) => ({ lang: l, path: HUB_CATALUNA[l]!.path }));
 ---
 
 <Layout title={title} description={hub.description} path={path} ogImage="/og-gruas-urgente.jpg" jsonLd={ld} precargarFotoHero alternates={versiones}>

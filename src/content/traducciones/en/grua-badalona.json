@@ -1,0 +1,42 @@
+{
+  "ciudad": "Badalona",
+  "ciudadCorta": "Badalona",
+  "intro": "We have a tow truck in Badalona. We cover both the seafront along the C-31 and the steep streets of Llefià, La Salut and Montigalà, with a fixed price before we set off. Message us on WhatsApp in English.",
+  "zonas": [
+    "Centre",
+    "Llefià",
+    "Sant Roc",
+    "La Salut",
+    "Montigalà",
+    "Pomar",
+    "Bufalà",
+    "Can Ribó",
+    "Badalona marina",
+    "Les Guixeres industrial estate"
+  ],
+  "vias": [
+    "C-31",
+    "Ronda de Dalt (B-20)",
+    "C-33 and AP-7 motorways",
+    "Avinguda de Martí Pujol"
+  ],
+  "consejo": {
+    "titulo": "If you stop on a hill",
+    "texto": "On steep streets like those in La Salut or Montigalà, leave it in gear, pull the handbrake and turn the wheels towards the kerb. Tell us about the slope so we bring the right equipment."
+  },
+  "faqs": [
+    {
+      "q": "Do you have a tow truck in Badalona?",
+      "a": "Yes, we have a tow truck in Badalona and go from here to Santa Coloma, Montgat, Sant Adrià and the Maresme coast. We tell you the exact time when you contact us."
+    },
+    {
+      "q": "Do you come to Badalona marina?",
+      "a": "Yes. Tell us the pier or car park and we pick you up there."
+    },
+    {
+      "q": "What if my car won't start because of the battery?",
+      "a": "First we try to start it on the spot. If it doesn't start, we take it to a garage at the price we already gave you."
+    }
+  ],
+  "mensajeWhatsApp": "Hello, I need a tow truck in Badalona."
+}

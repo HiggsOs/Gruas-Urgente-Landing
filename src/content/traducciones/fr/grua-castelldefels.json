@@ -1,0 +1,34 @@
+{
+  "ciudad": "Castelldefels",
+  "ciudadCorta": "Castelldefels",
+  "intro": "Castelldefels vit entre la plage et la C-32 : l'été, la circulation vers la côte explose, et les virages de la C-31 sur la côte du Garraf ne pardonnent pas. Nous avons une dépanneuse tout près, à Viladecans : écrivez-nous sur WhatsApp en français et nous vous donnons un prix fixe avant de partir.",
+  "zonas": [
+    "Centre",
+    "Plage (Platja)",
+    "Bellamar",
+    "Montmar",
+    "Can Bou",
+    "El Poal",
+    "Lluminetes"
+  ],
+  "vias": [
+    "C-32",
+    "C-31 (côte du Garraf)",
+    "Voie rapide de Castelldefels"
+  ],
+  "consejo": {
+    "titulo": "Sur la C-31 de la côte du Garraf",
+    "texto": "C'est une route en lacets au bord de la mer, presque sans accotement. Si la voiture s'arrête, ne restez pas dedans : placez le triangle ou la balise V-16 et attendez derrière la glissière. Indiquez-nous le point kilométrique ou partagez votre position sur WhatsApp."
+  },
+  "faqs": [
+    {
+      "q": "Récupérez-vous des voitures près de la plage en été ?",
+      "a": "Oui. Indiquez-nous la rue ou le parking ; avec la circulation estivale, nous vous donnons l'heure d'arrivée réelle quand vous nous contactez."
+    },
+    {
+      "q": "Pouvez-vous emmener la voiture chez moi ou dans un garage hors de Castelldefels ?",
+      "a": "Oui, avec un prix fixe pour tout le trajet avant de partir."
+    }
+  ],
+  "mensajeWhatsApp": "Bonjour, j'ai besoin d'une dépanneuse à Castelldefels."
+}
