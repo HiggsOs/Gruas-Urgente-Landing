@@ -133,8 +133,7 @@ export const en: Textos = {
     tituloServicio: 'Where we pick you up',
     carreteras: 'Roads and access',
     zonas: 'Areas',
-    otrasCiudades: 'Emergency tow truck in nearby cities',
-    todasCiudades: (n) => `See all ${n} cities`,
+    otrasCiudades: 'Emergency tow truck in other cities',
     eligeComunidad: 'Choose a region to see its cities.',
   },
 

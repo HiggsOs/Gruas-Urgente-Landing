@@ -84,8 +84,6 @@ export interface Textos {
     carreteras: string;
     zonas: string;
     otrasCiudades: string;
-    /** Enlace al directorio completo desde una página de ciudad */
-    todasCiudades: (n: number) => string;
     eligeComunidad: string;
   };
 
@@ -256,8 +254,7 @@ const es: Textos = {
     tituloServicio: 'Dónde te recogemos',
     carreteras: 'Carreteras y accesos',
     zonas: 'Zonas',
-    otrasCiudades: 'Grúa urgente en ciudades cercanas',
-    todasCiudades: (n) => `Ver las ${n} ciudades`,
+    otrasCiudades: 'Grúa urgente en otras ciudades',
     eligeComunidad: 'Elige tu comunidad y te enseñamos sus ciudades.',
   },
 
@@ -482,8 +479,7 @@ const ca: Textos = {
     tituloServicio: "On et recollim",
     carreteras: 'Carreteres i accessos',
     zonas: 'Zones',
-    otrasCiudades: 'Grua urgent a ciutats properes',
-    todasCiudades: (n) => `Veure les ${n} ciutats`,
+    otrasCiudades: 'Grua urgent en altres ciutats',
     eligeComunidad: 'Tria la teva comunitat i et mostrem les seves ciutats.',
   },
 
