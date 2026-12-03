@@ -58,9 +58,8 @@ const pagina: PaginaData = {
   mensajeWhatsApp: 'Hola, necesito una grúa.',
 };
 
-const title = `Grúa urgente 24 h en España, sin seguro | ${SITE.name}`;
-const description =
-  '¿Parado en carretera? Grúa urgente 24 h para coche, moto y furgoneta, sin seguro. Te damos el precio cerrado por teléfono antes de salir. Llama o WhatsApp.';
+const title = `Grúa urgente 24 h en España, desde ${pagina.precioDesde} € | ${SITE.name}`;
+const description = `¿Coche parado? Grúa urgente 24 h en toda España para coche, moto y furgoneta, sin seguro. Precio cerrado desde ${pagina.precioDesde} € antes de salir. Llama o WhatsApp.`;
 const faqs = [...pagina.faqs, ...faqsGenerales(pagina)];
 const ld = jsonLd({
   path: '/',

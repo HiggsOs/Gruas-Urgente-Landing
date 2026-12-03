@@ -110,6 +110,7 @@ function nodosBase(areaServed: unknown): [Record<string, unknown>, Record<string
     '@id': `${SITE.url}/#web`,
     url: `${SITE.url}/`,
     name: SITE.name,
+    alternateName: ['Grúa Urgente', 'grua-urgente.es'],
     inLanguage: IDIOMAS.map((l) => TEXTOS[l].htmlLang),
     publisher: { '@id': `${SITE.url}/#negocio` },
   };
